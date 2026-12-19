@@ -237,12 +237,6 @@ function getCachedSessionUser() {
   return null;
 }
 
-const READINESS_API_BASE = window.UNIORA_API_BASE_URL || window.ENV?.API_BASE_URL || (
-  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? 'http://localhost:8000/api'
-    : 'https://uniora-backend.onrender.com/api'
-);
-
 let lastReadinessAccessTokenStatus = null;
 
 async function getReadinessAccessToken() {
@@ -782,7 +776,7 @@ async function fetchSelectedSchemeEvaluation() {
       return;
     }
 
-    const url = new URL(`${READINESS_API_BASE}/readiness/evaluate`, window.location.origin);
+    const url = new URL('http://localhost:8000/api/readiness/evaluate');
     url.searchParams.set('scheme_id', schemeId);
     const response = await fetch(url, {
       method: 'POST',
@@ -906,25 +900,13 @@ function renderSchemeMetadata(selectedScheme) {
       <h4 class="meta-title">${selectedScheme.name}</h4>
       <span class="meta-level-tag">${selectedScheme.level || 'Tamil Nadu'}</span>
     </div>
-    <p class="meta-dept">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 21h18M3 10h18M5 10v11M9 10v11M15 10v11M19 10v11M12 2L2 7h20L12 2z"/>
-      </svg>
-      <span>${selectedScheme.department}</span>
-    </p>
+    <p class="meta-dept">🏛️ ${selectedScheme.department}</p>
     <p class="meta-summary">${selectedScheme.summary}</p>
     <div class="meta-benefits">
-      <div class="meta-benefits-title">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 6v12M15 9.5A3.5 3.5 0 0 0 8.5 8M8.5 14.5A3.5 3.5 0 0 0 15 16"/>
-        </svg>
-        <span>Benefits & Assistance</span>
-      </div>
-      <div>${selectedScheme.benefits || 'Welfare support assistance'}</div>
+      <strong>🎁 Benefits:</strong> ${selectedScheme.benefits || 'Welfare support assistance'}
     </div>
     <div class="meta-docs-overview">
-      <strong>Required Documents (${selectedScheme.requiredDocs.length}):</strong>
+      <strong>📄 Required Documents (${selectedScheme.requiredDocs.length}):</strong>
       <span>${selectedScheme.requiredDocs.join(', ')}</span>
     </div>
   `;
@@ -944,7 +926,7 @@ function renderReadinessGauge(selectedScheme) {
   value.textContent = `${score}%`;
 
   if (selectedScheme.is100PercentReady) {
-    status.innerHTML = `<span style="color:#16a34a; font-weight:700;">100% Ready to Apply</span>`;
+    status.innerHTML = `<span style="color:#16a34a; font-weight:700;">🎉 100% Ready to Apply!</span>`;
   } else if (selectedScheme.missingDocs.length > 0 && selectedScheme.missingFields.length > 0) {
     status.innerHTML = `Missing <strong>${selectedScheme.missingFields.length} details</strong> and <strong>${selectedScheme.missingDocs.length} documents</strong>`;
   } else if (selectedScheme.missingDocs.length > 0) {
@@ -967,14 +949,10 @@ function renderMissingFieldsForm(selectedScheme) {
   if (missing.length === 0) {
     listEl.innerHTML = `
       <div class="success-box">
-        <span class="success-icon" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-        </span>
+        <span class="success-icon">✓</span>
         <div>
-          <strong>All Demographic Details Complete</strong>
-          <p style="margin: 4px 0 0; font-size: 13px; color: #166534;">Every profile detail required for ${selectedScheme.name} has been provided.</p>
+          <strong>All Demographic Details Complete!</strong>
+          <p>Every profile detail required for ${selectedScheme.name} has been provided.</p>
         </div>
       </div>
     `;
@@ -985,10 +963,10 @@ function renderMissingFieldsForm(selectedScheme) {
   listEl.innerHTML = missing.map(field => `
     <div class="check-row missing">
       <div class="check-label">
-        <span class="check-dot" aria-hidden="true">!</span>
+        <span class="check-dot">!</span>
         <span>${getLabelForField(field)}</span>
       </div>
-      <small style="color: #c2410c; font-weight: 600;">Action required</small>
+      <small class="text-danger">Action required</small>
     </div>
   `).join('');
 
@@ -1032,7 +1010,7 @@ function renderMissingFieldsForm(selectedScheme) {
 
   formEl.innerHTML = `
     ${inputsHtml}
-    <button type="submit" id="saveProfileBtn" class="btn btn-primary primary-btn wide">Save & Update Profile Details</button>
+    <button type="submit" id="saveProfileBtn" class="primary-btn wide">Save & Update Profile Details</button>
   `;
 
   formEl.onsubmit = async (e) => {
@@ -1041,7 +1019,7 @@ function renderMissingFieldsForm(selectedScheme) {
     const saveBtn = document.getElementById('saveProfileBtn');
     if (saveBtn) {
       saveBtn.disabled = true;
-      saveBtn.textContent = 'Saving details...';
+      saveBtn.textContent = '⏳ Saving details...';
     }
 
     const updatedProfile = { ...state.profile };
@@ -1114,27 +1092,16 @@ function renderRequiredDocumentsChecklist(selectedScheme) {
     return `
       <div class="check-row ${isMissing ? 'missing' : 'ok'}">
         <div class="check-label">
-          <span class="check-dot" aria-hidden="true">
-            ${isMissing ? '!' : `
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-            `}
-          </span>
+          <span class="check-dot">${isMissing ? '!' : '✓'}</span>
           <div>
             <strong>${docName}</strong>
-            <small style="display:block; color:#64748b; font-size: 12px;">${isMissing ? 'Required for verification' : 'Verified & on file'}</small>
+            <small style="display:block; color:#64748b;">${isMissing ? 'Required for verification' : 'Verified & on file'}</small>
           </div>
         </div>
         <div>
           ${isMissing 
-            ? `<a href="${returnUrl}" class="btn btn-outline btn-sm verify-btn-link">Verify Document</a>`
-            : `<span class="verified-pill-tag">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                Verified
-              </span>`
+            ? `<a href="${returnUrl}" class="verify-btn-link">Verify ${docName} →</a>`
+            : `<span class="verified-pill-tag">✓ Verified</span>`
           }
         </div>
       </div>
@@ -1161,14 +1128,14 @@ function renderNextStepsActionFlow(selectedScheme) {
   if (selectedScheme.is100PercentReady) {
     container.innerHTML = `
       <div class="ready-banner-box">
-        <div class="banner-badge">100% READINESS ACHIEVED</div>
-        <h3>You are completely ready to apply for ${selectedScheme.name}</h3>
+        <div class="banner-badge">🎉 100% READINESS ACHIEVED</div>
+        <h3>You are completely ready to apply for ${selectedScheme.name}!</h3>
         <p>All demographic criteria match and all required documents are verified.</p>
         <div class="action-buttons-group">
-          <a href="${selectedScheme.application_url || '#'}" target="_blank" rel="noopener noreferrer" class="btn btn-primary primary-btn apply-now-btn">
-            Proceed to Official Application Portal
+          <a href="${selectedScheme.application_url || '#'}" target="_blank" rel="noopener noreferrer" class="primary-btn wide apply-now-btn">
+            Proceed to Official Application Portal ↗
           </a>
-          <button type="button" id="scrollToCorrectionBtn" class="btn btn-outline ghost-btn">
+          <button type="button" id="scrollToCorrectionBtn" class="ghost-btn">
             Need Document Correction or Service Help?
           </button>
         </div>
@@ -1182,12 +1149,12 @@ function renderNextStepsActionFlow(selectedScheme) {
         <p>You have <strong>${selectedScheme.missingFields.length} missing detail(s)</strong> and <strong>${selectedScheme.missingDocs.length} missing document(s)</strong>.</p>
         <div class="action-buttons-group">
           ${selectedScheme.missingDocs.length > 0 ? `
-            <a href="../../../features/03_documents_verification/frontend/index.html?doc=${encodeURIComponent(selectedScheme.missingDocs[0])}&return=readiness&scheme=${encodeURIComponent(selectedScheme.id)}" class="btn btn-primary primary-btn">
-              Verify Missing Documents Now
+            <a href="../../../features/03_documents_verification/frontend/index.html?doc=${encodeURIComponent(selectedScheme.missingDocs[0])}&return=readiness&scheme=${encodeURIComponent(selectedScheme.id)}" class="primary-btn">
+              Verify Missing Documents Now →
             </a>
           ` : ''}
-          <button type="button" id="scrollToCorrectionBtn" class="btn btn-outline secondary-btn">
-            Find Nearby Service Center for Document Errors
+          <button type="button" id="scrollToCorrectionBtn" class="secondary-btn">
+            Find Nearby Service Center for Document Errors 📍
           </button>
         </div>
       </div>
@@ -1285,46 +1252,21 @@ function updateMapAndOfficeCards() {
 
   if (cardsContainer) {
     const offices = [
-      {
-        name: 'District Collectorate',
-        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M3 10h18M5 10v11M9 10v11M15 10v11M19 10v11M12 2L2 7h20L12 2z"/></svg>`,
-        summary: `District administration, grievances & correction support for ${district}.`,
-        query: `District Collectorate ${district} Tamil Nadu`
-      },
-      {
-        name: 'Taluk Office',
-        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
-        summary: `Revenue, nativity & income certificate correction desk for ${taluk}.`,
-        query: `Taluk Office ${taluk} ${district} Tamil Nadu`
-      },
-      {
-        name: 'Arasu e-Sevai Centre',
-        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-        summary: `Citizen service desk for document verification & error correction.`,
-        query: `Arasu e-Sevai Centre ${taluk} ${district} Tamil Nadu`
-      },
-      {
-        name: 'Social Welfare Office',
-        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-        summary: `Welfare scheme guidance & document mismatch correction desk.`,
-        query: `Social Welfare Office ${district} Tamil Nadu`
-      }
+      { name: 'District Collectorate', icon: '🏛️', color: '#2563eb', summary: `District administration, grievances & correction support for ${district}.`, query: `District Collectorate ${district} Tamil Nadu` },
+      { name: 'Taluk Office', icon: '📜', color: '#059669', summary: `Revenue, nativity & income certificate correction desk for ${taluk}.`, query: `Taluk Office ${taluk} ${district} Tamil Nadu` },
+      { name: 'Arasu e-Sevai Centre', icon: '💻', color: '#7c3aed', summary: `Citizen service desk for document verification & error correction.`, query: `Arasu e-Sevai Centre ${taluk} ${district} Tamil Nadu` },
+      { name: 'Social Welfare Office', icon: '🤝', color: '#db2777', summary: `Welfare scheme guidance & document mismatch correction desk.`, query: `Social Welfare Office ${district} Tamil Nadu` }
     ];
 
     cardsContainer.innerHTML = offices.map(off => `
       <div class="service-card">
         <div class="service-header">
-          <div class="service-icon">${off.iconSvg}</div>
+          <div class="service-icon">${off.icon}</div>
           <div class="service-name">${off.name}</div>
         </div>
         <p class="service-summary">${off.summary}</p>
         <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(off.query)}" target="_blank" rel="noopener noreferrer" class="service-link">
-          Open in Maps
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-            <polyline points="15 3 21 3 21 9"/>
-            <line x1="10" y1="14" x2="21" y2="3"/>
-          </svg>
+          Open in Maps ↗
         </a>
       </div>
     `).join('');
@@ -1365,7 +1307,7 @@ async function syncUserReadinessToDatabase() {
         updated_at: new Date().toISOString()
       }
     };
-    const response = await fetch(`${READINESS_API_BASE}/readiness/saved`, {
+    const response = await fetch('http://localhost:8000/api/readiness/saved', {
       method: 'PUT',
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -1513,7 +1455,7 @@ async function initReadinessApp() {
       // Restore the saved scheme selection through the authenticated readiness API
       const accessToken = await getReadinessAccessToken();
       if (accessToken) {
-        const response = await fetch(`${READINESS_API_BASE}/readiness/saved`, {
+        const response = await fetch('http://localhost:8000/api/readiness/saved', {
           method: 'GET',
           headers: { Authorization: `Bearer ${accessToken}` }
         });

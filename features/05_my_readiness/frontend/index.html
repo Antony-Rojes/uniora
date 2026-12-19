@@ -6,20 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Readiness - UNIORA</title>
 
-  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Common Design System -->
   <link rel="stylesheet" href="../../../common/css/global.css">
   <link rel="stylesheet" href="../../../common/components/navbar.css">
   <link rel="stylesheet" href="../../../common/css/responsive.css">
-
-  <!-- Feature-specific stylesheet -->
   <link rel="stylesheet" href="./style.css">
 
-  <!-- INSTANT 0MS SYNCHRONOUS AUTH HYDRATION (Prevents page-refresh flicker) -->
   <script>
     (function () {
       try {
@@ -53,17 +48,14 @@
 
 <body class="dashboard-page readiness-page">
   <div class="app-layout">
-    <!-- ==========================================================================
-         COMMON NAVBAR (Pre-rendered inline for ZERO blinking/flicker)
-         ========================================================================== -->
+    <!-- Shared Navbar Container -->
     <div id="navbar-container">
       <header class="navbar" id="appNavbar">
         <div class="navbar-container">
-          <!-- UNIORA LOGO -->
           <a href="../../../dashboard/index.html" class="navbar-brand" aria-label="UNIORA Dashboard">
             <img src="../../../common/assets/uniora_logo_navbar.png" alt="UNIORA" class="navbar-logo" />
           </a>
-          <!-- MAIN NAVIGATION (6 Features) -->
+
           <nav class="navbar-menu" id="navbarMenu" aria-label="Main navigation">
             <a href="../../../dashboard/index.html" class="navbar-link" data-page="dashboard">
               <span class="navbar-link-text">Dashboard</span>
@@ -88,7 +80,6 @@
             </a>
           </nav>
 
-          <!-- RIGHT CLUSTER (Toggle + Supabase Auth) -->
           <div class="navbar-right">
             <button type="button" class="navbar-toggle" id="navbarToggle"
               aria-label="Open navigation menu" aria-expanded="false" aria-controls="navbarMenu">
@@ -114,80 +105,40 @@
       <div class="navbar-overlay" id="navbarOverlay"></div>
     </div>
 
-    <!-- ==============================================================
-         MAIN CONTENT (Matching 01_scheme_recommendation template)
-         ============================================================== -->
-    <main class="schemes-main readiness-main" id="mainContent">
-
-      <!-- PAGE HEADING -->
+    <!-- Main Content Area -->
+    <main class="readiness-main">
+      <!-- Page Heading -->
       <section class="page-heading">
-        <div class="page-heading__text">
-          <div class="page-heading__title-row">
-            <h1 class="page-heading__title">My Readiness</h1>
-            <span class="header-badge" id="userStateBadge">Guest mode</span>
-          </div>
-          <p class="page-heading__subtitle">
-            Evaluate your preparedness for welfare schemes, complete required demographic details, and track document verifications.
-          </p>
+        <div>
+          <p class="eyebrow">PREPAREDNESS CHECK</p>
+          <h1 class="page-title">My Readiness</h1>
         </div>
-
-        <div class="info-note" role="note">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
-            <path d="M12 11v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <circle cx="12" cy="8" r="1" fill="currentColor" />
-          </svg>
-          <span>
-            Readiness scores reflect demographic eligibility criteria and verified documents. Final eligibility and approvals are granted by the respective government department.
-          </span>
-        </div>
+        <div class="header-badge" id="userStateBadge">Guest mode</div>
       </section>
 
-      <!-- SUMMARY OVERVIEW METRICS -->
-      <section class="readiness-summary-strip" aria-label="Readiness overview metrics">
-        <div class="stat-card">
-          <div class="stat-card__icon stat-card__icon--blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="16" y1="13" x2="8" y2="13" />
-              <line x1="16" y1="17" x2="8" y2="17" />
-            </svg>
-          </div>
-          <div class="stat-card__content">
-            <span class="stat-card__label">Eligible Schemes</span>
-            <strong class="stat-card__value" id="eligibleCount">0</strong>
-          </div>
+      <!-- Hero Banner & Summary Statistics -->
+      <section class="readiness-hero card-box">
+        <div class="hero-copy">
+          <h2>Scheme Readiness & Document Verification</h2>
+          <p>Explore your matched eligible schemes, complete only the missing details required for your chosen scheme, verify missing documents, and calculate your readiness score before applying.</p>
         </div>
-
-        <div class="stat-card stat-card--highlight">
-          <div class="stat-card__icon stat-card__icon--primary">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
+        <div class="hero-summary">
+          <div class="summary-pill">
+            <span class="summary-label">Eligible schemes</span>
+            <strong id="eligibleCount">0</strong>
           </div>
-          <div class="stat-card__content">
-            <span class="stat-card__label">Selected Readiness</span>
-            <strong class="stat-card__value" id="bestReadiness">0%</strong>
+          <div class="summary-pill highlight">
+            <span class="summary-label">Selected readiness</span>
+            <strong id="bestReadiness">0%</strong>
           </div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-card__icon stat-card__icon--green">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-              <polyline points="22 4 12 14.01 9 11.01" />
-            </svg>
-          </div>
-          <div class="stat-card__content">
-            <span class="stat-card__label">Verified Documents</span>
-            <strong class="stat-card__value" id="verifiedDocsCount">0</strong>
+          <div class="summary-pill">
+            <span class="summary-label">Verified docs</span>
+            <strong id="verifiedDocsCount">0</strong>
           </div>
         </div>
       </section>
 
-      <!-- 1. ELIGIBLE SCHEME SELECTOR & READINESS GAUGE -->
+      <!-- 1. Eligible Scheme Selector & Score Panel Grid -->
       <section class="readiness-grid">
         <!-- Scheme Dropdown Selector & Details -->
         <div class="card-box selector-panel">
@@ -195,16 +146,16 @@
             <h3>1. Select Eligible Scheme</h3>
             <span class="mini-badge success" id="schemeBadge">Eligible Schemes</span>
           </div>
-
+          
           <div class="filter-toggle-row">
             <label class="field-label" for="schemeSelector" id="selectorLabel">Showing All Available Schemes</label>
             <div class="toggle-mode-group">
-              <button type="button" id="toggleEligibleOnlyBtn" class="toggle-btn active">Eligible Schemes Only</button>
+              <button type="button" id="toggleEligibleOnlyBtn" class="toggle-btn active">✓ Eligible Schemes Only</button>
               <button type="button" id="toggleAllSchemesBtn" class="toggle-btn">Show All Schemes</button>
             </div>
           </div>
 
-          <select id="schemeSelector" class="scheme-select" aria-label="Select scheme to evaluate readiness">
+          <select id="schemeSelector" class="scheme-select">
             <option value="">Evaluating eligible schemes...</option>
           </select>
           <div id="schemeMeta" class="scheme-meta"></div>
@@ -227,7 +178,7 @@
         </div>
       </section>
 
-      <!-- 2. NEEDED DETAILS & DOCUMENT VERIFICATION GRID -->
+      <!-- 2. Needed Details & Document Verification Grid -->
       <section class="details-grid">
         <!-- Missing Demographic Details Form -->
         <div class="card-box details-box" id="missingDetailsBox">
@@ -253,12 +204,12 @@
           </div>
           <div id="requiredDocumentsList" class="list-stack"></div>
           <div class="action-row">
-            <button type="button" id="verifyDocumentsBtn" class="btn btn-primary wide">Verify Missing Documents</button>
+            <button type="button" id="verifyDocumentsBtn" class="primary-btn wide">Verify Missing Documents</button>
           </div>
         </div>
       </section>
 
-      <!-- 3. PROCEED TO APPLY / NEXT STEPS -->
+      <!-- 3. Proceed to Apply / Error Correction Next Steps -->
       <section class="card-box actions-panel" id="actionFlowBox">
         <div class="section-head">
           <h3>4. Next Steps & Application Readiness</h3>
@@ -268,7 +219,7 @@
         </div>
       </section>
 
-      <!-- 4. NEARBY SERVICE CENTERS & CORRECTION DESKS -->
+      <!-- 4. Nearby Service Center & Map Section -->
       <section class="card-box services-panel" id="servicesBox">
         <div class="section-head">
           <div>
@@ -281,13 +232,13 @@
         <div class="location-filter-bar">
           <div class="filter-field">
             <label for="readinessDistrictSelect">District</label>
-            <select id="readinessDistrictSelect" class="location-select" aria-label="Select district">
+            <select id="readinessDistrictSelect" class="location-select">
               <option value="">Select District</option>
             </select>
           </div>
           <div class="filter-field">
             <label for="readinessTalukSelect">Taluk</label>
-            <select id="readinessTalukSelect" class="location-select" disabled aria-label="Select taluk">
+            <select id="readinessTalukSelect" class="location-select" disabled>
               <option value="">Select district first</option>
             </select>
           </div>
@@ -301,20 +252,17 @@
           </div>
           <iframe id="serviceMapFrame" class="service-map-iframe"
             src="https://maps.google.com/maps?q=Arasu+e-Sevai+Centre+Tamil+Nadu&t=&z=12&ie=UTF8&iwloc=&output=embed"
-            loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
-            title="Nearby Government Service Centers Map">
+            loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
           </iframe>
         </div>
 
         <!-- Office Cards Grid -->
         <div id="serviceCards" class="service-cards"></div>
       </section>
-
     </main>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script type="module" src="./script.js"></script>
 </body>
-
 </html>
