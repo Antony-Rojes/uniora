@@ -1,6 +1,6 @@
 import { supabase } from '../../../common/js/supabase.js';
 import { getCurrentUser, getCurrentSession, onAuthStateChange } from '../../../common/js/auth.js';
-import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js?v=10';
+import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js?v=11';
 
 const SECRET_KEY = 'uniora_secure_2024';
 

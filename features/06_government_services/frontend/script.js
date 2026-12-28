@@ -13,7 +13,7 @@ import {
   initNavbarAuth,
   initActiveNavLink,
   initNavbarMenu
-} from '../../../common/js/navbar.js?v=10';
+} from '../../../common/js/navbar.js?v=11';
 
 
 // ==========================================================================

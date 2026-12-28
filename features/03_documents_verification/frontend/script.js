@@ -5,7 +5,7 @@
 
 import { supabase } from '../../../common/js/supabase.js';
 import { getCurrentUser, getCurrentSession } from '../../../common/js/auth.js';
-import { initNavbarAuth } from '../../../common/js/navbar.js?v=10';
+import { initNavbarAuth } from '../../../common/js/navbar.js?v=11';
 
 const API_BASE_URL = window.UNIORA_API_BASE_URL || window.ENV?.API_BASE_URL || (
     window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'

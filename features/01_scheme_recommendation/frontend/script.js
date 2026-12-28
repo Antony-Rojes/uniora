@@ -7,7 +7,7 @@
 
 import { supabase } from '../../../common/js/supabase.js';
 import * as authApi from '../../../common/js/auth.js';
-import { initNavbarAuth } from '../../../common/js/navbar.js?v=10';
+import { initNavbarAuth } from '../../../common/js/navbar.js?v=11';
 
 let schemesApi = null;
 let commonUtils = null;

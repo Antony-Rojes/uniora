@@ -6,7 +6,7 @@
 import { getCurrentUser, signOut } from '../../../common/js/auth.js';
 import { supabase } from '../../../common/js/supabase.js';
 import { $, setText, setLoadingState, formatDate } from '../../../common/js/common.js';
-import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js?v=10';
+import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js?v=11';
 
 let currentUser = null;
 let profileData = null;

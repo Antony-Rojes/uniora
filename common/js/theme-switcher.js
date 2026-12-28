@@ -1,7 +1,7 @@
 /* ==========================================================================
    UNIORA TEMPORARY THEME SWITCHER (ISOLATED MODULE)
    File: common/js/theme-switcher.js
-   Remove this file + import in navbar.js?v=10 + themes.css to revert cleanly.
+   Remove this file + import in navbar.js?v=11 + themes.css to revert cleanly.
    ========================================================================== */
 
 const THEME_STORAGE_KEY = 'uniora_temp_theme';

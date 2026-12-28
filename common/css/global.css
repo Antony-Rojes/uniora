@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import url('./themes.css?v=2');
 
 /* ==========================================================================
@@ -22,19 +21,19 @@
   --color-sky-dark: #0284C7;         /* Deep Sky Blue Interaction */
   --color-cyan: #22D3EE;             /* Soft Cyan Depth Accent */
 
-  /* --- Surface & Base Colors (3D Glassmorphism Dark Canvas) --- */
-  --color-background: #0B0D17;
-  --color-surface: rgba(255, 255, 255, 0.20);
-  --color-surface-subtle: rgba(255, 255, 255, 0.14);
-  --color-border: rgba(255, 255, 255, 0.30);
-  --color-border-subtle: rgba(255, 255, 255, 0.18);
-  --color-border-focus: #A78BFA;
+  /* --- Surface & Base Colors --- */
+  --color-background: #FFFFFF;       /* Dominant White */
+  --color-surface: #FFFFFF;          /* Pure White Component Surface */
+  --color-surface-subtle: #F5F7FF;   /* Soft Indigo-White Tint Surface */
+  --color-border: rgba(199, 210, 254, 0.55); /* Subtle Indigo-Lavender Border */
+  --color-border-subtle: #EEF2FF;    /* Subtle Extra Light Border */
+  --color-border-focus: #4F46E5;     /* Accessible Indigo Focus Outline */
 
   /* --- Text & Typography Colors --- */
-  --color-text-primary: #F8FAFC;
-  --color-text-secondary: #CBD5E1;
-  --color-text-muted: #94A3B8;
-  --color-text-on-primary: #FFFFFF;
+  --color-text-primary: #1E1B4B;     /* Deep Indigo-Slate Primary Text */
+  --color-text-secondary: #312E81;   /* High-Contrast Indigo Secondary Text */
+  --color-text-muted: #312E81;       /* High-Contrast Supporting Text */
+  --color-text-on-primary: #FFFFFF;  /* High Contrast White for Primary Actions */
 
   /* --- Soft Pastel Feature Accent Colors --- */
   --color-accent-blue-bg: #EBF3FE;
@@ -115,7 +114,7 @@
   --uniora-panel-subcard-bg: #F8FAFF;
 
   /* --- Typography Scale --- */
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-size-xs: 0.75rem;    /* 12px */
   --font-size-sm: 0.875rem;   /* 14px */
   --font-size-base: 1rem;     /* 16px */
@@ -161,52 +160,50 @@
   --transition-base: 0.35s ease-in-out;
   --transition-glass: 350ms ease-in-out;
 
-  /* --- Midnight Indigo-Violet 3D Liquid Glassmorphism Backdrop --- */
+  /* --- Indigo AI Prism Ambient Backdrop (Vibrant Full-Screen Layer) --- */
   --uniora-ambient-bg:
-    radial-gradient(ellipse 65% 48% at 10% 6%, rgba(124, 58, 237, 0.34) 0%, transparent 56%),
-    radial-gradient(ellipse 55% 45% at 88% 10%, rgba(56, 189, 248, 0.20) 0%, transparent 52%),
-    radial-gradient(ellipse 60% 50% at 62% 94%, rgba(99, 102, 241, 0.22) 0%, transparent 58%),
-    #05040E;
+    radial-gradient(at 0% 0%, #a78bfa 0, transparent 55%),
+    radial-gradient(at 100% 0%, #f0abfc 0, transparent 50%),
+    radial-gradient(at 0% 100%, #67e8f9 0, transparent 55%),
+    radial-gradient(at 100% 100%, #22d3ee 0, transparent 50%),
+    radial-gradient(at 50% 50%, #93c5fd 0, transparent 65%),
+    #c7d2fe;
 
-  /* A. FROSTED GLASS — Navigation, Sidebars, Drawers */
-  --glass-frosted-bg: linear-gradient(165deg, rgba(20, 16, 46, 0.68) 0%, rgba(9, 7, 24, 0.78) 100%);
-  --glass-frosted-bg-strong: linear-gradient(165deg, rgba(24, 20, 56, 0.78) 0%, rgba(12, 10, 32, 0.86) 100%);
-  --glass-frosted-border: rgba(216, 180, 254, 0.26);
-  --glass-frosted-border-outer: rgba(196, 181, 253, 0.24);
-  --glass-frosted-filter: blur(28px) saturate(165%);
+  /* A. FROSTED GLASS — Navigation, Sidebars, Drawers (Milky Translucent + High Blur) */
+  --glass-frosted-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.22) 100%);
+  --glass-frosted-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.34) 100%);
+  --glass-frosted-border: rgba(255, 255, 255, 0.78);
+  --glass-frosted-border-outer: rgba(199, 210, 254, 0.55);
+  --glass-frosted-filter: blur(24px) saturate(190%);
   --glass-frosted-shadow:
-    inset 0 1px 0 rgba(233, 213, 255, 0.32),
-    inset 0 0 22px rgba(139, 92, 246, 0.08),
-    0 22px 48px rgba(2, 1, 10, 0.68);
+    0 10px 32px rgba(37, 99, 235, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(199, 210, 254, 0.32);
 
-  /* B. BLUR GLASS — Cards, Stats, Scheme & Content Containers */
-  --glass-blur-bg:
-    radial-gradient(340px circle at var(--lg-x, 50%) var(--lg-y, 0%), rgba(167, 139, 250, 0.16), rgba(56, 189, 248, 0.05) 42%, transparent 74%),
-    linear-gradient(160deg, rgba(20, 16, 46, 0.60) 0%, rgba(10, 8, 26, 0.74) 100%);
-  --glass-blur-bg-hover:
-    radial-gradient(380px circle at var(--lg-x, 50%) var(--lg-y, 0%), rgba(196, 181, 253, 0.24), rgba(56, 189, 248, 0.08) 45%, transparent 76%),
-    linear-gradient(160deg, rgba(26, 21, 58, 0.70) 0%, rgba(14, 11, 34, 0.82) 100%);
-  --glass-blur-border: rgba(216, 180, 254, 0.24);
-  --glass-blur-border-outer: rgba(196, 181, 253, 0.24);
-  --glass-blur-filter: blur(28px) saturate(165%);
+  /* B. BLUR GLASS — Cards, Stats, Scheme & Content Containers (Translucent for Colour Depth) */
+  --glass-blur-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.24) 100%);
+  --glass-blur-bg-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.38) 100%);
+  --glass-blur-border: rgba(255, 255, 255, 0.78);
+  --glass-blur-border-outer: rgba(199, 210, 254, 0.55);
+  --glass-blur-filter: blur(16px) saturate(165%);
   --glass-blur-shadow:
-    inset 0 1px 0 rgba(233, 213, 255, 0.34),
-    inset 0 0 24px rgba(139, 92, 246, 0.07),
-    0 20px 46px rgba(2, 1, 10, 0.64);
+    0 8px 26px rgba(30, 27, 75, 0.06),
+    0 2px 6px rgba(37, 99, 235, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92);
   --glass-blur-shadow-hover:
-    inset 0 1px 0 rgba(243, 232, 255, 0.48),
-    inset 0 0 28px rgba(167, 139, 250, 0.16),
-    0 26px 56px rgba(2, 1, 10, 0.74),
-    0 0 28px rgba(139, 92, 246, 0.30);
+    0 18px 38px rgba(37, 99, 235, 0.16),
+    0 6px 16px rgba(124, 58, 237, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
 
   /* C. CLEAR GLASS — Primary CTAs, Highlighted Panels, Important Actions */
-  --glass-clear-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(139, 92, 246, 0.04) 100%);
-  --glass-clear-bg-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(139, 92, 246, 0.09) 100%);
-  --glass-clear-border: rgba(196, 181, 253, 0.30);
-  --glass-clear-filter: blur(24px) saturate(160%);
+  --glass-clear-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
+  --glass-clear-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(238, 242, 255, 0.40) 100%);
+  --glass-clear-border: rgba(255, 255, 255, 0.92);
+  --glass-clear-filter: blur(8px) saturate(145%);
   --glass-clear-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.20),
-    0 16px 36px rgba(4, 3, 18, 0.45);
+    0 4px 16px rgba(30, 27, 75, 0.07),
+    inset 0 1px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px rgba(37, 99, 235, 0.08);
 
   --glass-clear-primary-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.92) 0%, rgba(79, 70, 229, 0.95) 100%);
   --glass-clear-sky-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.90) 0%, rgba(14, 165, 233, 0.94) 100%);
@@ -255,47 +252,9 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background: var(--uniora-ambient-bg);
-}
-
-/* Living volumetric diagonal light beams behind liquid glass */
-body::after {
-  content: '';
-  position: fixed;
-  inset: -12%;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(122deg, transparent 14%, rgba(167, 139, 250, 0.24) 26%, rgba(56, 189, 248, 0.14) 34%, transparent 48%),
-    linear-gradient(58deg, transparent 52%, rgba(99, 102, 241, 0.22) 66%, rgba(196, 181, 253, 0.16) 74%, transparent 88%),
-    radial-gradient(circle at 22% 24%, rgba(139, 92, 246, 0.28) 0%, transparent 42%),
-    radial-gradient(circle at 78% 72%, rgba(56, 189, 248, 0.18) 0%, transparent 46%);
-  filter: blur(36px);
-  animation: unioraAuroraDrift 18s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-}
-
-@keyframes unioraAuroraDrift {
-  0% {
-    transform: translate3d(-2%, -1.5%, 0) scale(1);
-    opacity: 0.88;
-  }
-  50% {
-    transform: translate3d(2%, 1.5%, 0) scale(1.04);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(-1%, 2%, 0) scale(1.02);
-    opacity: 0.92;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::after {
-    animation: none !important;
-  }
+  background: var(--uniora-ambient-bg);
 }
 
 /* Keep layout wrappers transparent and align main content top edge with sidebar */
@@ -349,234 +308,6 @@ body:has(.app-layout) {
 .app-scroll-region > .dashboard-hero-banner-container {
   margin-top: 0 !important;
   padding-top: 0 !important;
-}
-
-/* Slim neutral scrollbar on scroll container */
-.app-scroll-region::-webkit-scrollbar {
-  width: 6px;
-}
-.app-scroll-region::-webkit-scrollbar-track {
-  background: transparent;
-}
-.app-scroll-region::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.42);
-  border-radius: 999px;
-}
-.app-scroll-region::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.65);
-}
-
-/* Unified 3D Glass Page Heading Containers Across All Feature Pages */
-.schemes-main > .page-heading,
-.ask-main > .page-heading,
-.readiness-main > .page-heading,
-.services-main > .page-heading,
-.dashboard-main > .clean-page-header-row,
-.container > .page-header,
-.faq-main > .faq-header-card,
-.profile-main > .profile-header-card {
-  background: rgba(255, 255, 255, 0.20) !important;
-  border: 1px solid rgba(255, 255, 255, 0.30) !important;
-  border-radius: 24px !important;
-  padding: 22px 26px !important;
-  backdrop-filter: blur(40px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
-  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.20), 0 20px 40px rgba(0, 0, 0, 0.30) !important;
-  margin-bottom: 22px !important;
-  color: #F8FAFC !important;
-}
-
-.schemes-main > .page-heading h1,
-.ask-main > .page-heading h1,
-.readiness-main > .page-heading h1,
-.services-main > .page-heading h1,
-.dashboard-main > .clean-page-header-row h1,
-.container > .page-header h1,
-.faq-main > .faq-header-card h1,
-.profile-main > .profile-header-card h1 {
-  color: #FFFFFF !important;
-}
-
-.schemes-main > .page-heading p,
-.ask-main > .page-heading p,
-.readiness-main > .page-heading p,
-.services-main > .page-heading p,
-.dashboard-main > .clean-page-header-row p,
-.container > .page-header p,
-.faq-main > .faq-header-card p,
-.profile-main > .profile-header-card p {
-  color: #CBD5E1 !important;
-}
-
-/* 3D Glassmorphism Shared Surface & Text Contrast Across All Pages */
-.card-box,
-.scheme-card,
-.doc-card,
-.quick-card,
-.office-card,
-.faq-item,
-.profile-card,
-.filters-panel,
-.filters-card,
-.scheme-controls-sticky,
-.documents-bar-container,
-.table-results-card,
-.stat-card,
-.compact-search-card,
-.section-title-card,
-.portals-card-container,
-.faq-action-card,
-.quote-banner,
-.location-panel,
-.office-guide-card {
-  background: var(--glass-blur-bg) !important;
-  border: 1px solid var(--glass-blur-border) !important;
-  border-radius: 22px !important;
-  backdrop-filter: var(--glass-blur-filter) !important;
-  -webkit-backdrop-filter: var(--glass-blur-filter) !important;
-  box-shadow: var(--glass-blur-shadow) !important;
-  color: #F8FAFC !important;
-}
-
-.scheme-card__title,
-.doc-card-title,
-.quick-card__title,
-.office-card__title,
-.faq-question,
-.section-head h3,
-.table-results-heading,
-.docs-summary-title,
-.meta-title,
-.score-ring-inner strong {
-  color: #FFFFFF !important;
-}
-
-.scheme-card__dept,
-.scheme-card__description,
-.doc-card-hint,
-.quick-card__desc,
-.office-card__meta,
-.faq-answer,
-.section-subtext,
-.docs-summary-status,
-.meta-dept,
-.meta-summary,
-.meta-overview-text,
-.meta-benefits-para,
-.meta-benefits-list,
-.meta-docs-numbered,
-.score-status,
-.score-ring-inner span {
-  color: #CBD5E1 !important;
-}
-
-.score-ring::before {
-  background: rgba(11, 13, 23, 0.90) !important;
-}
-
-.uniora-select__trigger,
-.scheme-select,
-.scheme-search-input,
-.search-input-box,
-.recent-searches-bar,
-.faq-search-input,
-.form-control {
-  background: rgba(255, 255, 255, 0.18) !important;
-  border-color: rgba(255, 255, 255, 0.30) !important;
-  color: #FFFFFF !important;
-}
-
-.uniora-select__menu {
-  background: rgba(15, 23, 42, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.30) !important;
-  backdrop-filter: blur(40px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
-  color: #F8FAFC !important;
-}
-
-/* Dark Liquid-Glass Inner Sub-Cards, Pills & Controls across All Pages */
-.how-readiness-card,
-.how-readiness-step,
-.card-subbox,
-.summary-pill,
-.readiness-hero {
-  background: rgba(255, 255, 255, 0.065) !important;
-  border: 1px solid rgba(216, 180, 254, 0.24) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 28px rgba(3, 2, 14, 0.42) !important;
-  backdrop-filter: blur(22px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
-  color: #F8FAFC !important;
-}
-
-.summary-pill.highlight {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.26) 0%, rgba(56, 189, 248, 0.14) 100%) !important;
-  border-color: rgba(196, 181, 253, 0.42) !important;
-}
-
-.how-readiness-title,
-.how-readiness-step strong,
-.summary-pill strong,
-.hero-copy h2 {
-  color: #FFFFFF !important;
-}
-
-.how-readiness-step span.how-step-desc,
-.summary-label,
-.hero-copy p {
-  color: #CBD5E1 !important;
-}
-
-.how-readiness-formula {
-  background: rgba(124, 58, 237, 0.18) !important;
-  border: 1px solid rgba(196, 181, 253, 0.30) !important;
-  color: #EDE9FE !important;
-}
-
-.toggle-mode-group {
-  background: rgba(15, 13, 40, 0.72) !important;
-  border: 1px solid rgba(216, 180, 254, 0.24) !important;
-  backdrop-filter: blur(18px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-}
-
-.toggle-btn:not(.active),
-.filter-btn:not(.active),
-.search-toggle-btn:not(.active),
-.filter-chip-btn:not(.active),
-.scheme-tab-btn:not(.active) {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(216, 180, 254, 0.26) !important;
-  color: #F1F5F9 !important;
-  backdrop-filter: blur(18px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
-}
-
-.toggle-btn.active,
-.filter-btn.active,
-.search-toggle-btn.active,
-.scheme-tab-btn.active {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.85) 0%, rgba(79, 70, 229, 0.88) 100%) !important;
-  border: 1px solid rgba(233, 213, 255, 0.55) !important;
-  color: #FFFFFF !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px rgba(124, 58, 237, 0.42) !important;
-}
-
-.department-popover-menu,
-.most-searched-bar {
-  background: rgba(15, 13, 40, 0.88) !important;
-  border: 1px solid rgba(216, 180, 254, 0.26) !important;
-  backdrop-filter: blur(28px) saturate(175%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(175%) !important;
-  color: #F8FAFC !important;
-}
-
-.doc-pill,
-.status-chip,
-.recent-search-chip {
-  background: rgba(255, 255, 255, 0.09) !important;
-  border-color: rgba(216, 180, 254, 0.26) !important;
-  color: #F1F5F9 !important;
 }
 
 /* Accessible Keyboard Focus Outline */
@@ -1380,15 +1111,15 @@ body,
 .uniora-card-surface {
   position: absolute;
   inset: 0;
-  border-radius: 24px;
+  border-radius: inherit;
   overflow: hidden;
   z-index: 0;
   pointer-events: none;
-  background: rgba(255, 255, 255, 0.20);
-  border: 1px solid rgba(255, 255, 255, 0.30);
-  backdrop-filter: blur(40px) saturate(180%);
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
-  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.20), 0 20px 40px rgba(0, 0, 0, 0.30);
+  background: var(--feature-card-fill, var(--glass-blur-bg, rgba(255, 255, 255, 0.78)));
+  border: 1.5px solid var(--feature-card-border, #ffffff);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--feature-card-shadow, 0 10px 28px rgba(49, 46, 129, 0.16));
   transform-origin: top center;
   transition:
     transform 450ms cubic-bezier(.22, 1, .36, 1),
@@ -1397,8 +1128,15 @@ body,
 }
 
 .feature-card .uniora-card-surface::before {
-  display: none !important;
-  content: none !important;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--card-accent, #2563EB);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .uniora-card-glow {

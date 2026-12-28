@@ -8,7 +8,7 @@
 
 import { supabase } from '../../../common/js/supabase.js';
 import { getCurrentUser, onAuthStateChange } from '../../../common/js/auth.js';
-import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js?v=10';
+import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js?v=8';
 import { AskUnioraRuleEngine } from './rule_engine.js';
 
 // ---------------------------------------------------------------------------
@@ -200,31 +200,6 @@ function handleFormSubmit(e) {
   handleUserQuery(text);
 }
 
-function addTypingIndicator() {
-  const row = document.createElement('div');
-  row.className = 'msg-row msg-row--assistant msg-row--typing';
-  row.setAttribute('role', 'status');
-  row.setAttribute('aria-live', 'polite');
-  row.innerHTML = `
-    <div class="msg-avatar" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/>
-      </svg>
-    </div>
-    <div class="msg-bubble-wrap">
-      <div class="msg-bubble msg-bubble--assistant msg-typing-bubble">
-        <span class="typing-dots" aria-label="Thinking">
-          <span></span><span></span><span></span>
-        </span>
-        <span class="typing-label">Searching schemes &amp; eligibility rules...</span>
-      </div>
-    </div>
-  `;
-  dom.chatLog.appendChild(row);
-  scrollToBottom();
-  return row;
-}
-
 function handleUserQuery(queryText) {
   if (!queryText || isGenerating) return;
 
@@ -236,39 +211,29 @@ function handleUserQuery(queryText) {
   // 2. Render User Message immediately
   addUserMessage(queryText);
 
-  // 3. Set generating lock, disable button, and show [...] typing indicator for >= 4s
+  // 3. Set generating lock and disable button briefly
   isGenerating = true;
   if (dom.sendBtn) dom.sendBtn.disabled = true;
-  const typingRow = addTypingIndicator();
-  const startedAt = performance.now();
 
+  // 4. Instant execution without artificial loading delay
+  // Using requestAnimationFrame allows browser to paint user message before computing
   requestAnimationFrame(() => {
-    let responsePayload = null;
-    try {
-      responsePayload = engine.processQuery(queryText);
-    } catch (err) {
-      console.error('[AskUniora] Error in rule engine processing:', err);
-      responsePayload = {
-        text: "An error occurred while evaluating your question. Please try asking again or select one of the suggested topics.",
-        followUps: engine.getDefaultFollowUps()
-      };
-    }
-
-    const elapsed = performance.now() - startedAt;
-    const remainingDelay = Math.max(4000 - elapsed, 0);
-
     setTimeout(() => {
       try {
-        if (typingRow && typingRow.parentNode) {
-          typingRow.remove();
-        }
-        addAssistantMessage(responsePayload);
+        const response = engine.processQuery(queryText);
+        addAssistantMessage(response);
+      } catch (err) {
+        console.error('[AskUniora] Error in rule engine processing:', err);
+        addAssistantMessage({
+          text: "An error occurred while evaluating your question. Please try asking again or select one of the suggested topics.",
+          followUps: engine.getDefaultFollowUps()
+        });
       } finally {
         isGenerating = false;
         if (dom.sendBtn) dom.sendBtn.disabled = false;
         if (dom.chatInput) dom.chatInput.focus();
       }
-    }, remainingDelay);
+    }, 40);
   });
 }
 

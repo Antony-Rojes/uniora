@@ -15,12 +15,12 @@
   >
 
   <!-- Common Stylesheets -->
-  <link rel="stylesheet" href="../common/css/global.css?v=20">
-  <link rel="stylesheet" href="../common/components/navbar.css?v=19">
+  <link rel="stylesheet" href="../common/css/global.css?v=14">
+  <link rel="stylesheet" href="../common/components/navbar.css?v=16">
   <link rel="stylesheet" href="../common/css/responsive.css?v=4">
 
   <!-- Dashboard Specific Styles -->
-  <link rel="stylesheet" href="./style.css?v=13">
+  <link rel="stylesheet" href="./style.css?v=12">
 </head>
 
 <body class="dashboard-page">
@@ -198,6 +198,51 @@
     </div>
 
     <!-- ==========================================================================
+         DASHBOARD HERO BANNER
+         ========================================================================== -->
+    <div
+      class="dashboard-hero-banner-container"
+      id="dashboardHeroBanner"
+    >
+      <div class="hero-glass-frame">
+        <img
+          src="../common/assets/uniora_dashboard.png"
+          alt="UNIORA Welfare Dashboard Banner"
+          class="dashboard-hero-banner"
+          loading="eager"
+          onerror="this.onerror=null; this.src='../common/assets/uniora_dashboard.png';"
+        />
+      </div>
+
+      <!-- Mobile-only readable HTML hero (shown on <= 768px) -->
+      <div class="dashboard-mobile-hero">
+        <span class="prism-hero-badge">
+          <span class="prism-hero-dot" aria-hidden="true"></span>
+          AI-POWERED CITIZEN WELFARE
+        </span>
+        <h2 class="prism-hero-title">UNIORA</h2>
+        <p class="prism-hero-tagline">CONNECTING PEOPLE. CREATING OPPORTUNITIES.</p>
+        <p class="prism-hero-desc">
+          Unified, intelligent access to Central &amp; Tamil Nadu welfare schemes, eligibility checks, document verification, and local citizen services.
+        </p>
+        <div class="prism-hero-actions">
+          <a
+            href="/features/01_scheme_recommendation/frontend/index.html"
+            class="prism-hero-btn prism-hero-btn-primary"
+          >
+            Explore Schemes
+          </a>
+          <a
+            href="/features/04_eligible_schemes/frontend/index.html"
+            class="prism-hero-btn prism-hero-btn-secondary"
+          >
+            Check Eligibility
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
          MAIN DASHBOARD CONTENT
          ========================================================================== -->
     <main
@@ -212,11 +257,11 @@
       ></div>
 
       <!-- ==========================================================================
-           WELCOME SECTION (Centered below navbar)
+           WELCOME & LIVE IST TIME SECTION
            ========================================================================== -->
       <section
         class="welcome-card-section"
-        aria-label="Citizen Greeting"
+        aria-label="Citizen Greeting and Live Time"
       >
         <div class="welcome-split-container">
 
@@ -235,51 +280,6 @@
 
         </div>
       </section>
-
-      <!-- ==========================================================================
-           DASHBOARD HERO BANNER (Below Welcome text)
-           ========================================================================== -->
-      <div
-        class="dashboard-hero-banner-container"
-        id="dashboardHeroBanner"
-      >
-        <div class="hero-glass-frame">
-          <img
-            src="../common/assets/uniora_dashboard.png"
-            alt="UNIORA Welfare Dashboard Banner"
-            class="dashboard-hero-banner"
-            loading="eager"
-            onerror="this.onerror=null; this.src='../common/assets/uniora_dashboard.png';"
-          />
-        </div>
-
-        <!-- Mobile-only readable HTML hero (shown on <= 768px) -->
-        <div class="dashboard-mobile-hero">
-          <span class="prism-hero-badge">
-            <span class="prism-hero-dot" aria-hidden="true"></span>
-            AI-POWERED CITIZEN WELFARE
-          </span>
-          <h2 class="prism-hero-title">UNIORA</h2>
-          <p class="prism-hero-tagline">CONNECTING PEOPLE. CREATING OPPORTUNITIES.</p>
-          <p class="prism-hero-desc">
-            Unified, intelligent access to Central &amp; Tamil Nadu welfare schemes, eligibility checks, document verification, and local citizen services.
-          </p>
-          <div class="prism-hero-actions">
-            <a
-              href="/features/01_scheme_recommendation/frontend/index.html"
-              class="prism-hero-btn prism-hero-btn-primary"
-            >
-              Explore Schemes
-            </a>
-            <a
-              href="/features/04_eligible_schemes/frontend/index.html"
-              class="prism-hero-btn prism-hero-btn-secondary"
-            >
-              Check Eligibility
-            </a>
-          </div>
-        </div>
-      </div>
 
       <!-- ==========================================================================
            STATISTICS KPI COUNTER
@@ -958,6 +958,24 @@
 
     </main>
 
+    <!-- ==========================================================================
+         FOOTER
+         ========================================================================== -->
+    <footer
+      class="dashboard-footer"
+      id="appFooter"
+    >
+      <div class="dashboard-footer-container">
+        <p class="dashboard-footer-text">
+          © 2026 UNIORA Platform. All Rights Reserved.
+        </p>
+
+        <p class="dashboard-footer-subtext">
+          An Initiative for Citizen Welfare &amp; Digital Empowerment
+        </p>
+      </div>
+    </footer>
+
   </div>
 
   <!-- Supabase JS Library -->
@@ -967,10 +985,6 @@
   <script
     type="module"
     src="./script.js?v=4"
-  ></script>
-  <script
-    type="module"
-    src="./dashboard-react.js?v=3"
   ></script>
 
 </body>

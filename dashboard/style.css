@@ -218,53 +218,42 @@ html, body {
    3. COMPACT TWO-HALVES WELCOME & LIVE TIME CONTAINER (Centered Clock UI)
    -------------------------------------------------------------------------- */
 .welcome-card-section {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .welcome-split-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--glass-blur-bg, linear-gradient(155deg, rgba(255, 255, 255, 0.085), rgba(139, 92, 246, 0.04)));
-  border: 1px solid var(--glass-blur-border, rgba(196, 181, 253, 0.26));
-  border-radius: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--glass-blur-bg, rgba(255, 255, 255, 0.65));
+  border: 1px solid var(--glass-blur-border, rgba(255, 255, 255, 0.62));
+  border-radius: 16px;
   overflow: hidden;
-  backdrop-filter: var(--glass-blur-filter, blur(28px) saturate(165%));
-  -webkit-backdrop-filter: var(--glass-blur-filter, blur(28px) saturate(165%));
-  box-shadow: var(--glass-blur-shadow, 0 24px 56px rgba(4, 3, 18, 0.56), inset 0 1px 1px rgba(255, 255, 255, 0.18));
+  backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  -webkit-backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  box-shadow: var(--glass-blur-shadow);
 }
 
 .welcome-left-half {
   background: transparent;
-  padding: 22px 28px;
+  padding: 18px 24px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  text-align: center;
-  width: 100%;
 }
 
 .welcome-heading {
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: -0.025em;
-  color: #FFFFFF;
-  margin: 0 0 6px 0;
-  line-height: 1.2;
+  color: var(--c-navy);
+  margin: 0 0 4px 0;
+  line-height: 1.25;
 }
 
 .welcome-subtext {
-  font-size: 15px;
-  color: #CBD5E1;
+  font-size: 16px;
+  color: var(--color-text-secondary, #312E81);
   margin: 0;
-  line-height: 1.5;
-  max-width: 680px;
-}
-
-.dashboard-hero-banner-container {
-  margin: 0 0 22px 0 !important;
-  padding: 0 !important;
+  line-height: 1.4;
 }
 
 /* Right Half: Centered Digital Clock Console */
@@ -623,43 +612,29 @@ html, body {
 }
 
 :root {
-  --feature-card-fill: var(--glass-blur-bg, linear-gradient(155deg, rgba(255, 255, 255, 0.085), rgba(139, 92, 246, 0.04)));
-  --feature-card-border: var(--glass-blur-border, rgba(196, 181, 253, 0.26));
-  --feature-card-shadow: var(--glass-blur-shadow, 0 24px 56px rgba(4, 3, 18, 0.56), inset 0 1px 1px rgba(255, 255, 255, 0.18));
-  --feature-card-shadow-hover: var(--glass-blur-shadow-hover, 0 28px 60px rgba(4, 3, 18, 0.68), 0 0 26px rgba(139, 92, 246, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.26));
+  --feature-card-fill: rgba(255, 255, 255, 0.78);
+  --feature-card-border: #ffffff;
+  --feature-card-shadow: 0 10px 28px rgba(49, 46, 129, 0.20);
+  --feature-card-shadow-hover: 0 18px 38px rgba(49, 46, 129, 0.30);
 }
 
 .feature-card {
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
-  padding: 22px;
+  border-radius: 18px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 164px;
-  background: var(--feature-card-fill);
-  border: 1px solid var(--feature-card-border);
-  backdrop-filter: var(--glass-blur-filter, blur(28px) saturate(165%));
-  -webkit-backdrop-filter: var(--glass-blur-filter, blur(28px) saturate(165%));
-  transition: transform 240ms ease, box-shadow 240ms ease, background 240ms ease, border-color 240ms ease;
+  min-height: 160px;
+  background:
+    radial-gradient(circle at 100% 0%, var(--card-corner-tint, rgba(37, 99, 235, 0.14)) 0%, transparent 56%),
+    var(--feature-card-fill);
+  border: 1.5px solid var(--feature-card-border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  transition: transform 350ms ease-in-out, box-shadow 350ms ease-in-out, background 350ms ease-in-out, border-color 350ms ease-in-out;
   box-shadow: var(--feature-card-shadow);
-}
-
-.feature-card-title,
-.section-title,
-.stat-number,
-.portals-title,
-.portal-name {
-  color: #FFFFFF !important;
-}
-
-.feature-card-description,
-.stat-label,
-.portals-subtext,
-.portal-domain,
-.portals-disclaimer {
-  color: #CBD5E1 !important;
 }
 
 .feature-card-top {
@@ -670,9 +645,9 @@ html, body {
 }
 
 .feature-icon-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
   background: var(--card-accent, #2563EB);
   color: #ffffff;
   border: none;

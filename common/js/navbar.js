@@ -1,11 +1,11 @@
 /* ==========================================================================
    UNIORA PLATFORM — COMMON NAVBAR MODULE
-   File: common/js/navbar.js?v=10
+   File: common/js/navbar.js?v=8
    ========================================================================== */
 
 import { supabase } from './supabase.js';
 import { getCurrentUser, onAuthStateChange } from './auth.js';
-import { mountReactHeaderEnhancements } from './uniora-react-ui.js?v=6';
+import { initThemeSwitcher } from './theme-switcher.js?v=1';
 
 /* ==========================================================================
    CONFIGURATION
@@ -940,39 +940,11 @@ function portalOverlayModals() {
   });
 }
 
-function initBrandSvgLogo() {
-  const brand = document.querySelector('.navbar-brand');
-  if (!brand || brand.dataset.svgLogoReady === '1') return;
-  brand.dataset.svgLogoReady = '1';
-  brand.innerHTML = `
-    <span class="uniora-svg-logo">
-      <svg class="uniora-logo-mark" width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="unioraLogoGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#0F172A"/>
-            <stop offset="55%" stop-color="#4F46E5"/>
-            <stop offset="100%" stop-color="#0284C7"/>
-          </linearGradient>
-        </defs>
-        <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#unioraLogoGrad)"/>
-        <path d="M12 11.5V19.5C12 22.8137 14.6863 25.5 18 25.5C21.3137 25.5 24 22.8137 24 19.5V11.5" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round"/>
-        <circle cx="18" cy="11.5" r="2.2" fill="#38BDF8"/>
-      </svg>
-      <span class="uniora-logo-wordmark">UNIORA</span>
-    </span>
-  `;
-}
-
 function setupNavbar() {
-  try {
-    document.documentElement.removeAttribute('data-uniora-theme');
-    localStorage.removeItem('uniora_theme');
-  } catch (e) {}
-  mountReactHeaderEnhancements();
-  initBrandSvgLogo();
   initActiveNavLink();
   initNavbarMenu();
   initNavbarClock();
+  initThemeSwitcher();
   initAppScrollContainer();
   initScrollHeaderTitle();
   portalOverlayModals();

@@ -5,7 +5,7 @@
 
 import { getCurrentUser, resolveAuthRoute } from '../common/js/auth.js';
 import { supabase } from '../common/js/supabase.js';
-import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../common/js/navbar.js?v=10';
+import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../common/js/navbar.js?v=11';
 import { $, setText } from '../common/js/common.js';
 
 
