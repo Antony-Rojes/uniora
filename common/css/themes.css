@@ -1,0 +1,1086 @@
+/* ==========================================================================
+   UNIORA TEMPORARY THEME SWITCHER & 4 COLOUR THEMES (ISOLATED MODULE)
+   File: common/css/themes.css
+   Remove this file + import + switcher JS to cleanly revert to default.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. THEME SWITCHER DROPDOWN UI (Top-Right Header Beside Clock)
+   -------------------------------------------------------------------------- */
+.theme-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 1250;
+}
+
+.theme-switcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(238, 242, 255, 0.30) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.92);
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 250ms ease-in-out, box-shadow 250ms ease-in-out, background 250ms ease-in-out;
+}
+
+.theme-switcher-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 242, 254, 0.46) 100%);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.16), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.theme-switcher-btn:active {
+  transform: scale(0.97);
+}
+
+.theme-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.theme-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.theme-switcher-chevron {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.7;
+  transition: transform 200ms ease;
+}
+
+.theme-switcher.is-open .theme-switcher-chevron {
+  transform: rotate(180deg);
+}
+
+.theme-switcher-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 224px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--uniora-dropdown-bg, linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(238, 242, 255, 0.76) 100%));
+  border: 1px solid var(--glass-frosted-border, rgba(255, 255, 255, 0.86));
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.88);
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 1300;
+}
+
+.theme-switcher.is-open .theme-switcher-menu {
+  display: flex;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-primary, #1E1B4B);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.theme-option:hover {
+  background: rgba(124, 58, 237, 0.14);
+  border-color: rgba(124, 58, 237, 0.28);
+}
+
+.theme-option.is-selected {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.22) 0%, rgba(99, 102, 241, 0.16) 100%);
+  border-color: rgba(124, 58, 237, 0.45);
+  font-weight: 700;
+}
+
+.theme-option-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.theme-option-check {
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+}
+
+.theme-option.is-selected .theme-option-check {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .theme-switcher-btn {
+    min-height: 36px;
+    padding: 4px 8px;
+    border-radius: 11px;
+  }
+  .theme-switcher-label {
+    display: none;
+  }
+  .theme-switcher-menu {
+    right: -36px;
+  }
+}
+
+/* ==========================================================================
+   THEME 2: CHAMPAGNE BRONZE (Soft Gold #FFEB97 + Bronze #553714)
+   ========================================================================== */
+html[data-uniora-theme="champagne-bronze"] {
+  --sidebar-ambient-1: rgba(255, 235, 151, 0.65);
+  --sidebar-ambient-2: rgba(212, 175, 115, 0.45);
+  --sidebar-ambient-3: rgba(255, 235, 151, 0.50);
+  --sidebar-glass-bg: linear-gradient(160deg, rgba(255, 252, 242, 0.46), rgba(255, 235, 151, 0.16));
+  --sidebar-active-bg: linear-gradient(135deg, rgba(85, 55, 20, 0.90) 0%, rgba(110, 74, 30, 0.92) 100%);
+  --sidebar-active-color: #FFEB97;
+  --sidebar-link-color: #553714;
+  --color-primary: #553714;
+  --color-primary-dark: #3D270E;
+  --color-primary-hover: #6E4A1E;
+  --color-primary-light: #FFF5CC;
+  --color-primary-surface: #FDF9EE;
+  --color-border: rgba(168, 128, 72, 0.30);
+  --color-border-focus: #553714;
+  --color-text-primary: #3B260D;
+  --color-text-secondary: #553714;
+  --color-text-muted: #553714;
+  --uniora-dropdown-bg: linear-gradient(145deg, rgba(255, 252, 242, 0.90) 0%, rgba(255, 235, 151, 0.42) 100%);
+
+  --c-navy: #3B260D;
+  --c-navy-light: #553714;
+  --c-red: #553714;
+  --c-red-dark: #3D270E;
+  --c-red-light: #FFF5CC;
+  --uniora-avatar-bg: linear-gradient(135deg, #553714 0%, #3D270E 100%);
+  --c-text-main: #3B260D;
+  --c-text-muted: #7C5D34;
+  --c-border: rgba(168, 128, 72, 0.32);
+
+  --uniora-ambient-bg:
+    radial-gradient(ellipse 60% 50% at 8% 8%, rgba(255, 235, 151, 0.58) 0%, rgba(245, 215, 125, 0.24) 50%, transparent 78%),
+    radial-gradient(ellipse 55% 46% at 92% 12%, rgba(212, 175, 115, 0.34) 0%, transparent 74%),
+    radial-gradient(ellipse 56% 48% at 82% 76%, rgba(255, 235, 151, 0.42) 0%, transparent 76%),
+    radial-gradient(ellipse 50% 45% at 15% 80%, rgba(180, 140, 84, 0.16) 0%, transparent 72%),
+    linear-gradient(180deg, #FFFDF7 0%, #FBF4E2 55%, #F4E7C8 100%);
+
+  --glass-blur-bg: linear-gradient(145deg, rgba(255, 252, 244, 0.76) 0%, rgba(255, 235, 151, 0.26) 100%);
+  --glass-blur-bg-hover: linear-gradient(145deg, rgba(255, 253, 248, 0.90) 0%, rgba(255, 235, 151, 0.40) 100%);
+  --glass-blur-border: rgba(180, 140, 84, 0.35);
+  --glass-blur-shadow: 0 8px 24px rgba(85, 55, 20, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --glass-blur-shadow-hover: 0 16px 34px rgba(85, 55, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --glass-clear-primary-bg: linear-gradient(135deg, rgba(85, 55, 20, 0.92) 0%, rgba(61, 39, 14, 0.96) 100%);
+}
+
+html[data-uniora-theme="champagne-bronze"] .navbar {
+  background: linear-gradient(135deg, rgba(255, 252, 242, 0.68) 0%, rgba(255, 235, 151, 0.32) 100%);
+  border-color: rgba(255, 248, 225, 0.90);
+  box-shadow: 0 12px 32px rgba(85, 55, 20, 0.10), inset 0 1.5px 1px rgba(255, 255, 255, 0.94);
+}
+
+html[data-uniora-theme="champagne-bronze"] .navbar::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(180, 140, 84, 0.45) 50%, transparent 100%);
+}
+
+html[data-uniora-theme="champagne-bronze"] .navbar-container .navbar-wordmark,
+html[data-uniora-theme="champagne-bronze"] .navbar-clock,
+html[data-uniora-theme="champagne-bronze"] .theme-switcher-btn {
+  background: linear-gradient(135deg, rgba(255, 252, 242, 0.68) 0%, rgba(255, 235, 151, 0.34) 100%);
+  border-color: rgba(255, 255, 255, 0.88);
+  color: #3B260D;
+}
+
+html[data-uniora-theme="champagne-bronze"] .navbar-clock-time { color: #3B260D; }
+html[data-uniora-theme="champagne-bronze"] .navbar-clock-date { color: #6E4F28; }
+
+html[data-uniora-theme="champagne-bronze"] .navbar-menu {
+  background: linear-gradient(180deg, rgba(255, 252, 242, 0.78) 0%, rgba(248, 238, 212, 0.68) 100%);
+  border-color: rgba(255, 255, 255, 0.86);
+}
+
+html[data-uniora-theme="champagne-bronze"] .navbar-link { color: #6E4F28; }
+html[data-uniora-theme="champagne-bronze"] .navbar-link-icon { color: #8C6635; }
+html[data-uniora-theme="champagne-bronze"] .navbar-link:hover {
+  background: rgba(255, 235, 151, 0.38);
+  color: #3B260D;
+}
+html[data-uniora-theme="champagne-bronze"] .navbar-link.active {
+  background: linear-gradient(135deg, #553714 0%, #3D270E 100%) !important;
+  color: #FFEB97 !important;
+  border-color: rgba(255, 235, 151, 0.55) !important;
+}
+html[data-uniora-theme="champagne-bronze"] .navbar-link.active .navbar-link-icon { color: #FFEB97 !important; }
+
+html[data-uniora-theme="champagne-bronze"] .navbar-login,
+html[data-uniora-theme="champagne-bronze"] .primary-btn,
+html[data-uniora-theme="champagne-bronze"] .scheme-card__cta,
+html[data-uniora-theme="champagne-bronze"] .toggle-btn.active {
+  background: linear-gradient(135deg, #553714 0%, #3D270E 100%) !important;
+  color: #FFEB97 !important;
+  border-color: rgba(255, 235, 151, 0.45) !important;
+}
+
+html[data-uniora-theme="champagne-bronze"] .hero-glass-frame,
+html[data-uniora-theme="champagne-bronze"] .welcome-split-container,
+html[data-uniora-theme="champagne-bronze"] .stat-card,
+html[data-uniora-theme="champagne-bronze"] .compact-search-card,
+html[data-uniora-theme="champagne-bronze"] .section-title-card,
+html[data-uniora-theme="champagne-bronze"] .portals-card-container,
+html[data-uniora-theme="champagne-bronze"] .faq-action-card,
+html[data-uniora-theme="champagne-bronze"] .quote-banner,
+html[data-uniora-theme="champagne-bronze"] .dashboard-footer,
+html[data-uniora-theme="champagne-bronze"] .card-box,
+html[data-uniora-theme="champagne-bronze"] .scheme-card,
+html[data-uniora-theme="champagne-bronze"] .doc-card,
+html[data-uniora-theme="champagne-bronze"] .quick-card,
+html[data-uniora-theme="champagne-bronze"] .office-card,
+html[data-uniora-theme="champagne-bronze"] .location-panel,
+html[data-uniora-theme="champagne-bronze"] .faq-page-heading,
+html[data-uniora-theme="champagne-bronze"] .faq-search-card,
+html[data-uniora-theme="champagne-bronze"] .faq-item,
+html[data-uniora-theme="champagne-bronze"] .profile-summary-card,
+html[data-uniora-theme="champagne-bronze"] .profile-section,
+html[data-uniora-theme="champagne-bronze"] .documents-bar-container,
+html[data-uniora-theme="champagne-bronze"] .profile-card,
+html[data-uniora-theme="champagne-bronze"] .starter-card,
+html[data-uniora-theme="champagne-bronze"] .filters-panel,
+html[data-uniora-theme="champagne-bronze"] .scheme-controls-sticky,
+html[data-uniora-theme="champagne-bronze"] .scheme-content-card {
+  background: linear-gradient(145deg, rgba(255, 252, 244, 0.78) 0%, rgba(255, 235, 151, 0.24) 100%) !important;
+  border-color: rgba(180, 140, 84, 0.34) !important;
+}
+
+html[data-uniora-theme="champagne-bronze"] {
+  --feature-card-fill: rgba(255, 251, 235, 0.84);
+  --feature-card-border: rgba(255, 248, 220, 0.95);
+  --feature-card-shadow: 0 10px 28px rgba(85, 55, 20, 0.16);
+  --feature-card-shadow-hover: 0 18px 38px rgba(85, 55, 20, 0.24);
+  --uniora-nextstep-bg: linear-gradient(120deg, #78350F 0%, #553714 55%, #B45309 100%);
+  --uniora-nextstep-border: rgba(255, 235, 151, 0.55);
+  --uniora-nextstep-btn-color: #553714;
+}
+
+html[data-uniora-theme="champagne-bronze"] h1,
+html[data-uniora-theme="champagne-bronze"] h2,
+html[data-uniora-theme="champagne-bronze"] h3,
+html[data-uniora-theme="champagne-bronze"] h4,
+html[data-uniora-theme="champagne-bronze"] .welcome-heading,
+html[data-uniora-theme="champagne-bronze"] .stat-number,
+html[data-uniora-theme="champagne-bronze"] .feature-card-title,
+html[data-uniora-theme="champagne-bronze"] .portal-name,
+html[data-uniora-theme="champagne-bronze"] .page-title,
+html[data-uniora-theme="champagne-bronze"] .page-heading__title,
+html[data-uniora-theme="champagne-bronze"] .page-title-clean {
+  color: #3B260D !important;
+}
+
+html[data-uniora-theme] .eligibility-cta-banner .cta-title {
+  color: #FFFFFF !important;
+}
+
+html[data-uniora-theme="champagne-bronze"] .welcome-subtext,
+html[data-uniora-theme="champagne-bronze"] .stat-label,
+html[data-uniora-theme="champagne-bronze"] .feature-card-description,
+html[data-uniora-theme="champagne-bronze"] .portal-domain,
+html[data-uniora-theme="champagne-bronze"] .portals-subtext,
+html[data-uniora-theme="champagne-bronze"] .section-subtext {
+  color: #6E4F28 !important;
+}
+
+html[data-uniora-theme="champagne-bronze"] .scheme-search-input,
+html[data-uniora-theme="champagne-bronze"] .scheme-select,
+html[data-uniora-theme="champagne-bronze"] .portal-item {
+  background: rgba(255, 253, 245, 0.72) !important;
+  border-color: rgba(180, 140, 84, 0.36) !important;
+  color: #3B260D !important;
+}
+
+/* ==========================================================================
+   THEME 3: OBSIDIAN EMBER (Dark — #14110D, Amber #F59E0B, Teal #2DD4BF, Sand #B48C64)
+   ========================================================================== */
+html[data-uniora-theme="obsidian-ember"] {
+  --sidebar-ambient-1: rgba(45, 212, 191, 0.36);
+  --sidebar-ambient-2: rgba(245, 158, 11, 0.34);
+  --sidebar-ambient-3: rgba(180, 140, 100, 0.30);
+  --sidebar-glass-bg: linear-gradient(160deg, rgba(36, 30, 24, 0.52), rgba(20, 17, 13, 0.28));
+  --sidebar-glass-border: rgba(180, 140, 100, 0.42);
+  --sidebar-pill-bg: linear-gradient(180deg, rgba(44, 37, 29, 0.55) 0%, rgba(28, 24, 19, 0.35) 100%);
+  --sidebar-pill-border: rgba(180, 140, 100, 0.35);
+  --sidebar-pill-hover-bg: linear-gradient(180deg, rgba(58, 48, 37, 0.72) 0%, rgba(36, 30, 24, 0.48) 100%);
+  --sidebar-link-color: #D6C7B2;
+  --sidebar-link-hover-color: #F5EFE6;
+  --sidebar-active-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.88) 0%, rgba(217, 119, 6, 0.92) 100%);
+  --sidebar-active-color: #14110D;
+  --color-primary: #F59E0B;
+  --color-primary-dark: #D97706;
+  --color-primary-hover: #FBBF24;
+  --color-primary-light: rgba(245, 158, 11, 0.16);
+  --color-primary-surface: #1B1712;
+  --color-background: #14110D;
+  --color-surface: #1F1A14;
+  --color-surface-subtle: #262018;
+  --color-border: rgba(180, 140, 100, 0.28);
+  --color-border-focus: #F59E0B;
+  --color-text-primary: #F5EFE6;
+  --color-text-secondary: #E7DCCB;
+  --color-text-muted: #D6C7B2;
+  --uniora-dropdown-bg: linear-gradient(145deg, rgba(30, 25, 20, 0.92) 0%, rgba(20, 17, 13, 0.90) 100%);
+
+  --c-navy: #F5EFE6;
+  --c-navy-light: #F59E0B;
+  --c-red: #F59E0B;
+  --c-red-dark: #D97706;
+  --c-red-light: rgba(245, 158, 11, 0.16);
+  --uniora-avatar-bg: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  --c-text-main: #F5EFE6;
+  --c-text-muted: #D6C7B2;
+  --c-border: rgba(180, 140, 100, 0.28);
+
+  --uniora-ambient-bg:
+    radial-gradient(ellipse 58% 48% at 8% 10%, rgba(45, 212, 191, 0.16) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 46% at 90% 12%, rgba(245, 158, 11, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 48% at 82% 76%, rgba(180, 140, 100, 0.15) 0%, transparent 72%),
+    radial-gradient(ellipse 50% 45% at 18% 82%, rgba(45, 212, 191, 0.10) 0%, transparent 70%),
+    linear-gradient(180deg, #14110D 0%, #191510 55%, #120F0C 100%);
+
+  --glass-blur-bg: linear-gradient(145deg, rgba(34, 29, 23, 0.84) 0%, rgba(24, 20, 16, 0.72) 100%);
+  --glass-blur-bg-hover: linear-gradient(145deg, rgba(44, 37, 29, 0.92) 0%, rgba(30, 25, 20, 0.82) 100%);
+  --glass-blur-border: rgba(180, 140, 100, 0.28);
+  --glass-blur-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-blur-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(245, 158, 11, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --glass-clear-primary-bg: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  --feature-card-fill: rgba(28, 24, 19, 0.84);
+  --feature-card-border: rgba(180, 140, 100, 0.36);
+  --feature-card-shadow: 0 12px 30px rgba(0, 0, 0, 0.50);
+  --feature-card-shadow-hover: 0 20px 42px rgba(0, 0, 0, 0.68);
+  --uniora-warning-bg: rgba(58, 38, 10, 0.90);
+  --uniora-warning-border: #F59E0B;
+  --uniora-warning-accent: #FBBF24;
+  --uniora-warning-text: #FEF3C7;
+  --uniora-warning-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+  --uniora-error-bg: rgba(58, 18, 22, 0.92);
+  --uniora-error-border: #F87171;
+  --uniora-error-accent: #EF4444;
+  --uniora-error-text: #FEE2E2;
+  --uniora-error-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+  --uniora-nextstep-bg: linear-gradient(120deg, rgba(124, 58, 237, 0.86) 0%, rgba(79, 70, 229, 0.86) 50%, rgba(14, 116, 144, 0.88) 100%);
+  --uniora-nextstep-border: rgba(255, 255, 255, 0.35);
+  --uniora-nextstep-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), inset 0 1.5px 1px rgba(255, 255, 255, 0.25);
+  --uniora-nextstep-btn-color: #5B21B6;
+  --uniora-drawer-backdrop: rgba(10, 8, 6, 0.72);
+  --uniora-panel-bg: #16120E;
+  --uniora-panel-border: rgba(180, 140, 100, 0.38);
+  --uniora-panel-shadow: -20px 0 52px rgba(0, 0, 0, 0.68), inset 1px 0 0 rgba(255, 255, 255, 0.12);
+  --uniora-panel-divider: rgba(180, 140, 100, 0.28);
+  --uniora-panel-card-bg: #1F1A14;
+  --uniora-panel-card-border: rgba(180, 140, 100, 0.30);
+  --uniora-panel-card-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  --uniora-panel-text: #F5EFE6;
+  --uniora-panel-text-muted: #E7DCCB;
+  --uniora-panel-subcard-bg: #262018;
+}
+
+html[data-uniora-theme="obsidian-ember"] body {
+  color: #F5EFE6;
+}
+
+html[data-uniora-theme="obsidian-ember"] .navbar {
+  background: linear-gradient(135deg, rgba(30, 25, 20, 0.78) 0%, rgba(20, 17, 13, 0.68) 60%, rgba(22, 34, 33, 0.68) 100%);
+  border-color: rgba(180, 140, 100, 0.34);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1.5px 1px rgba(255, 255, 255, 0.12);
+}
+
+html[data-uniora-theme="obsidian-ember"] .navbar::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(45, 212, 191, 0.45) 35%, rgba(245, 158, 11, 0.50) 70%, transparent 100%);
+}
+
+html[data-uniora-theme="obsidian-ember"] .navbar-container .navbar-wordmark,
+html[data-uniora-theme="obsidian-ember"] .navbar-clock,
+html[data-uniora-theme="obsidian-ember"] .theme-switcher-btn,
+html[data-uniora-theme="obsidian-ember"] .navbar-toggle {
+  background: linear-gradient(135deg, rgba(44, 37, 29, 0.78) 0%, rgba(28, 24, 19, 0.64) 100%);
+  border-color: rgba(180, 140, 100, 0.38);
+  color: #F5EFE6;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+html[data-uniora-theme="obsidian-ember"] .navbar-toggle-bar {
+  background: #F59E0B;
+}
+
+html[data-uniora-theme="obsidian-ember"] .navbar-clock-time { color: #F5EFE6; }
+html[data-uniora-theme="obsidian-ember"] .navbar-clock-date { color: #B48C64; }
+
+html[data-uniora-theme="obsidian-ember"] .theme-switcher-menu,
+html[data-uniora-theme="obsidian-ember"] .uniora-select__menu,
+html[data-uniora-theme="obsidian-ember"] .department-popover-menu {
+  background: rgba(26, 22, 17, 0.90) !important;
+  border-color: rgba(180, 140, 100, 0.42) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65) !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .theme-option,
+html[data-uniora-theme="obsidian-ember"] .uniora-select__option,
+html[data-uniora-theme="obsidian-ember"] .popover-opt-btn {
+  color: #F5EFE6 !important;
+}
+html[data-uniora-theme="obsidian-ember"] .theme-option:hover,
+html[data-uniora-theme="obsidian-ember"] .uniora-select__option:hover:not(:disabled),
+html[data-uniora-theme="obsidian-ember"] .uniora-select__option.is-focused:not(:disabled),
+html[data-uniora-theme="obsidian-ember"] .popover-opt-btn:hover {
+  background: rgba(124, 58, 237, 0.26) !important;
+  border-color: rgba(167, 139, 250, 0.45) !important;
+  color: #FFFFFF !important;
+}
+html[data-uniora-theme="obsidian-ember"] .theme-option.is-selected,
+html[data-uniora-theme="obsidian-ember"] .uniora-select__option.is-selected,
+html[data-uniora-theme="obsidian-ember"] .popover-opt-btn.active {
+  background: rgba(124, 58, 237, 0.36) !important;
+  border-color: rgba(167, 139, 250, 0.65) !important;
+  color: #FFFFFF !important;
+}
+html[data-uniora-theme="obsidian-ember"] .uniora-select__trigger {
+  background: rgba(24, 20, 16, 0.85) !important;
+  border-color: rgba(180, 140, 100, 0.36) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .navbar-menu {
+  background: linear-gradient(180deg, rgba(28, 23, 18, 0.88) 0%, rgba(20, 17, 13, 0.84) 100%);
+  border-color: rgba(180, 140, 100, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-uniora-theme="obsidian-ember"] .sidebar-collapse-btn {
+  background: rgba(44, 37, 29, 0.85);
+  border-color: rgba(180, 140, 100, 0.35);
+  color: #D6C7B2;
+}
+
+html[data-uniora-theme="obsidian-ember"] .navbar-menu .navbar-link,
+html[data-uniora-theme="obsidian-ember"] .navbar-link { color: #D6C7B2; }
+html[data-uniora-theme="obsidian-ember"] .navbar-link-icon { color: #B48C64; }
+html[data-uniora-theme="obsidian-ember"] .navbar-link:hover {
+  background: rgba(180, 140, 100, 0.16);
+  border-color: rgba(180, 140, 100, 0.35);
+  color: #F5EFE6;
+}
+html[data-uniora-theme="obsidian-ember"] .navbar-link:hover .navbar-link-icon { color: #F59E0B; }
+html[data-uniora-theme="obsidian-ember"] .navbar-link.active {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+  border-color: rgba(251, 191, 36, 0.75) !important;
+  color: #14110D !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+html[data-uniora-theme="obsidian-ember"] .navbar-link.active .navbar-link-icon { color: #14110D !important; }
+
+html[data-uniora-theme="obsidian-ember"] .navbar-login,
+html[data-uniora-theme="obsidian-ember"] .primary-btn,
+html[data-uniora-theme="obsidian-ember"] .scheme-card__cta,
+html[data-uniora-theme="obsidian-ember"] .toggle-btn.active {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+  color: #14110D !important;
+  border-color: rgba(251, 191, 36, 0.65) !important;
+  font-weight: 800;
+}
+
+html[data-uniora-theme="obsidian-ember"] .sidebar-profile-slot .navbar-profile {
+  background: rgba(38, 32, 24, 0.85);
+  border-color: rgba(180, 140, 100, 0.35);
+  color: #F5EFE6;
+}
+html[data-uniora-theme="obsidian-ember"] .navbar-user-name { color: #F5EFE6; }
+
+html[data-uniora-theme="obsidian-ember"] .hero-glass-frame,
+html[data-uniora-theme="obsidian-ember"] .dashboard-mobile-hero,
+html[data-uniora-theme="obsidian-ember"] .welcome-split-container,
+html[data-uniora-theme="obsidian-ember"] .stat-card,
+html[data-uniora-theme="obsidian-ember"] .compact-search-card,
+html[data-uniora-theme="obsidian-ember"] .section-title-card,
+html[data-uniora-theme="obsidian-ember"] .portals-card-container,
+html[data-uniora-theme="obsidian-ember"] .faq-action-card,
+html[data-uniora-theme="obsidian-ember"] .quote-banner,
+html[data-uniora-theme="obsidian-ember"] .dashboard-footer,
+html[data-uniora-theme="obsidian-ember"] .card-box,
+html[data-uniora-theme="obsidian-ember"] .scheme-card,
+html[data-uniora-theme="obsidian-ember"] .doc-card,
+html[data-uniora-theme="obsidian-ember"] .quick-card,
+html[data-uniora-theme="obsidian-ember"] .office-card,
+html[data-uniora-theme="obsidian-ember"] .location-panel,
+html[data-uniora-theme="obsidian-ember"] .faq-page-heading,
+html[data-uniora-theme="obsidian-ember"] .faq-search-card,
+html[data-uniora-theme="obsidian-ember"] .faq-item,
+html[data-uniora-theme="obsidian-ember"] .profile-summary-card,
+html[data-uniora-theme="obsidian-ember"] .profile-section,
+html[data-uniora-theme="obsidian-ember"] .documents-bar-container,
+html[data-uniora-theme="obsidian-ember"] .profile-card,
+html[data-uniora-theme="obsidian-ember"] .starter-card,
+html[data-uniora-theme="obsidian-ember"] .filters-panel,
+html[data-uniora-theme="obsidian-ember"] .scheme-controls-sticky,
+html[data-uniora-theme="obsidian-ember"] .scheme-content-card,
+html[data-uniora-theme="obsidian-ember"] .how-readiness-card,
+html[data-uniora-theme="obsidian-ember"] .how-readiness-step,
+html[data-uniora-theme="obsidian-ember"] .how-readiness-formula,
+html[data-uniora-theme="obsidian-ember"] .chat-surface,
+html[data-uniora-theme="obsidian-ember"] .ask-toolbar,
+html[data-uniora-theme="obsidian-ember"] .info-note,
+html[data-uniora-theme="obsidian-ember"] .chat-composer,
+html[data-uniora-theme="obsidian-ember"] .chat-input-box,
+html[data-uniora-theme="obsidian-ember"] .scheme-card-inline,
+html[data-uniora-theme="obsidian-ember"] .modal-content,
+html[data-uniora-theme="obsidian-ember"] .state-panel {
+  background: linear-gradient(145deg, rgba(34, 29, 23, 0.86) 0%, rgba(22, 19, 15, 0.78) 100%) !important;
+  border-color: rgba(180, 140, 100, 0.28) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .welcome-left-half {
+  background: transparent !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .navbar-header-title-text {
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .navbar-header-divider {
+  background: rgba(180, 140, 100, 0.42) !important;
+}
+
+html[data-uniora-theme="champagne-bronze"] .navbar-header-title-text {
+  color: #553714 !important;
+}
+
+html[data-uniora-theme="champagne-bronze"] .navbar-header-divider {
+  background: rgba(85, 55, 20, 0.25) !important;
+}
+
+html[data-uniora-theme="navy-crimson"] .navbar-header-title-text {
+  color: #0B2545 !important;
+}
+
+html[data-uniora-theme="navy-crimson"] .navbar-header-divider {
+  background: rgba(11, 37, 69, 0.24) !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .uniora-sidebar-tooltip {
+  background: rgba(24, 20, 16, 0.94) !important;
+  border-color: rgba(180, 140, 100, 0.40) !important;
+  color: #F5EFE6 !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52) !important;
+}
+
+html[data-uniora-theme="champagne-bronze"] .uniora-sidebar-tooltip {
+  background: rgba(255, 252, 244, 0.94) !important;
+  border-color: rgba(180, 140, 84, 0.42) !important;
+  color: #553714 !important;
+}
+
+html[data-uniora-theme="navy-crimson"] .uniora-sidebar-tooltip {
+  background: rgba(248, 250, 252, 0.94) !important;
+  border-color: rgba(11, 37, 69, 0.22) !important;
+  color: #0B2545 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .feature-card .uniora-card-surface {
+  background: rgba(28, 24, 19, 0.86);
+  border-color: rgba(180, 140, 100, 0.36);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.50);
+}
+
+html[data-uniora-theme="obsidian-ember"] .feature-card:hover .uniora-card-surface,
+html[data-uniora-theme="obsidian-ember"] .feature-card:focus-within .uniora-card-surface {
+  border-color: var(--card-accent, #F59E0B);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.68), 0 8px 24px -6px var(--card-corner-tint, rgba(245, 158, 11, 0.25));
+}
+
+html[data-uniora-theme="obsidian-ember"] .feature-card.card-blue {
+  --card-accent: #3B82F6;
+  --card-corner-tint: rgba(59, 130, 246, 0.22);
+}
+html[data-uniora-theme="obsidian-ember"] .feature-card.card-green {
+  --card-accent: #22C55E;
+  --card-corner-tint: rgba(34, 197, 94, 0.20);
+}
+html[data-uniora-theme="obsidian-ember"] .feature-card.card-purple {
+  --card-accent: #A855F7;
+  --card-corner-tint: rgba(168, 85, 247, 0.22);
+}
+html[data-uniora-theme="obsidian-ember"] .feature-card.card-yellow {
+  --card-accent: #F59E0B;
+  --card-corner-tint: rgba(245, 158, 11, 0.22);
+}
+html[data-uniora-theme="obsidian-ember"] .feature-card.card-pink {
+  --card-accent: #F43F5E;
+  --card-corner-tint: rgba(244, 63, 94, 0.22);
+}
+html[data-uniora-theme="obsidian-ember"] .feature-card.card-teal {
+  --card-accent: #06B6D4;
+  --card-corner-tint: rgba(6, 182, 212, 0.22);
+}
+
+html[data-uniora-theme="obsidian-ember"] .faq-arrow-circle,
+html[data-uniora-theme="obsidian-ember"] .summary-pill,
+html[data-uniora-theme="obsidian-ember"] .scheme-meta,
+html[data-uniora-theme="obsidian-ember"] .toggle-mode-group {
+  background: rgba(24, 20, 16, 0.85) !important;
+  border-color: rgba(180, 140, 100, 0.30) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .score-ring::before {
+  background: rgba(24, 20, 16, 0.96) !important;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+  z-index: 1;
+}
+
+html[data-uniora-theme="obsidian-ember"] .score-ring-inner {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #F5EFE6 !important;
+  z-index: 2;
+}
+
+html[data-uniora-theme="obsidian-ember"] .score-ring-inner span {
+  color: #D6C7B2 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .docs-tab-btn,
+html[data-uniora-theme="obsidian-ember"] .meta-tab-btn,
+html[data-uniora-theme="obsidian-ember"] .docs-page-btn {
+  background: rgba(36, 30, 22, 0.84) !important;
+  border-color: rgba(180, 140, 100, 0.34) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .docs-tab-btn.active,
+html[data-uniora-theme="obsidian-ember"] .meta-tab-btn.active,
+html[data-uniora-theme="obsidian-ember"] .docs-page-btn.active {
+  background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%) !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .meta-tab-panel,
+html[data-uniora-theme="obsidian-ember"] .meta-overview-text,
+html[data-uniora-theme="obsidian-ember"] .meta-benefits-para,
+html[data-uniora-theme="obsidian-ember"] .meta-benefits-list,
+html[data-uniora-theme="obsidian-ember"] .meta-docs-numbered {
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .meta-doc-item {
+  background: rgba(36, 30, 22, 0.72) !important;
+  border: 1px solid rgba(180, 140, 100, 0.25) !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .docs-pagination-info {
+  color: #D6C7B2 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .meta-benefits {
+  background: rgba(6, 78, 59, 0.55) !important;
+  border-color: rgba(52, 211, 153, 0.40) !important;
+  color: #ECFDF5 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .meta-benefits strong {
+  color: #ECFDF5 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] h1,
+html[data-uniora-theme="obsidian-ember"] h2,
+html[data-uniora-theme="obsidian-ember"] h3,
+html[data-uniora-theme="obsidian-ember"] h4,
+html[data-uniora-theme="obsidian-ember"] strong,
+html[data-uniora-theme="obsidian-ember"] .welcome-heading,
+html[data-uniora-theme="obsidian-ember"] .stat-number,
+html[data-uniora-theme="obsidian-ember"] .feature-card-title,
+html[data-uniora-theme="obsidian-ember"] .portal-name,
+html[data-uniora-theme="obsidian-ember"] .portals-title,
+html[data-uniora-theme="obsidian-ember"] .section-title,
+html[data-uniora-theme="obsidian-ember"] .faq-heading,
+html[data-uniora-theme="obsidian-ember"] .page-title,
+html[data-uniora-theme="obsidian-ember"] .page-heading__title,
+html[data-uniora-theme="obsidian-ember"] .page-title-clean,
+html[data-uniora-theme="obsidian-ember"] .scheme-card__title,
+html[data-uniora-theme="obsidian-ember"] .doc-card-title,
+html[data-uniora-theme="obsidian-ember"] .quick-card__title,
+html[data-uniora-theme="obsidian-ember"] .office-card__title,
+html[data-uniora-theme="obsidian-ember"] .faq-question {
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] p,
+html[data-uniora-theme="obsidian-ember"] .welcome-subtext,
+html[data-uniora-theme="obsidian-ember"] .stat-label,
+html[data-uniora-theme="obsidian-ember"] .feature-card-description,
+html[data-uniora-theme="obsidian-ember"] .portal-domain,
+html[data-uniora-theme="obsidian-ember"] .portals-subtext,
+html[data-uniora-theme="obsidian-ember"] .faq-subtext,
+html[data-uniora-theme="obsidian-ember"] .quote-text,
+html[data-uniora-theme="obsidian-ember"] .quote-author,
+html[data-uniora-theme="obsidian-ember"] .dashboard-footer-text,
+html[data-uniora-theme="obsidian-ember"] .section-subtext,
+html[data-uniora-theme="obsidian-ember"] .breakdown-head,
+html[data-uniora-theme="obsidian-ember"] .field-label,
+html[data-uniora-theme="obsidian-ember"] label {
+  color: #D6C7B2 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] input,
+html[data-uniora-theme="obsidian-ember"] select,
+html[data-uniora-theme="obsidian-ember"] textarea,
+html[data-uniora-theme="obsidian-ember"] .scheme-search-input,
+html[data-uniora-theme="obsidian-ember"] .scheme-select,
+html[data-uniora-theme="obsidian-ember"] .portal-item,
+html[data-uniora-theme="obsidian-ember"] .doc-pill-card,
+html[data-uniora-theme="obsidian-ember"] .prompt-chip,
+html[data-uniora-theme="obsidian-ember"] .check-row {
+  background: rgba(24, 20, 16, 0.85) !important;
+  border-color: rgba(180, 140, 100, 0.34) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] input::placeholder,
+html[data-uniora-theme="obsidian-ember"] textarea::placeholder,
+html[data-uniora-theme="obsidian-ember"] .search-input::placeholder,
+html[data-uniora-theme="obsidian-ember"] .composer-input::placeholder {
+  color: #D6C7B2 !important;
+  opacity: 1 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .check-row.ok,
+html[data-uniora-theme="obsidian-ember"] .justification-row.pass,
+html[data-uniora-theme="obsidian-ember"] .success-box {
+  background: rgba(22, 163, 74, 0.16) !important;
+  border-color: rgba(34, 197, 94, 0.45) !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .check-row.missing,
+html[data-uniora-theme="obsidian-ember"] .justification-row.fail {
+  background: rgba(220, 38, 38, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .justification-row.missing {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
+
+/* ==========================================================================
+   THEME 4: NAVY & CRIMSON (Light — #0B2545, Royal #133E87, Crimson #DC2626, Slate #E2E8F0)
+   ========================================================================== */
+html[data-uniora-theme="navy-crimson"] {
+  --sidebar-ambient-1: rgba(19, 62, 135, 0.32);
+  --sidebar-ambient-2: rgba(220, 38, 38, 0.26);
+  --sidebar-ambient-3: rgba(19, 62, 135, 0.28);
+  --sidebar-glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.45), rgba(226, 232, 240, 0.18));
+  --sidebar-active-bg: linear-gradient(135deg, rgba(220, 38, 38, 0.90) 0%, rgba(185, 28, 28, 0.94) 100%);
+  --sidebar-active-color: #FFFFFF;
+  --sidebar-link-color: #0B2545;
+  --color-primary: #133E87;
+  --color-primary-dark: #0B2545;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-light: #EFF6FF;
+  --color-primary-surface: #F8FAFC;
+  --color-border: rgba(203, 213, 225, 0.75);
+  --color-border-focus: #DC2626;
+  --color-text-primary: #0B2545;
+  --color-text-secondary: #1E3A5F;
+  --color-text-muted: #1E3A5F;
+  --uniora-dropdown-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(226, 232, 240, 0.78) 100%);
+
+  --c-navy: #0B2545;
+  --c-navy-light: #133E87;
+  --c-red: #DC2626;
+  --c-red-dark: #B91C1C;
+  --c-red-light: #FEF2F2;
+  --uniora-avatar-bg: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+  --c-text-main: #0B2545;
+  --c-text-muted: #475569;
+  --c-border: rgba(203, 213, 225, 0.85);
+
+  --uniora-ambient-bg:
+    radial-gradient(ellipse 58% 48% at 8% 10%, rgba(19, 62, 135, 0.18) 0%, rgba(226, 232, 240, 0.35) 52%, transparent 78%),
+    radial-gradient(ellipse 54% 46% at 92% 12%, rgba(220, 38, 38, 0.14) 0%, transparent 74%),
+    radial-gradient(ellipse 54% 46% at 82% 76%, rgba(220, 38, 38, 0.10) 0%, transparent 74%),
+    radial-gradient(ellipse 50% 45% at 18% 80%, rgba(19, 62, 135, 0.12) 0%, transparent 72%),
+    linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 52%, #E2E8F0 100%);
+
+  --glass-blur-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(241, 245, 249, 0.68) 100%);
+  --glass-blur-bg-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.82) 100%);
+  --glass-blur-border: rgba(203, 213, 225, 0.85);
+  --glass-blur-shadow: 0 8px 24px rgba(11, 37, 69, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --glass-blur-shadow-hover: 0 16px 36px rgba(19, 62, 135, 0.12), 0 4px 12px rgba(220, 38, 38, 0.08);
+  --glass-clear-primary-bg: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+}
+
+html[data-uniora-theme="navy-crimson"] {
+  --feature-card-fill: rgba(255, 255, 255, 0.84);
+  --feature-card-border: rgba(255, 255, 255, 0.96);
+  --feature-card-shadow: 0 10px 28px rgba(11, 37, 69, 0.14);
+  --feature-card-shadow-hover: 0 18px 36px rgba(11, 37, 69, 0.22);
+  --uniora-nextstep-bg: linear-gradient(120deg, #0B2545 0%, #133E87 55%, #DC2626 100%);
+  --uniora-nextstep-border: rgba(255, 255, 255, 0.65);
+  --uniora-nextstep-btn-color: #133E87;
+}
+
+html[data-uniora-theme="navy-crimson"] .navbar {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(226, 232, 240, 0.56) 55%, rgba(254, 226, 226, 0.36) 100%);
+  border-color: rgba(255, 255, 255, 0.90);
+}
+
+html[data-uniora-theme="navy-crimson"] .navbar::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(19, 62, 135, 0.55) 35%, rgba(220, 38, 38, 0.55) 70%, transparent 100%);
+}
+
+html[data-uniora-theme="navy-crimson"] .navbar-container .navbar-wordmark {
+  color: #0B2545;
+}
+
+html[data-uniora-theme="navy-crimson"] .navbar-menu {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(241, 245, 249, 0.74) 100%);
+  border-color: rgba(226, 232, 240, 0.95);
+}
+
+html[data-uniora-theme="navy-crimson"] .navbar-link.active {
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+html[data-uniora-theme="navy-crimson"] .navbar-link.active .navbar-link-icon {
+  color: #FFFFFF;
+}
+
+html[data-uniora-theme="navy-crimson"] .navbar-login,
+html[data-uniora-theme="navy-crimson"] .primary-btn,
+html[data-uniora-theme="navy-crimson"] .scheme-card__cta,
+html[data-uniora-theme="navy-crimson"] .toggle-btn.active {
+  background: linear-gradient(135deg, #133E87 0%, #0B2545 100%) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+html[data-uniora-theme="navy-crimson"] h1,
+html[data-uniora-theme="navy-crimson"] h2,
+html[data-uniora-theme="navy-crimson"] h3,
+html[data-uniora-theme="navy-crimson"] .welcome-heading,
+html[data-uniora-theme="navy-crimson"] .stat-number,
+html[data-uniora-theme="navy-crimson"] .portal-name,
+html[data-uniora-theme="navy-crimson"] .page-title {
+  color: #0B2545 !important;
+}
+
+html[data-uniora-theme="navy-crimson"] .section-title-pill-bar {
+  background-color: #DC2626 !important;
+}
+
+/* ==========================================================================
+   OBSIDIAN EMBER — ADDITIONAL PAGE-SPECIFIC CONTRAST & SURFACE FIXES
+   ========================================================================== */
+html[data-uniora-theme="obsidian-ember"] .search-clear-btn,
+html[data-uniora-theme="obsidian-ember"] .faq-toggle-icon,
+html[data-uniora-theme="obsidian-ember"] .faq-number-badge {
+  background: rgba(44, 37, 29, 0.92) !important;
+  color: #F5EFE6 !important;
+  border-color: rgba(180, 140, 100, 0.35) !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .search-icon {
+  color: #B48C64 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .prism-hero-title {
+  background: none !important;
+  -webkit-text-fill-color: #F5EFE6 !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .prism-hero-badge {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(245, 158, 11, 0.42) !important;
+  color: #FBBF24 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .prism-hero-btn-secondary {
+  background: rgba(38, 32, 24, 0.88) !important;
+  border-color: rgba(180, 140, 100, 0.45) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .stat-icon-wrap,
+html[data-uniora-theme="obsidian-ember"] .doc-card-icon,
+html[data-uniora-theme="obsidian-ember"] .quick-card__icon,
+html[data-uniora-theme="obsidian-ember"] .starter-card__icon-wrap {
+  background: rgba(24, 20, 16, 0.85) !important;
+  border-color: rgba(180, 140, 100, 0.32) !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .doc-card-name,
+html[data-uniora-theme="obsidian-ember"] .starter-card__title,
+html[data-uniora-theme="obsidian-ember"] .chat-welcome-title {
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .starter-card__subtitle,
+html[data-uniora-theme="obsidian-ember"] .chat-welcome-subtitle {
+  color: #D6C7B2 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .notice-banner,
+html[data-uniora-theme="obsidian-ember"] .info-banner,
+html[data-uniora-theme="obsidian-ember"] .filters-card,
+html[data-uniora-theme="obsidian-ember"] .search-wrapper,
+html[data-uniora-theme="obsidian-ember"] .faq-search-wrapper,
+html[data-uniora-theme="obsidian-ember"] .profile-info-card,
+html[data-uniora-theme="obsidian-ember"] .chat-shell,
+html[data-uniora-theme="obsidian-ember"] .chat-container,
+html[data-uniora-theme="obsidian-ember"] .chat-toolbar,
+html[data-uniora-theme="obsidian-ember"] .suggested-bar,
+html[data-uniora-theme="obsidian-ember"] .chat-input-wrapper,
+html[data-uniora-theme="obsidian-ember"] .verified-empty-box,
+html[data-uniora-theme="obsidian-ember"] .empty-state {
+  background: rgba(28, 24, 19, 0.88) !important;
+  border-color: rgba(180, 140, 100, 0.30) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .btn-reset,
+html[data-uniora-theme="obsidian-ember"] .btn-edit-details,
+html[data-uniora-theme="obsidian-ember"] .btn-retry,
+html[data-uniora-theme="obsidian-ember"] .show-more-btn,
+html[data-uniora-theme="obsidian-ember"] .scheme-tab-btn:not(.active),
+html[data-uniora-theme="obsidian-ember"] .header-badge,
+html[data-uniora-theme="obsidian-ember"] .mini-badge.neutral {
+  background: rgba(40, 34, 26, 0.90) !important;
+  border-color: rgba(180, 140, 100, 0.36) !important;
+  color: #F5EFE6 !important;
+}
+
+/* Obsidian Ember fixes for 01 Schemes, 02 Ask UNIORA, 03 Documents */
+html[data-uniora-theme="obsidian-ember"] {
+  --uniora-modal-bg: rgba(24, 20, 16, 0.95);
+  --uniora-modal-border: rgba(180, 140, 100, 0.36);
+  --uniora-modal-subcard-bg: rgba(36, 30, 24, 0.86);
+}
+
+html[data-uniora-theme="obsidian-ember"] .header-search-wrapper,
+html[data-uniora-theme="obsidian-ember"] .filters-section {
+  background: rgba(28, 24, 19, 0.88) !important;
+  border-color: rgba(180, 140, 100, 0.34) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .header-search-input {
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .header-search-icon {
+  color: #D6C7B2 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .modal__about,
+html[data-uniora-theme="obsidian-ember"] .modal__steps li,
+html[data-uniora-theme="obsidian-ember"] .modal__chips li,
+html[data-uniora-theme="obsidian-ember"] .modal__note,
+html[data-uniora-theme="obsidian-ember"] .modal__meta,
+html[data-uniora-theme="obsidian-ember"] .modal__fact-label,
+html[data-uniora-theme="obsidian-ember"] .modal__grid dt {
+  color: #E7DCCB !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .modal__title,
+html[data-uniora-theme="obsidian-ember"] .modal__fact-value,
+html[data-uniora-theme="obsidian-ember"] .modal__grid dd,
+html[data-uniora-theme="obsidian-ember"] .modal__section h3 {
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .modal__chips li {
+  background: rgba(36, 30, 24, 0.86) !important;
+  border-color: rgba(180, 140, 100, 0.32) !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .modal__close {
+  background: rgba(44, 37, 29, 0.88) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .guest-advisory-card.is-logged-in,
+html[data-uniora-theme="obsidian-ember"] .guest-advisory-card.is-logged-in .advisory-title,
+html[data-uniora-theme="obsidian-ember"] .guest-advisory-card.is-logged-in .advisory-desc,
+html[data-uniora-theme="obsidian-ember"] .guest-advisory-card.is-logged-in strong {
+  color: #DCFCE7 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .guest-advisory-card.is-logged-in {
+  background: rgba(20, 48, 32, 0.90) !important;
+  border-color: rgba(34, 197, 94, 0.45) !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .filters-section,
+html[data-uniora-theme="obsidian-ember"] .welcome-screen,
+html[data-uniora-theme="obsidian-ember"] .ask-composer,
+html[data-uniora-theme="obsidian-ember"] .composer-input-wrap,
+html[data-uniora-theme="obsidian-ember"] .chat-panel,
+html[data-uniora-theme="obsidian-ember"] .tip-banner:not(.tip-warning):not(.tip-error) {
+  background: rgba(28, 24, 19, 0.88) !important;
+  border-color: rgba(180, 140, 100, 0.34) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .scheme-card__benefit,
+html[data-uniora-theme="obsidian-ember"] .modal__benefit,
+html[data-uniora-theme="obsidian-ember"] .quick-pill {
+  background: rgba(40, 34, 26, 0.88) !important;
+  border-color: rgba(180, 140, 100, 0.34) !important;
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .welcome-title,
+html[data-uniora-theme="obsidian-ember"] .scheme-card__meta-item-value,
+html[data-uniora-theme="obsidian-ember"] .scheme-card__benefit-label,
+html[data-uniora-theme="obsidian-ember"] .doc-card a {
+  color: #F5EFE6 !important;
+}
+
+html[data-uniora-theme="obsidian-ember"] .welcome-desc,
+html[data-uniora-theme="obsidian-ember"] .scheme-card__benefit-text,
+html[data-uniora-theme="obsidian-ember"] .scheme-card__meta-item-label,
+html[data-uniora-theme="obsidian-ember"] .scheme-card__meta-item svg,
+html[data-uniora-theme="obsidian-ember"] .scheme-card__dept,
+html[data-uniora-theme="obsidian-ember"] .scheme-card__description,
+html[data-uniora-theme="obsidian-ember"] .filter-field label,
+html[data-uniora-theme="obsidian-ember"] .composer-footnote,
+html[data-uniora-theme="obsidian-ember"] .quick-pill-label,
+html[data-uniora-theme="obsidian-ember"] .doc-card-hint {
+  color: #E7DCCB !important;
+}

@@ -1,0 +1,361 @@
+/* ==========================================================================
+   UNIORA SHARED FROSTED ICE-BLUE SOFT GLASS UI
+   Scoped to Readiness, Services, Ask UNIORA, and Profile pages.
+   ========================================================================== */
+
+body.readiness-page,
+body.services-page,
+body.ask-uniora-page,
+body.profile-page {
+  --uniora-ambient-bg:
+    radial-gradient(ellipse 70% 55% at 14% 12%, rgba(191, 219, 254, 0.72) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 86% 18%, rgba(221, 214, 254, 0.56) 0%, transparent 58%),
+    radial-gradient(ellipse 75% 60% at 50% 92%, rgba(186, 230, 253, 0.48) 0%, transparent 62%),
+    linear-gradient(135deg, #E7EEFF 0%, #F2F5FF 48%, #E4ECFF 100%);
+  --bg: #EEF3FF;
+  --card: rgba(255, 255, 255, 0.80);
+  --text: #0F172A;
+  --muted: #475569;
+  --border: rgba(203, 213, 225, 0.75);
+  color: #0F172A !important;
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+}
+
+body.readiness-page::before,
+body.services-page::before,
+body.ask-uniora-page::before,
+body.profile-page::before {
+  background: var(--uniora-ambient-bg) !important;
+}
+
+body.readiness-page::after,
+body.services-page::after,
+body.ask-uniora-page::after,
+body.profile-page::after {
+  display: none !important;
+}
+
+/* --- Frosted-Ice Header & Sidebar --- */
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .navbar,
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .navbar-menu {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(242, 246, 255, 0.68) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 12px 32px rgba(99, 118, 178, 0.12) !important;
+  color: #0F172A !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(.uniora-logo-wordmark, .navbar-wordmark, .navbar-header-page-title, .navbar-header-title-text) {
+  color: #0F172A !important;
+  background: none !important;
+  -webkit-text-fill-color: #0F172A !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .navbar-header-title-divider {
+  background: rgba(15, 23, 42, 0.20) !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .navbar-menu-section-label {
+  color: #64748B !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .navbar-menu .navbar-link {
+  color: #475569 !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .navbar-menu .navbar-link:hover {
+  background: rgba(239, 246, 255, 0.85) !important;
+  color: #1D4ED8 !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .navbar-menu .navbar-link.active {
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.96) 0%, rgba(239, 246, 255, 0.72) 100%) !important;
+  border: 1px solid rgba(147, 197, 253, 0.75) !important;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  color: #1D4ED8 !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(.uniora-header-search, .navbar-clock) {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 4px 14px rgba(100, 120, 180, 0.08) !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(.uniora-header-search-input, .uniora-header-search-icon, .navbar-clock-time) {
+  color: #0F172A !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .uniora-header-search-input::placeholder,
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .navbar-clock-date {
+  color: #64748B !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .uniora-header-kbd {
+  background: #F1F5F9 !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #475569 !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .uniora-header-new-chat {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+  border: 1px solid rgba(191, 219, 254, 0.7) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28) !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .navbar-sidebar-auth .navbar-login-btn {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(191, 219, 254, 0.85) !important;
+  color: #1E293B !important;
+}
+
+/* --- Main Frosted Ice-Blue Containers & Cards --- */
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(
+  .card-box,
+  .card-subbox,
+  .readiness-hero,
+  .summary-pill,
+  .how-readiness-card,
+  .how-readiness-step,
+  .section-title-card,
+  .location-panel,
+  .office-guide-card,
+  .office-card,
+  .quick-card,
+  .filters-panel,
+  .filters-card,
+  .compact-search-card,
+  .ask-toolbar,
+  .chat-surface,
+  .uniora-rail-card,
+  .profile-card,
+  .ice-shared-react-bar,
+  .starter-card,
+  .category-card,
+  .topic-card,
+  .welcome-card
+) {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(242, 246, 255, 0.68) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.94) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 14px 36px rgba(99, 118, 178, 0.11) !important;
+  color: #0F172A !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(
+  h1, h2, h3, h4,
+  .page-title,
+  .page-title-clean,
+  .section-title,
+  .how-readiness-title,
+  .how-readiness-step strong,
+  .summary-pill strong,
+  .score-ring-inner strong,
+  .office-card__title,
+  .quick-card__title,
+  .uniora-rail-model,
+  .uniora-rail-title,
+  .uniora-rail-stat-row strong,
+  .profile-name
+) {
+  color: #0F172A !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(
+  .page-subtitle,
+  .page-subtitle-clean,
+  .section-subtext,
+  .hero-copy p,
+  .page-heading p,
+  .section-title-card p,
+  .section-title-card span,
+  .ask-disclaimer,
+  .disclaimer-box,
+  .chat-welcome-sub,
+  .how-readiness-step span.how-step-desc,
+  .summary-label,
+  .score-ring-inner span,
+  .score-status,
+  .office-card__meta,
+  .office-card__address,
+  .quick-card__desc,
+  .uniora-rail-sub,
+  .uniora-rail-list li,
+  .uniora-rail-stat-row,
+  .profile-meta,
+  .field-label,
+  label
+) {
+  color: #334155 !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .eyebrow {
+  color: #2563EB !important;
+}
+
+body.ask-uniora-page :is(.starter-card, .category-card, .topic-card, .quick-topic-card, .welcome-grid button, .welcome-grid a) :is(h3, h4, strong, .title, .starter-card__title, span:first-child) {
+  color: #0F172A !important;
+}
+
+body.ask-uniora-page :is(.starter-card, .category-card, .topic-card, .quick-topic-card, .welcome-grid button, .welcome-grid a) :is(p, small, .desc, .starter-card__subtitle) {
+  color: #475569 !important;
+}
+
+body.ask-uniora-page :is(.welcome-subtitle, .welcome-subtext, .welcome-panel p, .page-heading__notice, .page-heading__notice span, .info-note, .info-note span, .section-title-card div) {
+  color: #334155 !important;
+}
+
+body.ask-uniora-page :is(.quick-pill, .suggestion-chip, .suggested-chip, .prompt-chip, .chip-btn, .suggestions-row button) {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+  box-shadow: 0 2px 8px rgba(100, 120, 180, 0.08) !important;
+}
+
+body.ask-uniora-page :is(.quick-pill, .suggestion-chip, .suggested-chip, .prompt-chip, .chip-btn, .suggestions-row button):hover {
+  background: #EFF6FF !important;
+  border-color: #93C5FD !important;
+  color: #1D4ED8 !important;
+}
+
+/* --- Readiness Ring, Formula & Toggles --- */
+body.readiness-page .score-ring::before {
+  background: #F8FAFF !important;
+}
+
+body.readiness-page .how-readiness-formula,
+body.readiness-page .mini-badge.neutral,
+body.readiness-page #scoreFormulaBadge {
+  background: #EFF6FF !important;
+  border: 1px solid #BFDBFE !important;
+  color: #1D4ED8 !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(.toggle-mode-group, .readiness-tabs, .scheme-details-tabs) {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(.toggle-btn:not(.active), .tab-btn:not(.active)) {
+  background: transparent !important;
+  border: none !important;
+  color: #475569 !important;
+  box-shadow: none !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(.toggle-btn.active, .tab-btn.active) {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24) !important;
+}
+
+/* --- Inputs, Selects & Dropdowns --- */
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea,
+  .form-control,
+  .scheme-select,
+  .uniora-select__trigger,
+  .composer-input
+) {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) :is(input, textarea)::placeholder {
+  color: #64748B !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .uniora-select__menu {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #BFDBFE !important;
+  color: #0F172A !important;
+  box-shadow: 0 18px 36px rgba(100, 120, 180, 0.18) !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .uniora-select__option {
+  color: #1E293B !important;
+}
+
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .uniora-select__option:hover,
+:is(body.readiness-page, body.services-page, body.ask-uniora-page, body.profile-page) .uniora-select__option.is-selected {
+  background: #EFF6FF !important;
+  color: #1D4ED8 !important;
+}
+
+/* --- Ask UNIORA Specific Light Frosted Adjustments --- */
+body.ask-uniora-page .composer-send-btn {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+  border: 1px solid #2563EB !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28) !important;
+}
+
+body.ask-uniora-page .msg-bubble--assistant {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #0F172A !important;
+  box-shadow: 0 8px 20px rgba(100, 120, 180, 0.10) !important;
+}
+
+body.ask-uniora-page .msg-bubble--user {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+  color: #FFFFFF !important;
+}
+
+body.ask-uniora-page .uniora-rail-check {
+  color: #2563EB !important;
+}
+
+body.ask-uniora-page .typing-label {
+  color: #475569 !important;
+}
+
+body.ask-uniora-page .typing-dots span {
+  background: #2563EB !important;
+}
+
+/* --- Shared React Bar --- */
+.ice-shared-react-bar {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ice-shared-pill {
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1D4ED8;
+}
+
+.ice-shared-link {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  color: #FFFFFF;
+}

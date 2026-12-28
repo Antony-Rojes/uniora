@@ -1,0 +1,450 @@
+/* ==========================================================================
+   UNIORA — FINAL-CASCADE 3D LIQUID GLASS OVERRIDE (ALL PAGES)
+   Loaded after page-specific style.css so no light/grey box or dark-text
+   inheritance can break contrast against the midnight-violet aurora canvas.
+   ========================================================================== */
+
+:root {
+  --bg: #05040E;
+  --card: rgba(255, 255, 255, 0.08);
+  --text: #F8FAFC;
+  --muted: #CBD5E1;
+  --border: rgba(216, 180, 254, 0.26);
+  --c-text-main: #FFFFFF;
+  --c-text-muted: #CBD5E1;
+  --c-border: rgba(216, 180, 254, 0.26);
+}
+
+html,
+body,
+body.dashboard-page,
+body.schemes-page,
+body.ask-uniora-page,
+body.readiness-page,
+body.services-page,
+body.faq-page,
+body.profile-page,
+body.documents-page {
+  background: transparent !important;
+  color: #F8FAFC !important;
+}
+
+/* Shared 3D Liquid Glass Surfaces across ALL feature pages */
+.card-box,
+.card-subbox,
+.scheme-card,
+.scheme-content-card,
+.documents-bar-container,
+.doc-card,
+.doc-pill-card,
+.guest-advisory-card,
+.profile-prompt-banner,
+.table-results-card,
+.table-results-counter,
+.quick-card,
+.office-card,
+.location-panel,
+.office-guide-card,
+.faq-item,
+.faq-action-card,
+.profile-card,
+.filters-panel,
+.filters-card,
+.compact-search-card,
+.section-title-card,
+.quote-banner,
+.readiness-hero,
+.summary-pill,
+.how-readiness-card,
+.how-readiness-step,
+.drawer-card-box,
+.criteria-expanded-panel,
+.criteria-suggestion-box,
+.not-evaluated-hero-card,
+.search-inline-container,
+.recent-searches-bar,
+.most-searched-bar,
+.stat-card,
+.welcome-split-container,
+.feature-card,
+.portals-card-container,
+.portal-slider-card,
+.portal-card {
+  background:
+    radial-gradient(340px circle at var(--lg-x, 50%) var(--lg-y, 0%), rgba(167, 139, 250, 0.16), rgba(56, 189, 248, 0.05) 42%, transparent 74%),
+    linear-gradient(160deg, rgba(20, 16, 46, 0.62) 0%, rgba(10, 8, 26, 0.76) 100%) !important;
+  border: 1px solid rgba(216, 180, 254, 0.24) !important;
+  backdrop-filter: blur(28px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(165%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(233, 213, 255, 0.34),
+    inset 0 0 22px rgba(139, 92, 246, 0.07),
+    0 20px 46px rgba(2, 1, 10, 0.64) !important;
+  color: #F8FAFC !important;
+}
+
+/* Primary & Secondary Typography inside all Glass Cards */
+.page-title,
+.page-title-clean,
+.section-title,
+.scheme-card__title,
+.scheme-card-title,
+.doc-card-title,
+.doc-pill-name,
+.quick-card__title,
+.office-card__title,
+.faq-question,
+.faq-question-text,
+.profile-name,
+.profile-card h2,
+.profile-card h3,
+.table-results-heading,
+.docs-summary-title,
+.how-readiness-title,
+.how-readiness-step strong,
+.summary-pill strong,
+.hero-copy h2,
+.meta-title,
+.drawer-title,
+.drawer-card-box h4,
+.portal-name,
+.portal-slider-name,
+.stat-number,
+.feature-card-title {
+  color: #FFFFFF !important;
+}
+
+.page-subtitle,
+.page-subtitle-clean,
+.section-subtext,
+.scheme-card__dept,
+.scheme-card__description,
+.scheme-card-meta,
+.doc-card-hint,
+.doc-pill-status,
+.quick-card__desc,
+.office-card__meta,
+.office-card__address,
+.faq-answer,
+.profile-meta,
+.docs-summary-status,
+.how-readiness-step span.how-step-desc,
+.summary-label,
+.hero-copy p,
+.meta-dept,
+.meta-summary,
+.meta-overview-text,
+.meta-benefits-para,
+.meta-benefits-list,
+.meta-docs-numbered,
+.table-results-counter,
+.field-label,
+.portal-domain,
+.portal-slider-domain,
+.stat-label,
+.feature-card-description {
+  color: #CBD5E1 !important;
+}
+
+/* Toggle Groups, Tab Buttons, Filter & Pagination Controls */
+.toggle-mode-group,
+.readiness-tabs,
+.scheme-details-tabs {
+  background: rgba(15, 13, 40, 0.72) !important;
+  border: 1px solid rgba(216, 180, 254, 0.24) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
+}
+
+.toggle-btn:not(.active),
+.scheme-tab-btn:not(.active),
+.filter-btn:not(.active),
+.search-toggle-btn:not(.active),
+.btn-secondary-flat,
+.btn-clean-action,
+.page-arrow-btn,
+.page-btn:not(.active),
+.criteria-tab-btn:not(.is-open),
+.btn-docs-nav,
+.btn-topic-nav,
+.recent-chip,
+.most-searched-chip {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(216, 180, 254, 0.28) !important;
+  color: #F1F5F9 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+.toggle-btn.active,
+.scheme-tab-btn.active,
+.filter-btn.active,
+.search-toggle-btn.active,
+.page-btn.active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.88) 0%, rgba(79, 70, 229, 0.90) 100%) !important;
+  border: 1px solid rgba(233, 213, 255, 0.55) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px rgba(124, 58, 237, 0.42) !important;
+}
+
+/* Inputs, Search Boxes, Custom Select & Popovers */
+.scheme-select,
+.scheme-search-input,
+.search-input-box,
+.faq-search-input,
+.form-control,
+.uniora-select__trigger,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  background: rgba(15, 13, 40, 0.72) !important;
+  border: 1px solid rgba(216, 180, 254, 0.28) !important;
+  color: #FFFFFF !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(203, 213, 225, 0.70) !important;
+}
+
+.department-popover-menu,
+.uniora-select__menu,
+.details-drawer,
+.drawer-header,
+.drawer-footer {
+  background: rgba(14, 12, 36, 0.94) !important;
+  border-color: rgba(216, 180, 254, 0.30) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  color: #F8FAFC !important;
+}
+
+.btn-drawer-close {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(216, 180, 254, 0.30) !important;
+  color: #FFFFFF !important;
+}
+
+/* Tables on Eligible Schemes / Readiness */
+.uniora-data-table th {
+  background: rgba(124, 58, 237, 0.22) !important;
+  color: #F8FAFC !important;
+  border-bottom: 1px solid rgba(216, 180, 254, 0.26) !important;
+}
+
+.uniora-data-table td {
+  background: transparent !important;
+  color: #E2E8F0 !important;
+  border-bottom: 1px solid rgba(216, 180, 254, 0.14) !important;
+}
+
+/* Semantic Status Pills & Banners (High-Contrast on Dark Glass) */
+.doc-pill-card.is-verified,
+.verified-docs-banner.banner-complete {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  color: #D1FAE5 !important;
+}
+
+.doc-pill-card.is-pending,
+.verified-docs-banner.banner-partial,
+.guest-advisory-card {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.42) !important;
+  color: #FEF3C7 !important;
+}
+
+.guest-advisory-card h4,
+.guest-advisory-card p,
+.verified-docs-banner strong,
+.verified-docs-banner span {
+  color: inherit !important;
+}
+
+.eligibility-hero-banner.is-not-eligible {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.42) !important;
+  color: #FEE2E2 !important;
+}
+
+.eligibility-hero-banner.is-eligible {
+  background: rgba(16, 185, 129, 0.18) !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+  color: #D1FAE5 !important;
+}
+
+.level-badge.central,
+.how-readiness-formula {
+  background: rgba(124, 58, 237, 0.22) !important;
+  border: 1px solid rgba(196, 181, 253, 0.35) !important;
+  color: #EDE9FE !important;
+}
+
+.level-badge.state {
+  background: rgba(56, 189, 248, 0.20) !important;
+  border: 1px solid rgba(125, 211, 252, 0.38) !important;
+  color: #E0F2FE !important;
+}
+
+/* Eligible Schemes & Readiness Remaining Contrast Fixes */
+.doc-pill-card,
+.doc-pill-card * {
+  color: #F8FAFC !important;
+}
+
+.doc-pill-card.is-verified .doc-card-status,
+.doc-pill-card.is-verified span:last-child {
+  color: #6EE7B7 !important;
+}
+
+.doc-pill-card.is-pending .doc-card-status,
+.doc-pill-card.is-pending span:last-child {
+  color: #FDE68A !important;
+}
+
+.most-searched-label,
+.recent-searches-label,
+.app-mode-label,
+.data-status-timestamp,
+.data-status-label,
+#dataStatusTimestamp,
+.profile-info-grid,
+.profile-info-grid span,
+.profile-info-grid div,
+.demo-field-label,
+.demo-field-value {
+  color: #E2E8F0 !important;
+}
+
+.demographic-message-banner,
+.demographic-status-banner,
+.demo-status-banner,
+.verified-docs-banner,
+.verified-docs-banner.banner-complete {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.20) 0%, rgba(15, 13, 40, 0.74) 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.40) !important;
+  color: #D1FAE5 !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+}
+
+body section.guest-advisory-card,
+body .guest-advisory-card {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(16, 13, 38, 0.84) 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.36) !important;
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.28), 0 18px 40px rgba(2, 1, 10, 0.62) !important;
+  color: #FEF3C7 !important;
+}
+
+.advisory-icon-box,
+.doc-pill-card .doc-card-icon-circle,
+.docs-summary-icon,
+.scheme-badge-icon,
+.card-user-icon {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(216, 180, 254, 0.24) !important;
+  color: #C4B5FD !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+.doc-pill-card.is-pending .doc-card-icon-circle,
+.advisory-icon-box {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.36) !important;
+  color: #FCD34D !important;
+}
+
+.doc-pill-card.is-verified .doc-card-icon-circle {
+  background: rgba(16, 185, 129, 0.18) !important;
+  border-color: rgba(52, 211, 153, 0.40) !important;
+  color: #6EE7B7 !important;
+}
+
+.data-status-pill,
+.data-status-pill.status-live {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border: 1px solid rgba(52, 211, 153, 0.38) !important;
+  color: #D1FAE5 !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+}
+
+.data-status-pill.status-fallback,
+.data-status-pill.status-loading {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border: 1px solid rgba(251, 191, 36, 0.40) !important;
+  color: #FEF3C7 !important;
+}
+
+.demo-row .label,
+.demo-row .value,
+.demo-row .value.blank,
+.card-title-text {
+  color: #F8FAFC !important;
+}
+
+.demo-row .label {
+  color: #CBD5E1 !important;
+}
+
+.demo-msg-text,
+.demo-msg-text strong {
+  color: #D1FAE5 !important;
+}
+
+.topic-chip,
+.btn-data-retry,
+.mini-badge.neutral,
+#scoreFormulaBadge {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(216, 180, 254, 0.28) !important;
+  color: #F8FAFC !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+}
+
+.topic-chip:hover,
+.btn-data-retry:hover {
+  background: rgba(139, 92, 246, 0.26) !important;
+  border-color: rgba(216, 180, 254, 0.50) !important;
+  color: #FFFFFF !important;
+}
+
+.advisory-title,
+.advisory-desc,
+.guest-advisory-card .advisory-title,
+.guest-advisory-card .advisory-desc {
+  color: #FEF3C7 !important;
+}
+
+/* Top Header & Left Sidebar — Deep Smoked Liquid Glass (matching reference) */
+.navbar,
+.navbar-menu {
+  background: linear-gradient(170deg, rgba(18, 14, 42, 0.72) 0%, rgba(9, 7, 24, 0.82) 100%) !important;
+  border: 1px solid rgba(216, 180, 254, 0.24) !important;
+  backdrop-filter: blur(28px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(165%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(233, 213, 255, 0.30),
+    0 20px 44px rgba(2, 1, 10, 0.66) !important;
+}
+
+.navbar-menu .navbar-link.active {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.56) 0%, rgba(99, 102, 241, 0.16) 100%) !important;
+  border: 1px solid rgba(221, 214, 254, 0.44) !important;
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+  color: #FFFFFF !important;
+}
+
+.navbar-clock {
+  background: linear-gradient(160deg, rgba(22, 18, 48, 0.70) 0%, rgba(10, 8, 26, 0.80) 100%) !important;
+  border: 1px solid rgba(216, 180, 254, 0.26) !important;
+  box-shadow: inset 0 1px 0 rgba(233, 213, 255, 0.28), 0 8px 20px rgba(2, 1, 10, 0.48) !important;
+}
+
+.navbar-clock:hover {
+  background: linear-gradient(160deg, rgba(30, 24, 66, 0.80) 0%, rgba(16, 12, 40, 0.88) 100%) !important;
+}

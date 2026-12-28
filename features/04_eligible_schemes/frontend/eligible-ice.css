@@ -1,0 +1,339 @@
+/* ==========================================================================
+   UNIORA ELIGIBLE SCHEMES — FROSTED ICE-BLUE SOFT GLASS UI
+   Scoped strictly to body.eligible-page.
+   ========================================================================== */
+
+body.eligible-page {
+  --uniora-ambient-bg:
+    radial-gradient(ellipse 70% 55% at 14% 12%, rgba(191, 219, 254, 0.72) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 86% 18%, rgba(221, 214, 254, 0.56) 0%, transparent 58%),
+    radial-gradient(ellipse 75% 60% at 50% 92%, rgba(186, 230, 253, 0.48) 0%, transparent 62%),
+    linear-gradient(135deg, #E7EEFF 0%, #F2F5FF 48%, #E4ECFF 100%);
+  color: #0F172A !important;
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+}
+
+body.eligible-page::before {
+  background: var(--uniora-ambient-bg) !important;
+}
+
+body.eligible-page::after {
+  display: none !important;
+}
+
+/* --- Frosted-Ice Header & Sidebar --- */
+body.eligible-page .navbar,
+body.eligible-page .navbar-menu {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(242, 246, 255, 0.68) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 12px 32px rgba(99, 118, 178, 0.12) !important;
+  color: #0F172A !important;
+}
+
+body.eligible-page .uniora-logo-wordmark,
+body.eligible-page .navbar-wordmark,
+body.eligible-page .navbar-header-page-title,
+body.eligible-page .navbar-header-title-text {
+  color: #0F172A !important;
+  background: none !important;
+  -webkit-text-fill-color: #0F172A !important;
+}
+
+body.eligible-page .navbar-header-title-divider {
+  background: rgba(15, 23, 42, 0.20) !important;
+}
+
+body.eligible-page .navbar-menu-section-label {
+  color: #64748B !important;
+}
+
+body.eligible-page .navbar-menu .navbar-link {
+  color: #475569 !important;
+}
+
+body.eligible-page .navbar-menu .navbar-link:hover {
+  background: rgba(239, 246, 255, 0.85) !important;
+  color: #1D4ED8 !important;
+}
+
+body.eligible-page .navbar-menu .navbar-link.active {
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.96) 0%, rgba(239, 246, 255, 0.72) 100%) !important;
+  border: 1px solid rgba(147, 197, 253, 0.75) !important;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  color: #1D4ED8 !important;
+}
+
+body.eligible-page .uniora-header-search,
+body.eligible-page .navbar-clock {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 4px 14px rgba(100, 120, 180, 0.08) !important;
+}
+
+body.eligible-page .uniora-header-search-input,
+body.eligible-page .uniora-header-search-icon,
+body.eligible-page .navbar-clock-time {
+  color: #0F172A !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+body.eligible-page .uniora-header-search-input::placeholder,
+body.eligible-page .navbar-clock-date {
+  color: #64748B !important;
+}
+
+body.eligible-page .uniora-header-kbd {
+  background: #F1F5F9 !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #475569 !important;
+}
+
+body.eligible-page .uniora-header-new-chat {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+  border: 1px solid rgba(191, 219, 254, 0.7) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28) !important;
+}
+
+body.eligible-page .navbar-sidebar-auth .navbar-login-btn {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(191, 219, 254, 0.85) !important;
+  color: #1E293B !important;
+}
+
+/* --- Main Frosted Ice-Blue Containers & Cards --- */
+body.eligible-page .section-title-card,
+body.eligible-page .documents-bar-container,
+body.eligible-page .doc-pill-card,
+body.eligible-page .scheme-content-card,
+body.eligible-page .table-results-card,
+body.eligible-page .scheme-card,
+body.eligible-page .search-inline-container,
+body.eligible-page .recent-searches-bar,
+body.eligible-page .most-searched-bar,
+body.eligible-page .table-results-counter,
+body.eligible-page .ice-eligible-react-bar,
+body.eligible-page .drawer-card-box,
+body.eligible-page .criteria-expanded-panel,
+body.eligible-page .criteria-suggestion-box,
+body.eligible-page .not-evaluated-hero-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(242, 246, 255, 0.68) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.94) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 14px 36px rgba(99, 118, 178, 0.11) !important;
+  color: #0F172A !important;
+}
+
+body.eligible-page .page-title-clean,
+body.eligible-page .section-title,
+body.eligible-page .docs-summary-title,
+body.eligible-page .card-title-text,
+body.eligible-page .table-results-heading,
+body.eligible-page .scheme-card__title,
+body.eligible-page .scheme-card-title,
+body.eligible-page .scheme-card h3,
+body.eligible-page .drawer-title,
+body.eligible-page .drawer-card-box h4,
+body.eligible-page .doc-pill-card,
+body.eligible-page .doc-pill-card * {
+  color: #0F172A !important;
+}
+
+body.eligible-page .page-subtitle-clean,
+body.eligible-page .docs-summary-status,
+body.eligible-page .demo-row .label,
+body.eligible-page .demo-row .value,
+body.eligible-page .most-searched-label,
+body.eligible-page .recent-searches-label,
+body.eligible-page .app-mode-label,
+body.eligible-page .table-results-counter,
+body.eligible-page .scheme-card__dept,
+body.eligible-page .scheme-card__description,
+body.eligible-page .data-status-timestamp,
+body.eligible-page .data-status-label,
+body.eligible-page #dataStatusTimestamp {
+  color: #475569 !important;
+}
+
+body.eligible-page .scheme-controls-sticky,
+body.eligible-page .scheme-tabs-bar,
+body.eligible-page .scheme-controls-bar {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 246, 255, 0.72) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.94) !important;
+  color: #0F172A !important;
+}
+
+body.eligible-page .department-popover-menu,
+body.eligible-page .department-popover-menu * {
+  color: #0F172A !important;
+}
+
+body.eligible-page .department-popover-menu button:hover,
+body.eligible-page .department-popover-menu .popover-option:hover,
+body.eligible-page .department-popover-menu .active {
+  background: #EFF6FF !important;
+  color: #1D4ED8 !important;
+}
+
+/* --- Semantic Status Badges & Banners --- */
+body.eligible-page .doc-pill-card.is-verified,
+body.eligible-page .demographic-message-banner,
+body.eligible-page .verified-docs-banner.banner-complete {
+  background: #ECFDF5 !important;
+  border: 1px solid #A7F3D0 !important;
+  color: #065F46 !important;
+}
+
+body.eligible-page .demo-msg-text,
+body.eligible-page .demo-msg-text strong,
+body.eligible-page .doc-pill-card.is-verified .doc-card-status {
+  color: #065F46 !important;
+}
+
+body.eligible-page .doc-pill-card.is-pending,
+body.eligible-page section.guest-advisory-card,
+body.eligible-page .guest-advisory-card {
+  background: #FFFBEB !important;
+  border: 1px solid #FDE68A !important;
+  color: #78350F !important;
+}
+
+body.eligible-page .guest-advisory-card .advisory-title,
+body.eligible-page .guest-advisory-card .advisory-desc,
+body.eligible-page .doc-pill-card.is-pending .doc-card-status {
+  color: #78350F !important;
+}
+
+body.eligible-page .data-status-pill.status-live {
+  background: #ECFDF5 !important;
+  border: 1px solid #A7F3D0 !important;
+  color: #047857 !important;
+}
+
+/* --- Tabs, Search, Popovers & Pagination --- */
+body.eligible-page .scheme-tab-btn:not(.active),
+body.eligible-page .btn-clean-action,
+body.eligible-page .btn-secondary-flat,
+body.eligible-page .page-btn:not(.active),
+body.eligible-page .page-arrow-btn,
+body.eligible-page .recent-chip,
+body.eligible-page .topic-chip,
+body.eligible-page .btn-data-retry,
+body.eligible-page .btn-docs-nav,
+body.eligible-page .btn-topic-nav {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid rgba(203, 213, 225, 0.88) !important;
+  color: #1E293B !important;
+  box-shadow: 0 2px 8px rgba(100, 120, 180, 0.06) !important;
+}
+
+body.eligible-page .scheme-tab-btn.active,
+body.eligible-page .page-btn.active {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+  border-color: #2563EB !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24) !important;
+}
+
+body.eligible-page .search-input-box {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+body.eligible-page .scheme-search-input {
+  background: transparent !important;
+  border: none !important;
+  color: #0F172A !important;
+}
+
+body.eligible-page .scheme-search-input::placeholder {
+  color: #64748B !important;
+}
+
+body.eligible-page .department-popover-menu,
+body.eligible-page .details-drawer,
+body.eligible-page .drawer-header,
+body.eligible-page .drawer-footer {
+  background: rgba(248, 250, 255, 0.96) !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+body.eligible-page .btn-drawer-close {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+body.eligible-page .uniora-data-table th {
+  background: #EFF6FF !important;
+  color: #1E293B !important;
+  border-bottom: 1px solid #DBEAFE !important;
+}
+
+body.eligible-page .uniora-data-table td {
+  color: #334155 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+/* --- React Summary Bar --- */
+.ice-eligible-react-bar {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ice-eligible-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ice-eligible-pill {
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #E2E8F0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.ice-eligible-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ice-eligible-cta {
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+}
+
+.ice-eligible-cta-secondary {
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid #CBD5E1;
+  color: #1E293B;
+  box-shadow: none;
+}

@@ -4,14 +4,14 @@
    ========================================================================== */
 
 :root {
-  --c-navy: #0B2545;
-  --c-navy-light: #133E87;
-  --c-red: #DC2626;
-  --c-red-dark: #B91C1C;
-  --c-red-light: #FEF2F2;
-  --c-red-border: #FECACA;
-  --c-text-main: #0F172A;
-  --c-text-muted: #475569;
+  --c-navy: #1E1B4B;
+  --c-navy-light: #312E81;
+  --c-red: #7C3AED;
+  --c-red-dark: #2563EB;
+  --c-red-light: #EEF2FF;
+  --c-red-border: rgba(124, 58, 237, 0.28);
+  --c-text-main: #1E1B4B;
+  --c-text-muted: #312E81;
   --c-border: #E2E8F0;
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -26,7 +26,8 @@ body.profile-page {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  background-color: #F8FAFC;
+  background: var(--uniora-ambient-bg, #F8FAFC);
+  background-attachment: fixed;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--c-text-main);
   -webkit-font-smoothing: antialiased;
@@ -256,7 +257,7 @@ button,
   left: 0;
   width: 4px;
   height: 100%;
-  background: linear-gradient(180deg, var(--c-navy) 0%, var(--c-red) 100%);
+  background: linear-gradient(180deg, #7C3AED 0%, #2563EB 100%);
 }
 
 .summary-avatar-area {
@@ -272,12 +273,12 @@ button,
   height: 76px;
   overflow: hidden;
   color: #FFFFFF;
-  background: linear-gradient(135deg, #DC2626, #991B1B);
+  background: linear-gradient(135deg, #7C3AED, #2563EB);
   border: 3px solid #FFFFFF;
   border-radius: 50%;
   box-shadow:
     inset 0 2px 4px rgba(255, 255, 255, 0.3),
-    0 4px 12px rgba(220, 38, 38, 0.25);
+    0 4px 12px rgba(124, 58, 237, 0.25);
   font-size: 26px;
   font-weight: 900;
   user-select: none;
@@ -355,7 +356,7 @@ button,
   background-color: #FFFFFF;
   border: 1.5px solid var(--c-red-border);
   border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.06);
+  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.06);
   cursor: pointer;
   font-size: 13px;
   font-weight: 700;
@@ -366,7 +367,7 @@ button,
   color: #FFFFFF;
   background-color: var(--c-red);
   border-color: var(--c-red);
-  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
   transform: translateY(-1.5px);
 }
 
@@ -488,7 +489,7 @@ button,
 
 .field-input:focus {
   border-color: var(--c-red);
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
 }
 
 select.field-input {
@@ -532,10 +533,10 @@ select.field-input:disabled {
   gap: 8px;
   padding: 11px 24px;
   color: #FFFFFF;
-  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
-  border: 1px solid var(--c-red-dark);
+  background: linear-gradient(135deg, #7C3AED 0%, #2563EB 100%);
+  border: 1px solid rgba(124, 58, 237, 0.55);
   border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
   cursor: pointer;
   font-size: 13.5px;
   font-weight: 700;
@@ -543,8 +544,8 @@ select.field-input:disabled {
 }
 
 .btn-save:hover {
-  background: linear-gradient(135deg, #B91C1C 0%, #991B1B 100%);
-  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+  background: linear-gradient(135deg, #6D28D9 0%, #1D4ED8 100%);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.38);
   transform: translateY(-1.5px);
 }
 
@@ -588,7 +589,7 @@ select.field-input:disabled {
 .btn-profile-logout:hover {
   background-color: var(--c-red-light);
   border-color: #F87171;
-  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.15);
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.15);
   transform: translateY(-1px);
 }
 
@@ -691,4 +692,30 @@ select.field-input:disabled {
   .btn-profile-logout {
     width: 100%;
   }
+}
+
+
+/* ==========================================================================
+   APPLE-INSPIRED GLASSMORPHISM LAYER (Frosted / Blur / Clear)
+   ========================================================================== */
+.profile-summary-card,
+.profile-section {
+  background: var(--glass-blur-bg, rgba(255, 255, 255, 0.66));
+  border: 1px solid var(--glass-blur-border, rgba(255, 255, 255, 0.62));
+  backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  -webkit-backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  box-shadow: var(--glass-blur-shadow);
+}
+
+.btn-edit-profile {
+  background: var(--glass-clear-bg, rgba(255, 255, 255, 0.44));
+  border: 1px solid var(--glass-clear-border, rgba(255, 255, 255, 0.82));
+  backdrop-filter: var(--glass-clear-filter, blur(8px) saturate(135%));
+  -webkit-backdrop-filter: var(--glass-clear-filter, blur(8px) saturate(135%));
+  box-shadow: var(--glass-clear-shadow);
+}
+
+.profile-main {
+  max-width: 100% !important;
+  width: 100%;
 }

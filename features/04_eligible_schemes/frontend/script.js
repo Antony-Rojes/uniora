@@ -5,7 +5,7 @@
 
 import { supabase } from '../../../common/js/supabase.js';
 import { getCurrentUser, getCurrentSession } from '../../../common/js/auth.js';
-import { initNavbarAuth } from '../../../common/js/navbar.js';
+import { initNavbarAuth } from '../../../common/js/navbar.js?v=10';
 
 // 1. EMBEDDED LOCATION DATASET (Reliable instant fallback from common/data/state_districts.json)
 const EMBEDDED_LOCATION_DATA = {

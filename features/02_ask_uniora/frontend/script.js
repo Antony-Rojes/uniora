@@ -8,7 +8,7 @@
 
 import { supabase } from '../../../common/js/supabase.js';
 import { getCurrentUser, onAuthStateChange } from '../../../common/js/auth.js';
-import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js';
+import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js?v=10';
 import { AskUnioraRuleEngine } from './rule_engine.js';
 
 // ---------------------------------------------------------------------------
@@ -200,6 +200,31 @@ function handleFormSubmit(e) {
   handleUserQuery(text);
 }
 
+function addTypingIndicator() {
+  const row = document.createElement('div');
+  row.className = 'msg-row msg-row--assistant msg-row--typing';
+  row.setAttribute('role', 'status');
+  row.setAttribute('aria-live', 'polite');
+  row.innerHTML = `
+    <div class="msg-avatar" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/>
+      </svg>
+    </div>
+    <div class="msg-bubble-wrap">
+      <div class="msg-bubble msg-bubble--assistant msg-typing-bubble">
+        <span class="typing-dots" aria-label="Thinking">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="typing-label">Searching schemes &amp; eligibility rules...</span>
+      </div>
+    </div>
+  `;
+  dom.chatLog.appendChild(row);
+  scrollToBottom();
+  return row;
+}
+
 function handleUserQuery(queryText) {
   if (!queryText || isGenerating) return;
 
@@ -211,29 +236,39 @@ function handleUserQuery(queryText) {
   // 2. Render User Message immediately
   addUserMessage(queryText);
 
-  // 3. Set generating lock and disable button briefly
+  // 3. Set generating lock, disable button, and show [...] typing indicator for >= 4s
   isGenerating = true;
   if (dom.sendBtn) dom.sendBtn.disabled = true;
+  const typingRow = addTypingIndicator();
+  const startedAt = performance.now();
 
-  // 4. Instant execution without artificial loading delay
-  // Using requestAnimationFrame allows browser to paint user message before computing
   requestAnimationFrame(() => {
+    let responsePayload = null;
+    try {
+      responsePayload = engine.processQuery(queryText);
+    } catch (err) {
+      console.error('[AskUniora] Error in rule engine processing:', err);
+      responsePayload = {
+        text: "An error occurred while evaluating your question. Please try asking again or select one of the suggested topics.",
+        followUps: engine.getDefaultFollowUps()
+      };
+    }
+
+    const elapsed = performance.now() - startedAt;
+    const remainingDelay = Math.max(4000 - elapsed, 0);
+
     setTimeout(() => {
       try {
-        const response = engine.processQuery(queryText);
-        addAssistantMessage(response);
-      } catch (err) {
-        console.error('[AskUniora] Error in rule engine processing:', err);
-        addAssistantMessage({
-          text: "An error occurred while evaluating your question. Please try asking again or select one of the suggested topics.",
-          followUps: engine.getDefaultFollowUps()
-        });
+        if (typingRow && typingRow.parentNode) {
+          typingRow.remove();
+        }
+        addAssistantMessage(responsePayload);
       } finally {
         isGenerating = false;
         if (dom.sendBtn) dom.sendBtn.disabled = false;
         if (dom.chatInput) dom.chatInput.focus();
       }
-    }, 40);
+    }, remainingDelay);
   });
 }
 
@@ -438,21 +473,21 @@ function openSchemeModal(scheme) {
     </div>
 
     <!-- Financial Benefit panel -->
-    <div class="modal__benefit">
-      <h3>Financial and Welfare Benefits</h3>
+    <div class="modal__benefit section-accent--green">
+      <h3><span class="panel-section-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>Financial and Welfare Benefits</h3>
       <p>${escapeHtml(scheme.benefits || 'Financial or material assistance as specified by the government.')}</p>
     </div>
 
     <!-- Description Section -->
-    <div class="modal__section">
-      <h3>Overview and Scope</h3>
+    <div class="modal__section section-accent--blue">
+      <h3><span class="panel-section-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>Overview and Scope</h3>
       <p>${escapeHtml(scheme.description || 'Government welfare initiative providing targeted social and financial support to eligible citizens.')}</p>
-      ${scheme.other_conditions ? `<p style="margin-top:10px;font-size:13px;color:#475569;"><strong>Additional Conditions:</strong> ${escapeHtml(scheme.other_conditions)}</p>` : ''}
+      ${scheme.other_conditions ? `<p style="margin-top:10px;"><strong>Additional Conditions:</strong> ${escapeHtml(scheme.other_conditions)}</p>` : ''}
     </div>
 
     <!-- Documents Section -->
-    <div class="modal__section">
-      <h3>Required Documents</h3>
+    <div class="modal__section section-accent--pink">
+      <h3><span class="panel-section-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>Required Documents</h3>
       <ul class="modal__docs-list">
         ${docsArray.map(doc => `
           <li class="modal__doc-item">
@@ -467,8 +502,8 @@ function openSchemeModal(scheme) {
     </div>
 
     <!-- Application Section -->
-    <div class="modal__section">
-      <h3>Application Procedure</h3>
+    <div class="modal__section section-accent--cyan">
+      <h3><span class="panel-section-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Application Procedure</h3>
       <p style="margin-bottom:6px;"><strong>Application Mode:</strong> ${escapeHtml(scheme.application_mode || 'Online')}</p>
       <p style="white-space:pre-line;">${escapeHtml((scheme.application_process || 'Apply through official department portal or nearest e-Sevai / CSC center with original certificates.').replace(/;\s*/g, '\n'))}</p>
     </div>
@@ -477,7 +512,16 @@ function openSchemeModal(scheme) {
   const officialUrl = scheme.application_url || scheme.official_source_url || 'https://www.myscheme.gov.in';
   dom.modalOfficialLinkBtn.href = officialUrl;
 
+  if (dom.modalOverlay.parentNode !== document.body) {
+    document.body.appendChild(dom.modalOverlay);
+  }
   dom.modalOverlay.hidden = false;
+  if (dom.modalBody) {
+    dom.modalBody.scrollTop = 0;
+    requestAnimationFrame(() => {
+      if (dom.modalBody) dom.modalBody.scrollTop = 0;
+    });
+  }
   document.body.style.overflow = 'hidden';
 }
 

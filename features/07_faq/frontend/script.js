@@ -3,7 +3,7 @@
    File: features/07_faq/frontend/script.js
    ========================================================================== */
 
-import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js';
+import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js?v=10';
 
 const FAQ_DATA_URL = '../../../common/data/faq.json';
 const SEARCH_DEBOUNCE_MS = 250;

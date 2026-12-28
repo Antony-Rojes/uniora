@@ -7,7 +7,7 @@
 
 import { supabase } from '../../../common/js/supabase.js';
 import * as authApi from '../../../common/js/auth.js';
-import { initNavbarAuth } from '../../../common/js/navbar.js';
+import { initNavbarAuth } from '../../../common/js/navbar.js?v=10';
 
 let schemesApi = null;
 let commonUtils = null;
@@ -675,7 +675,16 @@ function buildPageNumbers(current, total) {
 function goToPage(page) {
   state.currentPage = Math.min(Math.max(1, page), state.totalPages);
   if (state.serverPaginated) loadSchemes(); else renderResults();
-  document.querySelector('.results-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const scrollRegion = document.getElementById('appScrollRegion');
+  const resultsEl = document.querySelector('.results-section');
+  if (scrollRegion && resultsEl) {
+    const srRect = scrollRegion.getBoundingClientRect();
+    const resRect = resultsEl.getBoundingClientRect();
+    const targetTop = Math.max(0, scrollRegion.scrollTop + (resRect.top - srRect.top) - 32);
+    scrollRegion.scrollTo({ top: targetTop, behavior: 'smooth' });
+  } else {
+    resultsEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -789,18 +798,18 @@ function openModal(scheme) {
   }
   if (hasValue(scheme.application_mode)) facts.push(fact('Apply', scheme.application_mode));
   if (hasValue(scheme.eligibility_state)) facts.push(fact('State', scheme.eligibility_state));
-  if (facts.length) sections.push(`<div class="modal__facts">${facts.join('')}</div>`);
+  if (facts.length) sections.push(`<div class="modal__facts section-accent--violet">${facts.join('')}</div>`);
 
   if (hasValue(scheme.benefits)) {
     const benefitItems = splitSemicolonItems(scheme.benefits);
     const benefitHtml = benefitItems.length > 1
       ? `<ul class="modal__benefit-list">${benefitItems.map(renderBenefitItem).join('')}</ul>`
       : `<p>${escapeHtml(scheme.benefits)}</p>`;
-    sections.push(`<div class="modal__benefit"><h3>What you get</h3>${benefitHtml}</div>`);
+    sections.push(`<div class="modal__benefit section-accent--green"><h3><span class="panel-section-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>What you get</h3>${benefitHtml}</div>`);
   }
 
   if (hasValue(scheme.description)) {
-    sections.push(section('About this scheme', `<p>${escapeHtml(scheme.description)}</p>`));
+    sections.push(section('About this scheme', `<p>${escapeHtml(scheme.description)}</p>`, 'blue', '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'));
   }
 
   const eligibility = [];
@@ -819,17 +828,19 @@ function openModal(scheme) {
     if (scheme.is_estimate && hasValue(scheme.income_limit_annual)) {
       html += `<p class="modal__note">*The income limit is an estimate. Confirm it with the department before applying.</p>`;
     }
-    sections.push(section('Who can apply', html));
+    sections.push(section('Who can apply', html, 'orange', '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'));
   }
 
   if (hasValue(scheme.application_process)) {
-    sections.push(section('How to apply', renderProcessHtml(scheme.application_process)));
+    sections.push(section('How to apply', renderProcessHtml(scheme.application_process), 'cyan', '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'));
   }
 
   const documents = splitList(scheme.required_documents || scheme.mandatory_documents);
   if (documents.length) {
     sections.push(section('Documents to keep ready',
-      `<ul class="modal__chips">${documents.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}</ul>`));
+      `<ul class="modal__chips">${documents.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}</ul>`,
+      'pink',
+      '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>'));
   }
 
   const sourceItems = [];
@@ -838,7 +849,7 @@ function openModal(scheme) {
   if (hasValue(scheme.official_source_url)) {
     sourceItems.push(field('Official page', `<a href="${escapeHtml(scheme.official_source_url)}" target="_blank" rel="noopener noreferrer">Open government page</a>`, true));
   }
-  if (sourceItems.length) sections.push(section('Where this came from', `<dl class="modal__grid">${sourceItems.join('')}</dl>`));
+  if (sourceItems.length) sections.push(section('Where this came from', `<dl class="modal__grid">${sourceItems.join('')}</dl>`, 'cyan', '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'));
 
   if (dom.modalBody) {
     dom.modalBody.innerHTML = sections.join('');
@@ -857,15 +868,24 @@ function openModal(scheme) {
     document.getElementById('modalFooterClose')?.addEventListener('click', closeModal);
   }
     
+  if (dom.modalOverlay.parentNode !== document.body) {
+    document.body.appendChild(dom.modalOverlay);
+  }
   syncDrawerOffset();
   dom.modalOverlay.hidden = false;
+  if (dom.modalBody) {
+    dom.modalBody.scrollTop = 0;
+    requestAnimationFrame(() => {
+      if (dom.modalBody) dom.modalBody.scrollTop = 0;
+    });
+  }
   document.body.style.overflow = 'hidden';
   dom.modal.focus();
   document.addEventListener('keydown', handleModalKeydown);
 }
 
-function section(title, bodyHtml) {
-  return `<section class="modal__section"><h3>${escapeHtml(title)}</h3>${bodyHtml}</section>`;
+function section(title, bodyHtml, variant = 'cyan', iconPath = '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>') {
+  return `<section class="modal__section section-accent--${variant}"><h3><span class="panel-section-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${iconPath}</svg></span>${escapeHtml(title)}</h3>${bodyHtml}</section>`;
 }
 
 function field(label, value, isHtml = false) {
@@ -890,12 +910,10 @@ function closeModal() {
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
 }
 
-/* Keep the drawer just below the navbar, whatever its height on this screen size */
+/* Cover the full viewport including header and sidebar */
 function syncDrawerOffset() {
   if (!dom.modalOverlay) return;
-  const navbar = document.getElementById('appNavbar');
-  const bottom = navbar ? Math.max(0, Math.round(navbar.getBoundingClientRect().bottom)) : 0;
-  dom.modalOverlay.style.setProperty('--drawer-top', `${bottom}px`);
+  dom.modalOverlay.style.setProperty('--drawer-top', '0px');
 }
 
 function handleModalKeydown(event) {
@@ -969,12 +987,26 @@ function wireRetry() {
   if (dom.retryBtn) dom.retryBtn.addEventListener('click', () => loadSchemes());
 }
 
+function wirePagination() {
+  if (dom.paginationPrev) {
+    dom.paginationPrev.addEventListener('click', () => {
+      if (state.currentPage > 1) goToPage(state.currentPage - 1);
+    });
+  }
+  if (dom.paginationNext) {
+    dom.paginationNext.addEventListener('click', () => {
+      if (state.currentPage < state.totalPages) goToPage(state.currentPage + 1);
+    });
+  }
+}
+
 /* ------------------------------------------------------------------
    INIT
 ------------------------------------------------------------------- */
 async function init() {
   wireSearch();
   wireFilters();
+  wirePagination();
   wireModal();
   wireRetry();
 

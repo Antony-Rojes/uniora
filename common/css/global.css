@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('./themes.css?v=2');
+
 /* ==========================================================================
    UNIORA DESIGN SYSTEM - GLOBAL CSS FOUNDATION
    File: common/css/global.css
@@ -8,26 +11,30 @@
    1. CSS CUSTOM PROPERTIES (DESIGN TOKENS)
    -------------------------------------------------------------------------- */
 :root {
-  /* --- Primary & Brand Palette --- */
-  --color-primary: #0F3C78;          /* Deep Royal Navy */
-  --color-primary-dark: #0A2540;     /* Darker Navy for Active/Hover */
-  --color-primary-hover: #154C94;    /* Medium Navy Hover State */
-  --color-primary-light: #EEF4FB;    /* Pale Blue Tint for Active Elements */
-  --color-primary-surface: #F4F8FC;  /* Pale Blue Shell/Background Surface */
+  /* --- Primary & Brand Palette (Indigo AI Prism – Light Theme) --- */
+  --color-primary: #4F46E5;          /* Primary Indigo */
+  --color-primary-dark: #4338CA;     /* Deep Indigo for Active/Hover */
+  --color-primary-hover: #4338CA;    /* Indigo Hover State */
+  --color-primary-light: #EEF2FF;    /* Soft Indigo-Lavender Tint */
+  --color-primary-surface: #F8FAFF;  /* Luminous White-Indigo Surface */
+  --color-lavender: #DDD6FE;         /* Soft Lavender Accent */
+  --color-sky: #38BDF8;              /* Bright Sky Blue AI Accent */
+  --color-sky-dark: #0284C7;         /* Deep Sky Blue Interaction */
+  --color-cyan: #22D3EE;             /* Soft Cyan Depth Accent */
 
-  /* --- Surface & Base Colors --- */
-  --color-background: #FFFFFF;       /* Clean White Main Background */
-  --color-surface: #FFFFFF;          /* Pure White Component Surface */
-  --color-surface-subtle: #F8FAFC;   /* Soft Subtle Tint Surface */
-  --color-border: #E2E8F0;           /* Very Light Grey/Blue Border */
-  --color-border-subtle: #F1F5F9;    /* Subtle Extra Light Border */
-  --color-border-focus: #0F3C78;     /* Accessible Focus Outline Border */
+  /* --- Surface & Base Colors (3D Glassmorphism Dark Canvas) --- */
+  --color-background: #0B0D17;
+  --color-surface: rgba(255, 255, 255, 0.20);
+  --color-surface-subtle: rgba(255, 255, 255, 0.14);
+  --color-border: rgba(255, 255, 255, 0.30);
+  --color-border-subtle: rgba(255, 255, 255, 0.18);
+  --color-border-focus: #A78BFA;
 
   /* --- Text & Typography Colors --- */
-  --color-text-primary: #0F172A;     /* Dark Navy Slate for Primary Text */
-  --color-text-secondary: #475569;   /* Muted Blue-Grey for Subtitles & Body */
-  --color-text-muted: #64748B;       /* Supporting Text / Hint Text */
-  --color-text-on-primary: #FFFFFF;  /* High Contrast White for Primary Actions */
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  --color-text-on-primary: #FFFFFF;
 
   /* --- Soft Pastel Feature Accent Colors --- */
   --color-accent-blue-bg: #EBF3FE;
@@ -75,8 +82,40 @@
   --color-neutral-bg: #F1F5F9;
   --color-neutral-border: #E2E8F0;
 
+  /* --- Warning & Error Banner Tokens --- */
+  --uniora-warning-bg: #FFF4D6;
+  --uniora-warning-border: #F59E0B;
+  --uniora-warning-accent: #D97706;
+  --uniora-warning-text: #78350F;
+  --uniora-warning-shadow: 0 8px 20px rgba(180, 83, 9, 0.18);
+
+  --uniora-error-bg: #FEE2E2;
+  --uniora-error-border: #EF4444;
+  --uniora-error-accent: #DC2626;
+  --uniora-error-text: #7F1D1D;
+  --uniora-error-shadow: 0 8px 20px rgba(185, 28, 28, 0.16);
+
+  /* --- My Documents Next Step CTA Tokens --- */
+  --uniora-nextstep-bg: linear-gradient(120deg, #7C3AED 0%, #4F46E5 50%, #0E7490 100%);
+  --uniora-nextstep-border: rgba(255, 255, 255, 0.72);
+  --uniora-nextstep-shadow: 0 14px 34px rgba(79, 70, 229, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.48);
+  --uniora-nextstep-btn-color: #7C3AED;
+
+  /* --- Scheme Details Panel Tokens --- */
+  --uniora-drawer-backdrop: rgba(30, 27, 75, 0.55);
+  --uniora-panel-bg: #F1EFFF;
+  --uniora-panel-border: rgba(255, 255, 255, 0.92);
+  --uniora-panel-shadow: -20px 0 52px rgba(30, 27, 75, 0.30), inset 1px 0 0 rgba(255, 255, 255, 0.92);
+  --uniora-panel-divider: #DDD6FE;
+  --uniora-panel-card-bg: #FFFFFF;
+  --uniora-panel-card-border: #E2E8F0;
+  --uniora-panel-card-shadow: 0 6px 18px rgba(30, 27, 75, 0.07);
+  --uniora-panel-text: #1E1B4B;
+  --uniora-panel-text-muted: #312E81;
+  --uniora-panel-subcard-bg: #F8FAFF;
+
   /* --- Typography Scale --- */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-size-xs: 0.75rem;    /* 12px */
   --font-size-sm: 0.875rem;   /* 14px */
   --font-size-base: 1rem;     /* 16px */
@@ -118,8 +157,60 @@
   --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.08);
 
   /* --- Transitions --- */
-  --transition-fast: 0.15s ease;
-  --transition-base: 0.2s ease;
+  --transition-fast: 0.18s ease-in-out;
+  --transition-base: 0.35s ease-in-out;
+  --transition-glass: 350ms ease-in-out;
+
+  /* --- Midnight Indigo-Violet 3D Liquid Glassmorphism Backdrop --- */
+  --uniora-ambient-bg:
+    radial-gradient(ellipse 65% 48% at 10% 6%, rgba(124, 58, 237, 0.34) 0%, transparent 56%),
+    radial-gradient(ellipse 55% 45% at 88% 10%, rgba(56, 189, 248, 0.20) 0%, transparent 52%),
+    radial-gradient(ellipse 60% 50% at 62% 94%, rgba(99, 102, 241, 0.22) 0%, transparent 58%),
+    #05040E;
+
+  /* A. FROSTED GLASS — Navigation, Sidebars, Drawers */
+  --glass-frosted-bg: linear-gradient(165deg, rgba(20, 16, 46, 0.68) 0%, rgba(9, 7, 24, 0.78) 100%);
+  --glass-frosted-bg-strong: linear-gradient(165deg, rgba(24, 20, 56, 0.78) 0%, rgba(12, 10, 32, 0.86) 100%);
+  --glass-frosted-border: rgba(216, 180, 254, 0.26);
+  --glass-frosted-border-outer: rgba(196, 181, 253, 0.24);
+  --glass-frosted-filter: blur(28px) saturate(165%);
+  --glass-frosted-shadow:
+    inset 0 1px 0 rgba(233, 213, 255, 0.32),
+    inset 0 0 22px rgba(139, 92, 246, 0.08),
+    0 22px 48px rgba(2, 1, 10, 0.68);
+
+  /* B. BLUR GLASS — Cards, Stats, Scheme & Content Containers */
+  --glass-blur-bg:
+    radial-gradient(340px circle at var(--lg-x, 50%) var(--lg-y, 0%), rgba(167, 139, 250, 0.16), rgba(56, 189, 248, 0.05) 42%, transparent 74%),
+    linear-gradient(160deg, rgba(20, 16, 46, 0.60) 0%, rgba(10, 8, 26, 0.74) 100%);
+  --glass-blur-bg-hover:
+    radial-gradient(380px circle at var(--lg-x, 50%) var(--lg-y, 0%), rgba(196, 181, 253, 0.24), rgba(56, 189, 248, 0.08) 45%, transparent 76%),
+    linear-gradient(160deg, rgba(26, 21, 58, 0.70) 0%, rgba(14, 11, 34, 0.82) 100%);
+  --glass-blur-border: rgba(216, 180, 254, 0.24);
+  --glass-blur-border-outer: rgba(196, 181, 253, 0.24);
+  --glass-blur-filter: blur(28px) saturate(165%);
+  --glass-blur-shadow:
+    inset 0 1px 0 rgba(233, 213, 255, 0.34),
+    inset 0 0 24px rgba(139, 92, 246, 0.07),
+    0 20px 46px rgba(2, 1, 10, 0.64);
+  --glass-blur-shadow-hover:
+    inset 0 1px 0 rgba(243, 232, 255, 0.48),
+    inset 0 0 28px rgba(167, 139, 250, 0.16),
+    0 26px 56px rgba(2, 1, 10, 0.74),
+    0 0 28px rgba(139, 92, 246, 0.30);
+
+  /* C. CLEAR GLASS — Primary CTAs, Highlighted Panels, Important Actions */
+  --glass-clear-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(139, 92, 246, 0.04) 100%);
+  --glass-clear-bg-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(139, 92, 246, 0.09) 100%);
+  --glass-clear-border: rgba(196, 181, 253, 0.30);
+  --glass-clear-filter: blur(24px) saturate(160%);
+  --glass-clear-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.20),
+    0 16px 36px rgba(4, 3, 18, 0.45);
+
+  --glass-clear-primary-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.92) 0%, rgba(79, 70, 229, 0.95) 100%);
+  --glass-clear-sky-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.90) 0%, rgba(14, 165, 233, 0.94) 100%);
+  --glass-clear-red-bg: linear-gradient(135deg, rgba(220, 38, 38, 0.88) 0%, rgba(185, 28, 28, 0.92) 100%);
 }
 
 /* --------------------------------------------------------------------------
@@ -135,18 +226,357 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  background: transparent;
 }
 
-body {
+body,
+body.dashboard-page,
+body.schemes-page,
+body.ask-uniora-page,
+body.readiness-page,
+body.services-page,
+body.faq-page,
+body.profile-page {
   font-family: var(--font-sans);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-normal);
   line-height: var(--line-height-relaxed);
   color: var(--color-text-primary);
-  background-color: var(--color-background);
+  background: transparent !important;
   min-height: 100vh;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Single fixed, full-viewport background layer behind the entire app */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--uniora-ambient-bg);
+}
+
+/* Living volumetric diagonal light beams behind liquid glass */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(122deg, transparent 14%, rgba(167, 139, 250, 0.24) 26%, rgba(56, 189, 248, 0.14) 34%, transparent 48%),
+    linear-gradient(58deg, transparent 52%, rgba(99, 102, 241, 0.22) 66%, rgba(196, 181, 253, 0.16) 74%, transparent 88%),
+    radial-gradient(circle at 22% 24%, rgba(139, 92, 246, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 78% 72%, rgba(56, 189, 248, 0.18) 0%, transparent 46%);
+  filter: blur(36px);
+  animation: unioraAuroraDrift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes unioraAuroraDrift {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.02);
+    opacity: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none !important;
+  }
+}
+
+/* Keep layout wrappers transparent and align main content top edge with sidebar */
+.app-layout,
+#navbar-container,
+.app-body,
+.dashboard-main,
+.main-content,
+.ask-main,
+.readiness-main,
+.services-main,
+.faq-main,
+.profile-main {
+  background: transparent !important;
+}
+
+/* Single scrollable content area starting at header bottom edge (no double scrollbar) */
+html:has(.app-layout),
+body:has(.app-layout) {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden !important;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.app-scroll-region {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-top: 32px;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 32px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32px);
+  scrollbar-gutter: stable;
+}
+
+.app-scroll-region > main,
+.app-scroll-region > .app-body,
+.app-scroll-region > .app-body > .main-content,
+.app-scroll-region > .container,
+.app-scroll-region > .dashboard-hero-banner-container {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Slim neutral scrollbar on scroll container */
+.app-scroll-region::-webkit-scrollbar {
+  width: 6px;
+}
+.app-scroll-region::-webkit-scrollbar-track {
+  background: transparent;
+}
+.app-scroll-region::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.42);
+  border-radius: 999px;
+}
+.app-scroll-region::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.65);
+}
+
+/* Unified 3D Glass Page Heading Containers Across All Feature Pages */
+.schemes-main > .page-heading,
+.ask-main > .page-heading,
+.readiness-main > .page-heading,
+.services-main > .page-heading,
+.dashboard-main > .clean-page-header-row,
+.container > .page-header,
+.faq-main > .faq-header-card,
+.profile-main > .profile-header-card {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  border-radius: 24px !important;
+  padding: 22px 26px !important;
+  backdrop-filter: blur(40px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.20), 0 20px 40px rgba(0, 0, 0, 0.30) !important;
+  margin-bottom: 22px !important;
+  color: #F8FAFC !important;
+}
+
+.schemes-main > .page-heading h1,
+.ask-main > .page-heading h1,
+.readiness-main > .page-heading h1,
+.services-main > .page-heading h1,
+.dashboard-main > .clean-page-header-row h1,
+.container > .page-header h1,
+.faq-main > .faq-header-card h1,
+.profile-main > .profile-header-card h1 {
+  color: #FFFFFF !important;
+}
+
+.schemes-main > .page-heading p,
+.ask-main > .page-heading p,
+.readiness-main > .page-heading p,
+.services-main > .page-heading p,
+.dashboard-main > .clean-page-header-row p,
+.container > .page-header p,
+.faq-main > .faq-header-card p,
+.profile-main > .profile-header-card p {
+  color: #CBD5E1 !important;
+}
+
+/* 3D Glassmorphism Shared Surface & Text Contrast Across All Pages */
+.card-box,
+.scheme-card,
+.doc-card,
+.quick-card,
+.office-card,
+.faq-item,
+.profile-card,
+.filters-panel,
+.filters-card,
+.scheme-controls-sticky,
+.documents-bar-container,
+.table-results-card,
+.stat-card,
+.compact-search-card,
+.section-title-card,
+.portals-card-container,
+.faq-action-card,
+.quote-banner,
+.location-panel,
+.office-guide-card {
+  background: var(--glass-blur-bg) !important;
+  border: 1px solid var(--glass-blur-border) !important;
+  border-radius: 22px !important;
+  backdrop-filter: var(--glass-blur-filter) !important;
+  -webkit-backdrop-filter: var(--glass-blur-filter) !important;
+  box-shadow: var(--glass-blur-shadow) !important;
+  color: #F8FAFC !important;
+}
+
+.scheme-card__title,
+.doc-card-title,
+.quick-card__title,
+.office-card__title,
+.faq-question,
+.section-head h3,
+.table-results-heading,
+.docs-summary-title,
+.meta-title,
+.score-ring-inner strong {
+  color: #FFFFFF !important;
+}
+
+.scheme-card__dept,
+.scheme-card__description,
+.doc-card-hint,
+.quick-card__desc,
+.office-card__meta,
+.faq-answer,
+.section-subtext,
+.docs-summary-status,
+.meta-dept,
+.meta-summary,
+.meta-overview-text,
+.meta-benefits-para,
+.meta-benefits-list,
+.meta-docs-numbered,
+.score-status,
+.score-ring-inner span {
+  color: #CBD5E1 !important;
+}
+
+.score-ring::before {
+  background: rgba(11, 13, 23, 0.90) !important;
+}
+
+.uniora-select__trigger,
+.scheme-select,
+.scheme-search-input,
+.search-input-box,
+.recent-searches-bar,
+.faq-search-input,
+.form-control {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.30) !important;
+  color: #FFFFFF !important;
+}
+
+.uniora-select__menu {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.30) !important;
+  backdrop-filter: blur(40px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
+  color: #F8FAFC !important;
+}
+
+/* Dark Liquid-Glass Inner Sub-Cards, Pills & Controls across All Pages */
+.how-readiness-card,
+.how-readiness-step,
+.card-subbox,
+.summary-pill,
+.readiness-hero {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border: 1px solid rgba(216, 180, 254, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 28px rgba(3, 2, 14, 0.42) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  color: #F8FAFC !important;
+}
+
+.summary-pill.highlight {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.26) 0%, rgba(56, 189, 248, 0.14) 100%) !important;
+  border-color: rgba(196, 181, 253, 0.42) !important;
+}
+
+.how-readiness-title,
+.how-readiness-step strong,
+.summary-pill strong,
+.hero-copy h2 {
+  color: #FFFFFF !important;
+}
+
+.how-readiness-step span.how-step-desc,
+.summary-label,
+.hero-copy p {
+  color: #CBD5E1 !important;
+}
+
+.how-readiness-formula {
+  background: rgba(124, 58, 237, 0.18) !important;
+  border: 1px solid rgba(196, 181, 253, 0.30) !important;
+  color: #EDE9FE !important;
+}
+
+.toggle-mode-group {
+  background: rgba(15, 13, 40, 0.72) !important;
+  border: 1px solid rgba(216, 180, 254, 0.24) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+
+.toggle-btn:not(.active),
+.filter-btn:not(.active),
+.search-toggle-btn:not(.active),
+.filter-chip-btn:not(.active),
+.scheme-tab-btn:not(.active) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(216, 180, 254, 0.26) !important;
+  color: #F1F5F9 !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+.toggle-btn.active,
+.filter-btn.active,
+.search-toggle-btn.active,
+.scheme-tab-btn.active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.85) 0%, rgba(79, 70, 229, 0.88) 100%) !important;
+  border: 1px solid rgba(233, 213, 255, 0.55) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px rgba(124, 58, 237, 0.42) !important;
+}
+
+.department-popover-menu,
+.most-searched-bar {
+  background: rgba(15, 13, 40, 0.88) !important;
+  border: 1px solid rgba(216, 180, 254, 0.26) !important;
+  backdrop-filter: blur(28px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(175%) !important;
+  color: #F8FAFC !important;
+}
+
+.doc-pill,
+.status-chip,
+.recent-search-chip {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(216, 180, 254, 0.26) !important;
+  color: #F1F5F9 !important;
 }
 
 /* Accessible Keyboard Focus Outline */
@@ -232,29 +662,48 @@ a:hover {
 }
 
 .btn-primary {
-  background-color: var(--color-primary);
+  background: var(--glass-clear-primary-bg);
   color: var(--color-text-on-primary);
-  border-color: var(--color-primary);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: var(--glass-clear-filter);
+  -webkit-backdrop-filter: var(--glass-clear-filter);
+  box-shadow:
+    0 6px 18px rgba(79, 70, 229, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  transition: transform 350ms ease-in-out, box-shadow 350ms ease-in-out, background 350ms ease-in-out, border-color 350ms ease-in-out;
 }
 
 .btn-primary:hover {
-  background-color: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
+  background: linear-gradient(135deg, rgba(67, 56, 202, 0.96) 0%, rgba(55, 48, 163, 0.98) 100%);
+  border-color: rgba(255, 255, 255, 0.52);
   color: var(--color-text-on-primary);
   text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 24px rgba(79, 70, 229, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-secondary {
-  background-color: var(--color-surface);
+  background: var(--glass-clear-bg);
   color: var(--color-primary);
-  border-color: var(--color-border);
+  border: 1px solid rgba(201, 184, 255, 0.72);
+  backdrop-filter: var(--glass-clear-filter);
+  -webkit-backdrop-filter: var(--glass-clear-filter);
+  box-shadow: var(--glass-clear-shadow);
+  transition: transform 350ms ease-in-out, box-shadow 350ms ease-in-out, background 350ms ease-in-out, border-color 350ms ease-in-out;
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-primary-light);
+  background: var(--glass-clear-bg-hover);
   border-color: var(--color-primary);
   color: var(--color-primary-dark);
   text-decoration: none;
+  transform: translateY(-2px);
 }
 
 .btn-outline {
@@ -352,12 +801,122 @@ a:hover {
    6. CARDS & CONTAINERS
    -------------------------------------------------------------------------- */
 .card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--glass-blur-bg);
+  border: 1px solid var(--glass-blur-border);
   border-radius: var(--radius-card);
   padding: var(--space-lg);
-  box-shadow: var(--shadow-sm);
+  backdrop-filter: var(--glass-blur-filter);
+  -webkit-backdrop-filter: var(--glass-blur-filter);
+  box-shadow: var(--glass-blur-shadow);
   margin-bottom: var(--space-lg);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+/* Reusable Glass Utility Classes */
+.glass-frosted {
+  background: var(--glass-frosted-bg);
+  border: 1px solid var(--glass-frosted-border);
+  backdrop-filter: var(--glass-frosted-filter);
+  -webkit-backdrop-filter: var(--glass-frosted-filter);
+  box-shadow: var(--glass-frosted-shadow);
+}
+
+.glass-blur {
+  background: var(--glass-blur-bg);
+  border: 1px solid var(--glass-blur-border);
+  backdrop-filter: var(--glass-blur-filter);
+  -webkit-backdrop-filter: var(--glass-blur-filter);
+  box-shadow: var(--glass-blur-shadow);
+}
+
+.glass-clear {
+  background: var(--glass-clear-bg);
+  border: 1px solid var(--glass-clear-border);
+  backdrop-filter: var(--glass-clear-filter);
+  -webkit-backdrop-filter: var(--glass-clear-filter);
+  box-shadow: var(--glass-clear-shadow);
+}
+
+@keyframes unioraFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Unified 350ms Interactive Card Motion Across All UNIORA Pages */
+.feature-card,
+.stat-card,
+.portal-item,
+.faq-action-card,
+.scheme-card,
+.doc-card,
+.quick-card,
+.office-card,
+.starter-card,
+.scheme-card-inline {
+  will-change: transform;
+  transition:
+    transform 350ms ease-in-out,
+    box-shadow 350ms ease-in-out,
+    border-color 350ms ease-in-out,
+    background 350ms ease-in-out !important;
+}
+
+.feature-card:hover,
+.stat-card:hover,
+.portal-item:hover,
+.faq-action-card:hover,
+.scheme-card:hover,
+.scheme-card:focus-within,
+.doc-card:hover,
+.doc-card:focus-within,
+.doc-card:focus-visible,
+.quick-card:hover,
+.office-card:hover,
+.starter-card:hover,
+.scheme-card-inline:hover {
+  transform: translateY(-5px) scale(1.01) !important;
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--glass-blur-shadow-hover) !important;
+}
+
+.feature-card:active,
+.stat-card:active,
+.portal-item:active,
+.faq-action-card:active,
+.scheme-card:active,
+.doc-card:active,
+.quick-card:active,
+.office-card:active,
+.starter-card:active,
+.scheme-card-inline:active {
+  transform: translateY(-1px) scale(0.99) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card,
+  .glass-frosted,
+  .glass-blur {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: var(--color-border);
+  }
+  .glass-clear {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--color-border);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -425,4 +984,770 @@ a:hover {
   background-color: var(--color-warning-bg);
   border: 1px solid var(--color-warning-border);
   color: var(--color-warning);
+}
+
+/* --------------------------------------------------------------------------
+   9. UNIFIED TYPE SCALE & SHARED TEXT CONTRAST
+   -------------------------------------------------------------------------- */
+:root {
+  --type-page-title: 32px;
+  --type-section-title: 22px;
+  --type-card-title: 18px;
+  --type-body: 16px;
+  --type-meta: 14px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --type-page-title: 24px;
+  }
+}
+
+h1.page-title,
+.page-title,
+.page-heading__title,
+.page-title-clean,
+.faq-title,
+.page-heading,
+.welcome-heading {
+  font-size: var(--type-page-title) !important;
+  color: var(--color-text-primary) !important;
+  line-height: 1.2 !important;
+}
+
+.section-title,
+.portals-title,
+.table-results-heading,
+.card-title-text,
+.section-heading,
+.location-panel__title,
+.results-title,
+.breakdown-head,
+.chat-welcome-title {
+  font-size: var(--type-section-title) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.feature-card-title,
+.scheme-card__name,
+.scheme-card-title,
+.doc-card-title,
+.quick-card__title,
+.office-card__title,
+.portal-name,
+.starter-card__title,
+.faq-question {
+  font-size: var(--type-card-title) !important;
+  color: var(--color-text-primary) !important;
+}
+
+body,
+.welcome-subtext,
+.page-heading__subtitle,
+.page-subtitle-clean,
+.subtitle,
+.faq-subtitle,
+.page-subheading,
+.feature-card-description,
+.scheme-card__description,
+.scheme-card-desc,
+.faq-answer,
+.portals-subtext,
+.faq-subtext,
+.section-subtext {
+  font-size: var(--type-body) !important;
+}
+
+.welcome-subtext,
+.page-heading__subtitle,
+.page-subtitle-clean,
+.subtitle,
+.faq-subtitle,
+.page-subheading,
+.feature-card-description,
+.scheme-card__description,
+.scheme-card-desc,
+.faq-answer,
+.portals-subtext,
+.faq-subtext,
+.section-subtext,
+.dashboard-footer-text,
+.portal-arrow,
+.faq-arrow-circle {
+  color: var(--color-text-secondary) !important;
+}
+
+.stat-label,
+.scheme-card__dept,
+.scheme-card-dept,
+.portal-domain,
+.field-label,
+.sidebar-section-label,
+.most-searched-label,
+.table-results-counter,
+.navbar-link {
+  font-size: var(--type-meta) !important;
+}
+
+.stat-label,
+.scheme-card__dept,
+.scheme-card-dept,
+.portal-domain,
+.field-label,
+.table-results-counter,
+.sidebar-section-label {
+  color: var(--color-text-secondary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. MATCHING SCROLLBARS (Scroll Container & Dropdown Option Lists)
+   -------------------------------------------------------------------------- */
+.app-scroll-region,
+.popover-options-list,
+.uniora-select__menu {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.35) transparent;
+}
+
+.app-scroll-region::-webkit-scrollbar,
+.popover-options-list::-webkit-scrollbar,
+.uniora-select__menu::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.app-scroll-region::-webkit-scrollbar-track,
+.popover-options-list::-webkit-scrollbar-track,
+.uniora-select__menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-scroll-region::-webkit-scrollbar-thumb,
+.popover-options-list::-webkit-scrollbar-thumb,
+.uniora-select__menu::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.32);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.app-scroll-region::-webkit-scrollbar-thumb:hover,
+.popover-options-list::-webkit-scrollbar-thumb:hover,
+.uniora-select__menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.55);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* --------------------------------------------------------------------------
+   11. REUSABLE CUSTOM GLASS DROPDOWN (.uniora-select)
+   -------------------------------------------------------------------------- */
+.uniora-native-select-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  border: 0 !important;
+}
+
+.uniora-select {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.uniora-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-blur-border, rgba(199, 210, 254, 0.65));
+  background: var(--glass-blur-bg, linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(238, 242, 255, 0.54) 100%));
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  box-shadow: 0 4px 14px rgba(30, 27, 75, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: var(--color-text-primary, #1E1B4B);
+  font-family: inherit;
+  font-size: var(--type-meta, 14px);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.uniora-select__trigger:hover:not(:disabled) {
+  border-color: rgba(124, 58, 237, 0.55);
+  background: var(--glass-blur-bg-hover, linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(238, 242, 255, 0.72) 100%));
+}
+
+.uniora-select__trigger:focus-visible,
+.uniora-select.is-open .uniora-select__trigger {
+  outline: 2px solid #7C3AED;
+  outline-offset: 2px;
+  border-color: #7C3AED;
+}
+
+.uniora-select__trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.uniora-select__value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uniora-select__chevron {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-secondary, #312E81);
+  transition: transform 200ms ease;
+}
+
+.uniora-select.is-open .uniora-select__chevron {
+  transform: rotate(180deg);
+}
+
+.uniora-select__menu {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  max-height: min(260px, 44dvh);
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-frosted-border, rgba(255, 255, 255, 0.86));
+  background: var(--uniora-dropdown-bg, linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(238, 242, 255, 0.76) 100%));
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  box-shadow: 0 18px 42px rgba(30, 27, 75, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  -webkit-overflow-scrolling: touch;
+}
+
+.uniora-select__menu.is-open {
+  display: flex;
+}
+
+.uniora-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 40px;
+  height: auto;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-primary, #1E1B4B);
+  font-family: inherit;
+  font-size: var(--type-meta, 14px);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  word-break: break-word;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.scheme-select-chevron {
+  display: none !important;
+}
+
+.uniora-select__option:hover:not(:disabled),
+.uniora-select__option.is-focused:not(:disabled) {
+  background: rgba(124, 58, 237, 0.14);
+  border-color: rgba(124, 58, 237, 0.28);
+  color: var(--color-text-primary, #1E1B4B);
+}
+
+.uniora-select__option.is-selected {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.22) 0%, rgba(99, 102, 241, 0.16) 100%);
+  border-color: rgba(124, 58, 237, 0.45);
+  color: var(--color-text-primary, #1E1B4B);
+  font-weight: 700;
+}
+
+.uniora-select__option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.uniora-select__check {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: #7C3AED;
+  opacity: 0;
+}
+
+.uniora-select__option.is-selected .uniora-select__check {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   12. SHARED WARNING & ERROR BANNERS
+   -------------------------------------------------------------------------- */
+.tip-warning,
+.verify-notice,
+.alert-warning,
+.guest-advisory-card:not(.is-logged-in) {
+  background: var(--uniora-warning-bg, #FFF4D6) !important;
+  border: 1.5px solid var(--uniora-warning-border, #F59E0B) !important;
+  border-left: 6px solid var(--uniora-warning-accent, #D97706) !important;
+  color: var(--uniora-warning-text, #78350F) !important;
+  box-shadow: var(--uniora-warning-shadow, 0 8px 20px rgba(180, 83, 9, 0.18)) !important;
+}
+
+.tip-warning strong,
+.verify-notice strong,
+.alert-warning strong,
+.guest-advisory-card:not(.is-logged-in) .advisory-title,
+.guest-advisory-card:not(.is-logged-in) .advisory-desc {
+  color: var(--uniora-warning-text, #78350F) !important;
+}
+
+.alert-danger,
+.error-banner,
+.error-box,
+.tip-error {
+  background: var(--uniora-error-bg, #FEE2E2) !important;
+  border: 1.5px solid var(--uniora-error-border, #EF4444) !important;
+  border-left: 6px solid var(--uniora-error-accent, #DC2626) !important;
+  color: var(--uniora-error-text, #7F1D1D) !important;
+  box-shadow: var(--uniora-error-shadow, 0 8px 20px rgba(185, 28, 28, 0.16)) !important;
+}
+
+.alert-danger strong,
+.error-banner strong,
+.error-box strong,
+.tip-error strong {
+  color: var(--uniora-error-text, #7F1D1D) !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. EXPAND & FOCUS CARD HOVER (Dashboard Module Cards)
+   -------------------------------------------------------------------------- */
+.dashboard-features-grid {
+  overflow: visible !important;
+}
+
+.feature-card {
+  position: relative;
+  overflow: visible !important;
+  z-index: 1;
+  padding: 20px 24px !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+}
+
+.feature-card:hover,
+.feature-card:focus-visible,
+.feature-card:focus-within {
+  z-index: 20;
+  outline: none !important;
+  transform: none !important;
+}
+
+.feature-card > *:not(.uniora-card-surface) {
+  position: relative;
+  z-index: 2;
+}
+
+.uniora-card-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.20), 0 20px 40px rgba(0, 0, 0, 0.30);
+  transform-origin: top center;
+  transition:
+    transform 450ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 450ms cubic-bezier(.22, 1, .36, 1),
+    border-color 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.feature-card .uniora-card-surface::before {
+  display: none !important;
+  content: none !important;
+}
+
+.uniora-card-glow {
+  position: absolute;
+  inset: -12%;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 88% 12%,
+    var(--card-corner-tint, rgba(124, 58, 237, 0.18)) 0%,
+    rgba(56, 189, 248, 0.08) 42%,
+    transparent 70%
+  );
+  opacity: 0.75;
+  transform: scale(1);
+  filter: blur(4px);
+  transition:
+    transform 450ms cubic-bezier(.22, 1, .36, 1),
+    filter 450ms cubic-bezier(.22, 1, .36, 1),
+    opacity 450ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+
+/* Generic 1.15x Title Crossfade (wraps at spaces only when needed) */
+.feature-card-title {
+  position: relative;
+}
+
+.uniora-title-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.uniora-title-base {
+  display: block;
+  opacity: 1;
+  transition: opacity 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.uniora-title-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  font-size: 1.15em;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.feature-card-description,
+.feature-card-bottom,
+.feature-arrow-btn {
+  transition:
+    transform 450ms cubic-bezier(.22, 1, .36, 1),
+    filter 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.feature-card:focus-visible .uniora-card-surface,
+.feature-card:focus-within .uniora-card-surface {
+  transform: scaleY(var(--card-hover-scale-y, 1.05));
+  border-color: var(--card-accent, #7C3AED);
+  box-shadow:
+    var(--feature-card-shadow-hover, 0 20px 40px rgba(49, 46, 129, 0.26)),
+    0 10px 24px -6px var(--card-corner-tint, rgba(124, 58, 237, 0.28));
+}
+
+.feature-card:focus-visible .uniora-card-glow,
+.feature-card:focus-within .uniora-card-glow {
+  transform: scale(1.12);
+  filter: blur(18px);
+  opacity: 1;
+}
+
+.feature-card:focus-visible .uniora-title-base,
+.feature-card:focus-within .uniora-title-base {
+  opacity: 0;
+}
+
+.feature-card:focus-visible .uniora-title-hover,
+.feature-card:focus-within .uniora-title-hover {
+  opacity: 1;
+}
+
+.feature-card:focus-visible .feature-card-description,
+.feature-card:focus-within .feature-card-description {
+  transform: translateY(var(--card-hover-extra-y, 4px));
+}
+
+.feature-card:focus-visible .feature-arrow-btn,
+.feature-card:focus-within .feature-arrow-btn {
+  transform: translate(-6px, 6px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .feature-card:hover .uniora-card-surface {
+    transform: scaleY(var(--card-hover-scale-y, 1.05));
+    border-color: var(--card-accent, #7C3AED);
+    box-shadow:
+      var(--feature-card-shadow-hover, 0 20px 40px rgba(49, 46, 129, 0.26)),
+      0 10px 24px -6px var(--card-corner-tint, rgba(124, 58, 237, 0.28));
+  }
+
+  .feature-card:hover .uniora-card-glow {
+    transform: scale(1.12);
+    filter: blur(18px);
+    opacity: 1;
+  }
+
+  .feature-card:hover .uniora-title-base {
+    opacity: 0;
+  }
+
+  .feature-card:hover .uniora-title-hover {
+    opacity: 1;
+  }
+
+  .feature-card:hover .feature-card-description {
+    transform: translateY(var(--card-hover-extra-y, 4px));
+  }
+
+  .feature-card:hover .feature-arrow-btn {
+    transform: translate(-6px, 6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uniora-card-surface,
+  .uniora-card-glow,
+  .uniora-title-base,
+  .uniora-title-hover,
+  .feature-card-description,
+  .feature-arrow-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. SCHEME DETAILS PANEL (Full-Viewport Portal, Backdrop, Section Cards)
+   -------------------------------------------------------------------------- */
+#schemeModalOverlay.modal-overlay,
+#detailsModal.details-drawer-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 9500 !important;
+  background: var(--uniora-drawer-backdrop, rgba(30, 27, 75, 0.55)) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+#schemeModalOverlay .modal,
+#detailsModal .details-drawer {
+  background: var(--uniora-panel-bg, #F1EFFF) !important;
+  border-left: 1.5px solid var(--uniora-panel-border, rgba(255, 255, 255, 0.92)) !important;
+  box-shadow: var(--uniora-panel-shadow, -20px 0 52px rgba(30, 27, 75, 0.30)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  height: 100% !important;
+}
+
+#detailsModal .details-drawer::before {
+  display: none !important;
+}
+
+#schemeModalOverlay .modal__header,
+#schemeModalOverlay .modal__footer,
+#detailsModal .drawer-header,
+#detailsModal .drawer-footer {
+  background: var(--uniora-panel-bg, #F1EFFF) !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+#schemeModalOverlay .modal__header,
+#detailsModal .drawer-header {
+  border-bottom: 1.5px solid var(--uniora-panel-divider, #DDD6FE) !important;
+}
+
+#schemeModalOverlay .modal__footer,
+#detailsModal .drawer-footer {
+  border-top: 1.5px solid var(--uniora-panel-divider, #DDD6FE) !important;
+}
+
+#schemeModalOverlay .modal__close,
+#detailsModal .btn-drawer-close {
+  z-index: 20 !important;
+  flex-shrink: 0 !important;
+}
+
+#schemeModalOverlay .modal__title,
+#detailsModal .drawer-title {
+  color: var(--uniora-panel-text, #1E1B4B) !important;
+}
+
+#schemeModalOverlay .modal__meta,
+#detailsModal .drawer-dept-text {
+  color: var(--uniora-panel-text-muted, #312E81) !important;
+}
+
+#schemeModalOverlay .modal__body,
+#detailsModal .drawer-body {
+  background: var(--uniora-panel-bg, #F1EFFF) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+  padding: 22px 26px !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.38) transparent;
+}
+
+#detailsModal .evaluated-sections-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#schemeModalOverlay .modal__body::-webkit-scrollbar,
+#detailsModal .drawer-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+#schemeModalOverlay .modal__body::-webkit-scrollbar-thumb,
+#detailsModal .drawer-body::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.34);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Section Accent Variables */
+.section-accent--violet { --section-accent: #7C3AED; }
+.section-accent--green  { --section-accent: #059669; }
+.section-accent--blue   { --section-accent: #2563EB; }
+.section-accent--orange { --section-accent: #D97706; }
+.section-accent--pink   { --section-accent: #DB2777; }
+.section-accent--cyan   { --section-accent: #0891B2; }
+
+/* White Section Cards inside Panel */
+#schemeModalOverlay .modal__facts,
+#schemeModalOverlay .modal__benefit,
+#schemeModalOverlay .modal__section,
+#detailsModal .drawer-about-section,
+#detailsModal .drawer-card-box,
+#detailsModal .documents-section,
+#detailsModal .not-evaluated-hero-card {
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+  background: var(--uniora-panel-card-bg, #FFFFFF) !important;
+  border: 2px solid var(--uniora-panel-card-border, #E2E8F0) !important;
+  border-left: 6px solid var(--section-accent, #0891B2) !important;
+  border-radius: 14px !important;
+  padding: 18px 20px !important;
+  margin: 0 !important;
+  box-shadow: var(--uniora-panel-card-shadow, 0 6px 18px rgba(30, 27, 75, 0.07)) !important;
+}
+
+#schemeModalOverlay .modal__facts {
+  --section-accent: #7C3AED;
+  display: grid !important;
+  gap: 12px !important;
+}
+
+#schemeModalOverlay .modal__facts .modal__fact {
+  background: var(--uniora-panel-subcard-bg, #F8FAFF) !important;
+  border: 1px solid var(--uniora-panel-card-border, #E2E8F0) !important;
+  border-radius: 10px !important;
+}
+
+#schemeModalOverlay .modal__benefit {
+  --section-accent: #059669;
+}
+
+.panel-section-heading,
+#schemeModalOverlay .modal__benefit h3,
+#schemeModalOverlay .modal__section h3,
+#detailsModal .drawer-about-heading,
+#detailsModal .drawer-section-heading h4,
+#detailsModal .additional-conditions-heading-title,
+#detailsModal .documents-heading-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  color: var(--section-accent, #0891B2) !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  margin: 0 0 10px 0 !important;
+}
+
+.panel-section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--section-accent, #0891B2) 14%, transparent);
+  color: var(--section-accent, #0891B2);
+  flex-shrink: 0;
+}
+
+#schemeModalOverlay .modal__body p,
+#schemeModalOverlay .modal__body li,
+#schemeModalOverlay .modal__body dd,
+#schemeModalOverlay .modal__fact-value,
+#detailsModal .drawer-about-desc,
+#detailsModal .drawer-body p,
+#detailsModal .drawer-body li {
+  color: var(--uniora-panel-text, #1E1B4B) !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+
+#schemeModalOverlay .modal__fact-label,
+#schemeModalOverlay .modal__grid dt {
+  color: var(--uniora-panel-text-muted, #312E81) !important;
+  font-size: 13px !important;
+}
+
+#schemeModalOverlay .modal__chips li {
+  background: var(--uniora-panel-subcard-bg, #F8FAFF) !important;
+  border-color: var(--uniora-panel-card-border, #E2E8F0) !important;
+  font-size: 14.5px !important;
+}
+
+@media (max-width: 768px) {
+  #schemeModalOverlay .modal,
+  #detailsModal .details-drawer {
+    width: 100vw !important;
+    min-width: 0 !important;
+    max-width: 100vw !important;
+  }
+  #schemeModalOverlay .modal__body,
+  #detailsModal .drawer-body {
+    padding: 16px !important;
+    gap: 16px !important;
+  }
 }

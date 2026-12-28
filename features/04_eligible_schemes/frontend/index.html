@@ -15,12 +15,12 @@
   >
 
   <!-- Common Stylesheets -->
-  <link rel="stylesheet" href="../../../common/css/global.css">
-  <link rel="stylesheet" href="../../../common/components/navbar.css">
-  <link rel="stylesheet" href="../../../common/css/responsive.css">
+  <link rel="stylesheet" href="../../../common/css/global.css?v=20">
+  <link rel="stylesheet" href="../../../common/components/navbar.css?v=19">
+  <link rel="stylesheet" href="../../../common/css/responsive.css?v=4">
 
   <!-- Feature-Specific Stylesheet -->
-  <link rel="stylesheet" href="./style.css?v=2.5">
+  <link rel="stylesheet" href="./style.css?v=2.9">
 
   <!-- INSTANT 0MS SYNCHRONOUS AUTH HYDRATION -->
   <script>
@@ -54,7 +54,7 @@
   </script>
 </head>
 
-<body class="dashboard-page">
+<body class="dashboard-page eligible-page">
 
   <div class="app-layout">
 
@@ -66,7 +66,7 @@
         <div class="navbar-container">
 
           <a href="../../../dashboard/index.html" class="navbar-brand" aria-label="UNIORA Dashboard">
-            <img src="../../../common/assets/uniora_logo_navbar.png" alt="UNIORA" class="navbar-logo" />
+            <span class="navbar-wordmark">UNIORA</span>
           </a>
 
           <nav class="navbar-menu" id="navbarMenu" aria-label="Main navigation">
@@ -275,6 +275,8 @@
         </div>
       </section>
 
+      <!-- UNIFIED STICKY TOP CONTROLS (Tabs + Most Searched + Search + Recent Searches) -->
+      <div class="scheme-controls-sticky" id="schemeControlsSticky">
       <!-- 4 TABS NAVIGATION TOOLBAR + MOST SEARCHED -->
       <section class="scheme-tabs-toolbar">
         <div class="tabs-group-shell">
@@ -401,20 +403,22 @@
       <!-- SEARCH DRAWER / PANEL -->
       <section class="search-inline-container" id="searchDrawer" style="display: none;">
         <div class="search-input-wrapper">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
+          <div class="search-input-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
 
-          <input
-            type="text"
-            id="searchInput"
-            class="scheme-search-input"
-            placeholder="Search by scheme name, department or keyword..."
-            autocomplete="off"
-          />
+            <input
+              type="text"
+              id="searchInput"
+              class="scheme-search-input"
+              placeholder="Search by scheme name, department or keyword..."
+              autocomplete="off"
+            />
 
-          <button type="button" class="search-clear-btn" id="btnClearSearch" aria-label="Clear search">×</button>
+            <button type="button" class="search-clear-btn" id="btnClearSearch" aria-label="Clear search">×</button>
+          </div>
           <button type="button" class="btn-search-submit" id="btnExecuteSearch">Search</button>
         </div>
 
@@ -439,6 +443,7 @@
           <button type="button" class="btn-clear-recent" id="btnClearAllTags">Clear All</button>
         </div>
       </section>
+      </div>
 
       <!-- ACTIVE APPLIED FILTER BAR -->
       <div class="active-filter-badge-row" id="activeFilterBadgeBar" style="display: none;">
@@ -531,63 +536,7 @@
         </div>
       </section>
 
-      <!-- 7. NEXT STEP · READINESS CTA BANNER -->
-      <section class="readiness-cta-banner" id="readinessCtaBanner">
-        <div class="readiness-cta-content">
-
-          <div class="readiness-cta-badge">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
-            </svg>
-
-            <span>NEXT STEP · READINESS</span>
-          </div>
-
-          <h3 class="readiness-cta-title">
-            Ready to check your application readiness?
-          </h3>
-
-          <p class="readiness-cta-desc">
-            Review your documents and eligibility information before applying for your chosen schemes.
-          </p>
-
-        </div>
-
-        <div class="readiness-cta-action-wrap">
-          <a
-            href="../../05_my_readiness/frontend/index.html"
-            class="btn-check-readiness-cta"
-            id="btnPageReadinessCta"
-          >
-            <span>Check Readiness</span>
-
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-      </section>
+      <!-- 8. NEXT STEP · READY TO CHECK READINESS REMOVED -->
 
     </main>
 
@@ -772,14 +721,14 @@
       <div class="drawer-body">
 
         <!-- 1. About This Scheme Section -->
-        <section class="drawer-about-section" id="modalDrawerAboutSection">
-          <h4 class="drawer-about-heading">About this scheme</h4>
+        <section class="drawer-about-section section-accent--blue" id="modalDrawerAboutSection">
+          <h4 class="drawer-about-heading"><span class="panel-section-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>About this scheme</h4>
           <p id="modalSchemeDescription" class="drawer-about-desc"></p>
         </section>
 
         <!-- 3. Not Evaluated State -->
         <div class="not-evaluated-view-container" id="notEvaluatedView">
-          <div class="not-evaluated-hero-card">
+          <div class="not-evaluated-hero-card section-accent--violet">
             <div class="not-evaluated-illustration">
               <svg width="120" height="96" viewBox="0 0 140 110" fill="none">
                 <rect x="25" y="24" width="90" height="66" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
@@ -828,7 +777,7 @@
           </div>
 
           <!-- ELIGIBILITY CRITERIA EVALUATION SECTION -->
-          <section class="drawer-card-box eligibility-evaluation-section">
+          <section class="drawer-card-box eligibility-evaluation-section section-accent--orange">
             <div class="drawer-section-heading">
               <span class="heading-icon-badge" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
@@ -867,7 +816,7 @@
           </section>
 
           <!-- 3. ADDITIONAL ELIGIBILITY CONDITIONS TO SELF-VERIFY -->
-          <section class="drawer-card-box additional-conditions-section" id="modalAdditionalConditionsSection" style="display: none;">
+          <section class="drawer-card-box additional-conditions-section section-accent--orange" id="modalAdditionalConditionsSection" style="display: none;">
             <div class="additional-conditions-header">
               <div class="heading-title-group">
                 <span class="heading-icon-badge heading-icon-badge--info" aria-hidden="true">
@@ -895,7 +844,7 @@
           </section>
 
           <!-- REQUIRED DOCUMENTS TO APPLY SECTION CONTAINER (DROPDOWN ACCORDION) -->
-          <section class="documents-section" id="modalRequiredDocsSection">
+          <section class="documents-section section-accent--pink" id="modalRequiredDocsSection">
             <button
               type="button"
               class="documents-heading-row documents-accordion-toggle"
@@ -966,7 +915,7 @@
 
   <!-- Shared Navbar Controller Module -->
   <script type="module">
-    import { initActiveNavLink, initNavbarMenu, initNavbarAuth } from '../../../common/js/navbar.js';
+    import { initActiveNavLink, initNavbarMenu, initNavbarAuth } from '../../../common/js/navbar.js?v=10';
     document.addEventListener('DOMContentLoaded', () => {
       try {
         initActiveNavLink();
@@ -980,5 +929,6 @@
 
   <!-- Feature Script (Module) -->
   <script type="module" src="./script.js"></script>
+  <script type="module" src="./eligible-react.js?v=2"></script>
 </body>
 </html>

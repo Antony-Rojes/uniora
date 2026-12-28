@@ -5,7 +5,7 @@
 
 import { supabase } from '../../../common/js/supabase.js';
 import { getCurrentUser, getCurrentSession } from '../../../common/js/auth.js';
-import { initNavbarAuth } from '../../../common/js/navbar.js';
+import { initNavbarAuth } from '../../../common/js/navbar.js?v=10';
 
 const API_BASE_URL = window.UNIORA_API_BASE_URL || window.ENV?.API_BASE_URL || (
     window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
@@ -320,6 +320,14 @@ function makeDocCard(docName, isVerified = false, data = {}, isExtended = false)
     const isHighPriority = HIGH_PRIORITY_DOCS.has(docName);
     const card = document.createElement('div');
     card.className = `doc-card ${isVerified ? 'is-verified' : ''} ${isHighPriority && !isVerified ? 'is-priority' : ''} ${isExtended ? 'is-extended' : ''}`;
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
+            e.preventDefault();
+            card.click();
+        }
+    });
 
     if (isVerified) {
         card.onclick = () => openVerifiedModal(docName, data, def.icon);

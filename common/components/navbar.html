@@ -13,11 +13,7 @@
       class="navbar-brand"
       aria-label="UNIORA Dashboard"
     >
-      <img
-        src="/common/assets/uniora_logo_navbar.png"
-        alt="UNIORA"
-        class="navbar-logo"
-      />
+      <span class="navbar-wordmark">UNIORA</span>
     </a>
 
     <!-- MAIN NAVIGATION -->
@@ -87,6 +83,19 @@
 
     <!-- RIGHT NAVIGATION CLUSTER -->
     <div class="navbar-right">
+
+      <!-- LIVE IST CLOCK -->
+      <div
+        class="navbar-clock"
+        id="navbarClock"
+        aria-label="Live Indian Standard Time"
+      >
+        <div class="navbar-clock-top">
+          <span class="navbar-clock-dot" aria-hidden="true"></span>
+          <span class="navbar-clock-time" id="istDigitalClock">--:--:-- IST</span>
+        </div>
+        <span class="navbar-clock-date" id="istDigitalDate">-- --- ----</span>
+      </div>
 
       <!-- HAMBURGER TOGGLE -->
       <button

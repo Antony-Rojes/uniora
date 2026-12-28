@@ -16,17 +16,17 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-body { background-color: var(--bg-page); color: var(--text-dark); }
+body { background: var(--uniora-ambient-bg, var(--bg-page)); background-attachment: fixed; color: var(--text-dark); }
 
 .container {
     max-width: 1440px;
-    margin: 104px auto 60px;
+    margin: 0 auto 60px;
     padding: 0 32px;
 }
 
 @media (max-width: 768px) {
     .container {
-        margin: 88px auto 40px;
+        margin: 0 auto 40px;
         padding: 0 20px;
     }
 }
@@ -76,22 +76,23 @@ h1.page-title { font-size: 28px; font-weight: 800; color: var(--text-dark); marg
 
 /* ── DOCUMENT CARD (4-Column Item) ── */
 .doc-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
+    background: var(--glass-blur-bg, rgba(255, 255, 255, 0.66));
+    border: 1px solid var(--glass-blur-border, rgba(255, 255, 255, 0.62));
+    backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+    -webkit-backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
     border-radius: 12px;
     padding: 20px;
     cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--glass-blur-shadow);
     display: flex;
     flex-direction: column;
     position: relative;
 }
 
-.doc-card:hover {
-    border-color: var(--primary-blue);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
+.doc-card:hover,
+.doc-card:focus-within {
+    background: var(--glass-blur-bg-hover);
+    box-shadow: var(--glass-blur-shadow-hover);
 }
 
 .doc-card.is-priority {
@@ -179,11 +180,6 @@ h1.page-title { font-size: 28px; font-weight: 800; color: var(--text-dark); marg
 
 .doc-card-arrow {
     font-size: 16px;
-    transition: transform 0.2s ease;
-}
-
-.doc-card:hover .doc-card-arrow {
-    transform: translateX(4px);
 }
 
 /* Extended items hidden by default in single grid */
@@ -576,14 +572,17 @@ input[type="date"].form-control::-webkit-calendar-picker-indicator:hover {
 .eligibility-cta-banner {
     margin-top: 56px;
     margin-bottom: 20px;
-    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+    background: var(--uniora-nextstep-bg, linear-gradient(120deg, #7C3AED 0%, #4F46E5 50%, #0E7490 100%));
+    border: 1.5px solid var(--uniora-nextstep-border, rgba(255, 255, 255, 0.72));
     border-radius: 16px;
     padding: 32px 36px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 28px;
-    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25), 0 8px 10px -6px rgba(37, 99, 235, 0.2);
+    box-shadow: var(--uniora-nextstep-shadow, 0 14px 34px rgba(79, 70, 229, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.48));
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
     position: relative;
     overflow: hidden;
 }
@@ -645,7 +644,7 @@ input[type="date"].form-control::-webkit-calendar-picker-indicator:hover {
     justify-content: center;
     gap: 10px;
     background: #ffffff;
-    color: #1d4ed8;
+    color: var(--uniora-nextstep-btn-color, #7C3AED);
     font-size: 15px;
     font-weight: 700;
     padding: 14px 26px;
@@ -661,7 +660,7 @@ input[type="date"].form-control::-webkit-calendar-picker-indicator:hover {
 
 .check-schemes-btn:hover {
     background: #f8fafc;
-    color: #1e40af;
+    color: var(--uniora-nextstep-btn-color, #6D28D9);
     transform: translateY(-2px);
     box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.18);
 }
@@ -672,6 +671,39 @@ input[type="date"].form-control::-webkit-calendar-picker-indicator:hover {
 
 .check-schemes-btn:hover svg {
     transform: translateX(4px);
+}
+
+html:not([data-uniora-theme]) .eligibility-cta-banner,
+html[data-uniora-theme="current"] .eligibility-cta-banner {
+    background: #DB2777;
+    border: 1.5px solid #FFFFFF;
+    box-shadow: 0 14px 32px rgba(157, 23, 77, 0.30);
+}
+
+html:not([data-uniora-theme]) .eligibility-cta-banner .cta-badge,
+html[data-uniora-theme="current"] .eligibility-cta-banner .cta-badge {
+    background: #FFFFFF;
+    color: #9D174D;
+    border-color: #FFFFFF;
+}
+
+html:not([data-uniora-theme]) .eligibility-cta-banner .cta-title,
+html[data-uniora-theme="current"] .eligibility-cta-banner .cta-title,
+html:not([data-uniora-theme]) .eligibility-cta-banner .cta-desc,
+html[data-uniora-theme="current"] .eligibility-cta-banner .cta-desc {
+    color: #FFFFFF;
+}
+
+html:not([data-uniora-theme]) .eligibility-cta-banner .check-schemes-btn,
+html[data-uniora-theme="current"] .eligibility-cta-banner .check-schemes-btn {
+    background: #FFFFFF;
+    color: #9D174D;
+}
+
+html:not([data-uniora-theme]) .eligibility-cta-banner .check-schemes-btn:hover,
+html[data-uniora-theme="current"] .eligibility-cta-banner .check-schemes-btn:hover {
+    background: #FDF2F8;
+    color: #9D174D;
 }
 
 @media (max-width: 860px) {
@@ -692,3 +724,27 @@ input[type="date"].form-control::-webkit-calendar-picker-indicator:hover {
     }
 }
 
+
+
+/* ==========================================================================
+   APPLE-INSPIRED GLASSMORPHISM LAYER (Frosted / Blur / Clear)
+   ========================================================================== */
+.modal-content {
+  background: var(--glass-frosted-bg-strong, rgba(255, 255, 255, 0.86));
+  backdrop-filter: var(--glass-frosted-filter, blur(26px) saturate(190%));
+  -webkit-backdrop-filter: var(--glass-frosted-filter, blur(26px) saturate(190%));
+  border: 1px solid var(--glass-frosted-border, rgba(255, 255, 255, 0.68));
+}
+
+.tip-banner:not(.tip-warning):not(.tip-error) {
+  background: var(--glass-blur-bg, rgba(255, 255, 255, 0.66));
+  border: 1px solid var(--glass-blur-border, rgba(255, 255, 255, 0.62));
+  backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  -webkit-backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  box-shadow: var(--glass-blur-shadow);
+}
+
+.container {
+  max-width: 100% !important;
+  width: 100%;
+}

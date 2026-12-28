@@ -4,14 +4,14 @@
    ========================================================================== */
 
 :root {
-  --c-navy: #0B2545;
-  --c-navy-light: #133E87;
-  --c-red: #DC2626;
-  --c-red-dark: #B91C1C;
-  --c-red-light: #FEF2F2;
-  --c-red-border: #FECACA;
-  --c-text-main: #0F172A;
-  --c-text-muted: #475569;
+  --c-navy: #1E1B4B;
+  --c-navy-light: #312E81;
+  --c-red: #7C3AED;
+  --c-red-dark: #2563EB;
+  --c-red-light: #EEF2FF;
+  --c-red-border: rgba(124, 58, 237, 0.28);
+  --c-text-main: #1E1B4B;
+  --c-text-muted: #312E81;
   --c-border: #E2E8F0;
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -24,7 +24,8 @@ body.faq-page {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  background: #F8FAFC;
+  background: var(--uniora-ambient-bg, #F8FAFC);
+  background-attachment: fixed;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--c-text-main);
   -webkit-font-smoothing: antialiased;
@@ -79,7 +80,7 @@ a, button, .faq-item, .faq-item * {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #DC2626, #991B1B);
+  background: linear-gradient(90deg, #7C3AED, #2563EB);
 }
 
 .faq-badge {
@@ -135,20 +136,23 @@ a, button, .faq-item, .faq-item * {
 .faq-search-wrapper:focus-within {
   border-color: var(--c-red);
   background: #FFFFFF;
-  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
 }
 
 .faq-search-icon {
-  position: absolute;
-  left: 16px;
+  position: static;
+  flex-shrink: 0;
+  margin-left: 16px;
   color: #94A3B8;
   pointer-events: none;
 }
 
 .faq-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
   width: 100%;
   height: 48px;
-  padding: 0 38px 0 40px;
+  padding: 0 10px;
   border: none;
   outline: none;
   background: transparent;
@@ -162,9 +166,15 @@ a, button, .faq-item, .faq-item * {
   color: #94A3B8;
 }
 
+.faq-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .search-clear-btn {
-  position: absolute;
-  right: 14px;
+  position: static;
+  flex-shrink: 0;
+  margin-right: 14px;
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -273,13 +283,13 @@ a, button, .faq-item, .faq-item * {
 .btn-primary {
   background-color: var(--c-red);
   color: #FFFFFF !important;
-  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);
 }
 
 .btn-primary:hover {
   background-color: var(--c-red-dark);
   transform: translateY(-1.5px);
-  box-shadow: 0 5px 15px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 5px 15px rgba(124, 58, 237, 0.35);
 }
 
 .btn-outline {
@@ -318,15 +328,15 @@ a, button, .faq-item, .faq-item * {
 }
 
 .faq-item:hover {
-  border-color: #F87171;
+  border-color: rgba(124, 58, 237, 0.55);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.08);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.12);
 }
 
 /* Active Glowing Left Accent Pillar */
 .faq-item.open {
   border-color: var(--c-red);
-  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.12);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.16);
 }
 
 .faq-item.open::before {
@@ -336,7 +346,7 @@ a, button, .faq-item, .faq-item * {
   left: 0;
   bottom: 0;
   width: 4px;
-  background: linear-gradient(180deg, #DC2626, #991B1B);
+  background: linear-gradient(180deg, #7C3AED, #2563EB);
 }
 
 .faq-button {
@@ -354,7 +364,7 @@ a, button, .faq-item, .faq-item * {
 }
 
 .faq-item.open .faq-button {
-  background: #FEF2F2;
+  background: var(--c-red-light, #EEF2FF);
   padding-left: 26px;
 }
 
@@ -363,8 +373,8 @@ a, button, .faq-item, .faq-item * {
   height: 28px;
   padding: 0 8px;
   border-radius: 6px;
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
+  background: var(--c-red-light, #EEF2FF);
+  border: 1px solid var(--c-red-border, rgba(124, 58, 237, 0.28));
   color: var(--c-red);
   font-size: 11.5px;
   font-weight: 800;
@@ -375,10 +385,10 @@ a, button, .faq-item, .faq-item * {
 }
 
 .faq-item.open .faq-number {
-  background: var(--c-red);
+  background: linear-gradient(135deg, #7C3AED, #2563EB);
   color: #FFFFFF;
   border-color: var(--c-red);
-  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.30);
 }
 
 .faq-question {
@@ -427,7 +437,7 @@ a, button, .faq-item, .faq-item * {
   color: #475569;
   font-size: 14px;
   line-height: 1.65;
-  border-top: 1px dashed #FECACA;
+  border-top: 1px dashed rgba(124, 58, 237, 0.28);
 }
 
 .faq-answer p {
@@ -488,4 +498,33 @@ a, button, .faq-item, .faq-item * {
   .faq-answer {
     padding: 14px 18px 18px 18px;
   }
+}
+
+
+/* ==========================================================================
+   APPLE-INSPIRED GLASSMORPHISM LAYER (Frosted / Blur / Clear)
+   ========================================================================== */
+.faq-page-heading,
+.faq-search-card,
+.faq-item,
+.state-panel {
+  background: var(--glass-blur-bg, rgba(255, 255, 255, 0.66));
+  border: 1px solid var(--glass-blur-border, rgba(255, 255, 255, 0.62));
+  backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  -webkit-backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  box-shadow: var(--glass-blur-shadow);
+}
+
+.faq-item:hover {
+  background: var(--glass-blur-bg-hover);
+  box-shadow: var(--glass-blur-shadow-hover);
+}
+
+.faq-main,
+.faq-container,
+.faq-page-heading,
+.faq-search-card,
+.faq-list {
+  max-width: 100% !important;
+  width: 100%;
 }

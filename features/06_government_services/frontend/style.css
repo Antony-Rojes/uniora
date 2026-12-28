@@ -7,7 +7,8 @@
    0. PAGE SHELL
    -------------------------------------------------------------------------- */
 .services-page {
-  background-color: #ffffff;
+  background: var(--uniora-ambient-bg, #ffffff);
+  background-attachment: fixed;
   min-height: 100vh;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   color: #0f172a;
@@ -675,4 +676,43 @@
 @media (max-width: 420px) {
   .office-card__head { flex-direction: column; gap: 10px; }
   .office-card__icon { width: 40px; height: 40px; border-radius: 10px; }
+}
+
+
+/* ==========================================================================
+   APPLE-INSPIRED GLASSMORPHISM LAYER (Frosted / Blur / Clear)
+   ========================================================================== */
+.quick-card,
+.location-panel,
+.office-card {
+  background: var(--glass-blur-bg, rgba(255, 255, 255, 0.66));
+  border: 1px solid var(--glass-blur-border, rgba(255, 255, 255, 0.62));
+  backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  -webkit-backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  box-shadow: var(--glass-blur-shadow);
+}
+
+.quick-card:hover,
+.office-card:hover {
+  background: var(--glass-blur-bg-hover);
+  box-shadow: var(--glass-blur-shadow-hover);
+}
+
+.quick-card__btn {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: var(--glass-clear-filter, blur(7px) saturate(135%));
+  -webkit-backdrop-filter: var(--glass-clear-filter, blur(7px) saturate(135%));
+  box-shadow: 0 6px 16px rgba(30, 27, 75, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  transition: transform 350ms ease-in-out, box-shadow 350ms ease-in-out;
+}
+
+select,
+.location-select {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.services-main {
+  max-width: 100% !important;
+  width: 100%;
 }

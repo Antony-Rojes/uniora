@@ -1,6 +1,6 @@
 import { supabase } from '../../../common/js/supabase.js';
 import { getCurrentUser, getCurrentSession, onAuthStateChange } from '../../../common/js/auth.js';
-import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js';
+import { initNavbarAuth, initActiveNavLink, initNavbarMenu } from '../../../common/js/navbar.js?v=10';
 
 const SECRET_KEY = 'uniora_secure_2024';
 
@@ -208,8 +208,15 @@ const state = {
   evaluatedSchemes: [],
   backendEvaluations: {},
   backendEvaluationRequestId: 0,
-  showEligibleOnlyMode: true
+  showEligibleOnlyMode: true,
+  isLoading: true,
+  activeDocTab: 'missing',
+  activeDocPage: 1,
+  activeMetaTab: 'overview',
+  lastAnimatedScore: 0
 };
+
+const DOCS_PER_PAGE = 4;
 
 // ---------------------------------------------------------------------------
 // UTILITY & AUTH HELPERS
@@ -526,6 +533,10 @@ async function fetchSchemeCatalog() {
         .split(/[;\n•|]+/)
         .map(doc => doc.replace(/^\s*[-–*]+\s*/, '').trim())
         .filter(doc => doc.length > 1);
+      const optionalDocs = String(scheme.optional_documents || '')
+        .split(/[;\n•|]+/)
+        .map(doc => doc.replace(/^\s*[-–*]+\s*/, '').trim())
+        .filter(doc => doc.length > 1 && !requiredDocs.includes(doc));
       const minAge = parseIncomeValue(scheme.min_age);
       const maxAge = parseIncomeValue(scheme.max_age);
       const maxIncome = parseIncomeValue(scheme.income_limit_annual);
@@ -559,6 +570,7 @@ async function fetchSchemeCatalog() {
         application_url: scheme.official_source_url || scheme.application_url || '#',
         requiredFields,
         requiredDocs: requiredDocs.length ? requiredDocs : ['Aadhaar Card', 'Bank Account Details', 'Income Certificate'],
+        optionalDocs,
         rules: {
           minAge,
           maxAge,
@@ -649,8 +661,9 @@ function evaluateSchemeReadiness(scheme) {
     }
   });
 
-  // Evaluate Demographic Rules Match
+  // Evaluate Demographic Rules Match with per-rule justifications
   let isDemographicEligible = true;
+  const ruleJustifications = [];
   const rules = scheme.rules || {};
   const userAge = Number(getFieldValue(profile, 'age')) || null;
   const userGender = String(getFieldValue(profile, 'gender') || '').trim().toLowerCase();
@@ -660,12 +673,50 @@ function evaluateSchemeReadiness(scheme) {
   const userCategory = String(getFieldValue(profile, 'social_category') || '').trim().toLowerCase();
 
   if ((rules.minAge !== null && rules.minAge !== undefined) || (rules.maxAge !== null && rules.maxAge !== undefined)) {
-    if (userAge === null || (rules.minAge !== null && rules.minAge !== undefined && userAge < rules.minAge)
-        || (rules.maxAge !== null && rules.maxAge !== undefined && userAge > rules.maxAge)) isDemographicEligible = false;
+    const minA = rules.minAge ?? 0;
+    const maxA = rules.maxAge ?? 120;
+    const ageOk = userAge !== null && userAge >= minA && userAge <= maxA;
+    if (!ageOk) isDemographicEligible = false;
+    ruleJustifications.push({
+      label: 'Age',
+      userValue: userAge !== null ? `${userAge} yrs` : 'Not provided',
+      requirement: `${minA}–${maxA} yrs`,
+      status: userAge === null ? 'missing' : (ageOk ? 'pass' : 'fail')
+    });
   }
-  if (rules.gender && rules.gender.toLowerCase() !== 'all' && userGender !== rules.gender.toLowerCase()) isDemographicEligible = false;
-  if (rules.state && rules.state.toLowerCase() !== 'all' && userState !== rules.state.toLowerCase()) isDemographicEligible = false;
-  if (rules.maxIncome !== null && rules.maxIncome !== undefined && (userIncome === null || userIncome > rules.maxIncome)) isDemographicEligible = false;
+
+  if (rules.gender && rules.gender.toLowerCase() !== 'all') {
+    const genderOk = Boolean(userGender) && userGender === rules.gender.toLowerCase();
+    if (!genderOk) isDemographicEligible = false;
+    ruleJustifications.push({
+      label: 'Gender',
+      userValue: getFieldValue(profile, 'gender') || 'Not provided',
+      requirement: rules.gender,
+      status: !userGender ? 'missing' : (genderOk ? 'pass' : 'fail')
+    });
+  }
+
+  if (rules.state && rules.state.toLowerCase() !== 'all') {
+    const stateOk = Boolean(userState) && userState === rules.state.toLowerCase();
+    if (!stateOk) isDemographicEligible = false;
+    ruleJustifications.push({
+      label: 'State',
+      userValue: getFieldValue(profile, 'state') || 'Not provided',
+      requirement: rules.state,
+      status: !userState ? 'missing' : (stateOk ? 'pass' : 'fail')
+    });
+  }
+
+  if (rules.maxIncome !== null && rules.maxIncome !== undefined) {
+    const incomeOk = userIncome !== null && userIncome <= rules.maxIncome;
+    if (!incomeOk) isDemographicEligible = false;
+    ruleJustifications.push({
+      label: 'Annual Income',
+      userValue: userIncome !== null ? `₹${Number(userIncome).toLocaleString('en-IN')}` : 'Not provided',
+      requirement: `≤ ₹${Number(rules.maxIncome).toLocaleString('en-IN')}`,
+      status: userIncome === null ? 'missing' : (incomeOk ? 'pass' : 'fail')
+    });
+  }
 
   const occupationRule = String(rules.occupation || '').trim().toLowerCase();
   const occupationIsOpen = !occupationRule || ['all', 'any', 'resident'].includes(occupationRule);
@@ -679,23 +730,48 @@ function evaluateSchemeReadiness(scheme) {
       'daily wage', 'artisan', 'labourer', 'laborer', 'casual worker', 'gig',
       'salaried', 'employee', 'govt', 'government', 'private employee', 'service'
     ].some(keyword => occupationRule.includes(keyword));
-    if (!userOccupation || (userIsOther
-      ? requirementIsStandard && !occupationRule.includes('other')
-      : !(occupationRule === userOccupation
+    const occOk = Boolean(userOccupation) && (userIsOther
+      ? !(requirementIsStandard && !occupationRule.includes('other'))
+      : (occupationRule === userOccupation
         || occupationRule.includes(userOccupation)
         || (userOccupation === 'student' && /student|scholar|college|school/.test(occupationRule))
         || (userOccupation === 'farmer' && /farmer|agriculture|cultivator|kisan/.test(occupationRule))
         || (userOccupation === 'self-employed' && /self.?employed|business|entrepreneur/.test(occupationRule))
         || (userOccupation === 'unemployed' && /unemployed|job.?seeker/.test(occupationRule))
         || (userOccupation === 'daily wage / artisan' && /daily wage|artisan|labou?rer|casual worker|gig/.test(occupationRule))
-        || (userOccupation === 'salaried' && /salaried|employee|govt|government|private employee|service/.test(occupationRule))))) {
-      isDemographicEligible = false;
-    }
+        || (userOccupation === 'salaried' && /salaried|employee|govt|government|private employee|service/.test(occupationRule))));
+    if (!occOk) isDemographicEligible = false;
+    ruleJustifications.push({
+      label: 'Occupation',
+      userValue: getFieldValue(profile, 'occupation') || 'Not provided',
+      requirement: rules.occupation,
+      status: !userOccupation ? 'missing' : (occOk ? 'pass' : 'fail')
+    });
   }
-  if (rules.social_category && !['all', 'any', 'general/all'].includes(rules.social_category.trim().toLowerCase())
-      && userCategory !== rules.social_category.trim().toLowerCase()) isDemographicEligible = false;
+
+  if (rules.social_category && !['all', 'any', 'general/all'].includes(rules.social_category.trim().toLowerCase())) {
+    const catOk = Boolean(userCategory) && userCategory === rules.social_category.trim().toLowerCase();
+    if (!catOk) isDemographicEligible = false;
+    ruleJustifications.push({
+      label: 'Social Category',
+      userValue: getFieldValue(profile, 'social_category') || 'Not provided',
+      requirement: rules.social_category,
+      status: !userCategory ? 'missing' : (catOk ? 'pass' : 'fail')
+    });
+  }
+
   const userDisability = String(getFieldValue(profile, 'disability') || '').toLowerCase();
-  if (rules.disability === 'Yes' && !['yes', 'true'].includes(userDisability)) isDemographicEligible = false;
+  if (rules.disability === 'Yes') {
+    const disOk = ['yes', 'true'].includes(userDisability);
+    if (!disOk) isDemographicEligible = false;
+    ruleJustifications.push({
+      label: 'Disability Status',
+      userValue: getFieldValue(profile, 'disability') || 'No',
+      requirement: 'Yes',
+      status: disOk ? 'pass' : 'fail'
+    });
+  }
+
   if (!state.user && missingFields.length > 0) isDemographicEligible = false;
 
   // Check documents
@@ -709,10 +785,21 @@ function evaluateSchemeReadiness(scheme) {
     }
   });
 
+  // Weighted Multi-Factor Mathematical Score (Profile 25% + Eligibility Match 25% + Documents 50%)
+  const profileRatio = requiredFields.length > 0 ? (filledFields.length / requiredFields.length) : 1;
+  const totalRules = ruleJustifications.length;
+  const matchedRules = ruleJustifications.filter(r => r.status === 'pass').length;
+  const eligibilityRatio = totalRules > 0 ? (matchedRules / totalRules) : (isDemographicEligible ? 1 : 0);
+  const docsRatio = requiredDocs.length > 0 ? (verifiedMatchedDocs.length / requiredDocs.length) : 1;
+
+  const profileScore = Math.round(25 * profileRatio);
+  const eligibilityScore = Math.round(25 * eligibilityRatio);
+  const documentScore = Math.round(50 * docsRatio);
+  const readinessScore = Math.min(100, profileScore + eligibilityScore + documentScore);
+
   const totalItems = requiredFields.length + requiredDocs.length;
   const completedItems = filledFields.length + verifiedMatchedDocs.length;
-  const readinessScore = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
-  const is100PercentReady = missingFields.length === 0 && missingDocs.length === 0;
+  const is100PercentReady = missingFields.length === 0 && missingDocs.length === 0 && isDemographicEligible;
 
   return {
     ...scheme,
@@ -722,6 +809,17 @@ function evaluateSchemeReadiness(scheme) {
     filledFields,
     verifiedMatchedDocs,
     missingDocs,
+    ruleJustifications,
+    scoreBreakdown: {
+      profileScore,
+      profileMax: 25,
+      eligibilityScore,
+      eligibilityMax: 25,
+      documentScore,
+      documentMax: 50,
+      matchedRules,
+      totalRules
+    },
     readinessScore,
     is100PercentReady,
     isDemographicEligible,
@@ -861,79 +959,341 @@ function renderSchemeSelector() {
     }
   }
 
-  if (!displayList.some(s => s.id === state.selectedSchemeId) && displayList.length > 0) {
-    state.selectedSchemeId = displayList[0].id;
+  if (state.selectedSchemeId && !displayList.some(s => s.id === state.selectedSchemeId)) {
+    state.selectedSchemeId = null;
   }
 
   if (displayList.length === 0) {
     const emptyMessage = state.schemeCatalogError || 'No eligible schemes match your current demographic profile inputs';
-    selector.innerHTML = `<option value="">${emptyMessage}</option>`;
+    selector.innerHTML = `<option value="">Select a scheme (${emptyMessage})</option>`;
+    selector.onchange = null;
     return;
   }
 
-  selector.innerHTML = displayList.map(s => `
+  const placeholderOpt = `<option value="" ${!state.selectedSchemeId ? 'selected' : ''}>Select a scheme</option>`;
+  selector.innerHTML = placeholderOpt + displayList.map(s => `
     <option value="${s.id}" ${s.id === state.selectedSchemeId ? 'selected' : ''}>
       ${s.name} (${s.readinessScore}% ready)
     </option>
   `).join('');
 
   selector.onchange = (e) => {
-    state.selectedSchemeId = e.target.value;
+    state.selectedSchemeId = e.target.value || null;
+    state.activeDocTab = 'missing';
+    state.activeDocPage = 1;
+    state.activeMetaTab = 'overview';
     renderAllReadinessPanels();
   };
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatSchemeBenefitsHtml(rawText) {
+  const cleaned = String(rawText || '').replace(/\r\n/g, '\n').trim();
+  if (!cleaned) {
+    return '<p class="meta-benefits-para">Welfare support assistance</p>';
+  }
+
+  let rawLines = cleaned.split(/\n+/).map(line => line.trim()).filter(Boolean);
+  if (rawLines.length === 1 && /[•●▪]/.test(rawLines[0])) {
+    rawLines = rawLines[0].split(/(?=[•●▪])/).map(part => part.trim()).filter(Boolean);
+  }
+
+  if (rawLines.length === 1 && rawLines[0].length > 220) {
+    const sentences = rawLines[0].split(/(?<=[.!?])\s+(?=[A-Z₹0-9])/).map(s => s.trim()).filter(Boolean);
+    if (sentences.length > 2) {
+      const grouped = [];
+      for (let i = 0; i < sentences.length; i += 2) {
+        grouped.push(sentences.slice(i, i + 2).join(' '));
+      }
+      return `<div class="meta-benefits-wrap">${grouped.map(p => `<p class="meta-benefits-para">${escapeHtml(p)}</p>`).join('')}</div>`;
+    }
+  }
+
+  const blocks = [];
+  let listItems = [];
+  const flushList = () => {
+    if (listItems.length > 0) {
+      blocks.push(`<ul class="meta-benefits-list">${listItems.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`);
+      listItems = [];
+    }
+  };
+
+  rawLines.forEach(line => {
+    if (/^[-–*•●▪]\s*/.test(line)) {
+      const itemText = line.replace(/^[-–*•●▪]\s*/, '').trim();
+      if (itemText) listItems.push(itemText);
+    } else if (/^\d+[.)]\s+/.test(line)) {
+      listItems.push(line);
+    } else {
+      flushList();
+      blocks.push(`<p class="meta-benefits-para">${escapeHtml(line)}</p>`);
+    }
+  });
+  flushList();
+
+  return `<div class="meta-benefits-wrap">${blocks.join('')}</div>`;
+}
+
 function renderSchemeMetadata(selectedScheme) {
   const metaEl = document.getElementById('schemeMeta');
+  const howHostEl = document.getElementById('howReadinessWorksHost');
   const badgeEl = document.getElementById('schemeBadge');
-  if (!metaEl || !selectedScheme) return;
+  const gridEl = document.querySelector('.readiness-grid');
+  if (!metaEl) return;
+
+  if (gridEl) {
+    gridEl.classList.toggle('has-selection', Boolean(selectedScheme));
+  }
+
+  if (!selectedScheme) {
+    metaEl.hidden = true;
+    metaEl.innerHTML = '';
+    if (howHostEl) {
+      howHostEl.hidden = false;
+      howHostEl.innerHTML = `
+        <div id="howReadinessWorksCard" class="how-readiness-card">
+          <h4 class="how-readiness-title">How readiness works</h4>
+          <ol class="how-readiness-steps">
+            <li class="how-readiness-step">
+              <span class="how-step-num" aria-hidden="true">1</span>
+              <div>
+                <strong>Choose a scheme</strong>
+                <span class="how-step-desc">Pick an eligible or catalog scheme above.</span>
+              </div>
+            </li>
+            <li class="how-readiness-step">
+              <span class="how-step-num" aria-hidden="true">2</span>
+              <div>
+                <strong>Verify its documents</strong>
+                <span class="how-step-desc">Check which required certificates are on file.</span>
+              </div>
+            </li>
+            <li class="how-readiness-step">
+              <span class="how-step-num" aria-hidden="true">3</span>
+              <div>
+                <strong>Review your score</strong>
+                <span class="how-step-desc">See what is missing before you apply.</span>
+              </div>
+            </li>
+          </ol>
+          <p class="how-readiness-formula">Score = Profile 25% + Eligibility 25% + Documents 50%</p>
+        </div>
+      `;
+    }
+    if (badgeEl) {
+      badgeEl.hidden = true;
+      badgeEl.textContent = '0% Ready';
+      badgeEl.style.background = '';
+      badgeEl.style.color = '';
+    }
+    return;
+  }
+
+  metaEl.hidden = false;
+  if (howHostEl) {
+    howHostEl.innerHTML = '';
+    howHostEl.hidden = true;
+  }
 
   const readinessColor = selectedScheme.readinessScore >= 80 ? '#16a34a' : (selectedScheme.readinessScore >= 50 ? '#f59e0b' : '#dc2626');
   if (badgeEl) {
+    badgeEl.hidden = false;
     badgeEl.textContent = selectedScheme.is100PercentReady ? '100% Ready' : `${selectedScheme.readinessScore}% Ready`;
     badgeEl.style.background = selectedScheme.is100PercentReady ? '#dcfce7' : '#fff7ed';
     badgeEl.style.color = readinessColor;
   }
 
+  const requiredDocs = Array.isArray(selectedScheme.requiredDocs) ? selectedScheme.requiredDocs : [];
+  const optionalDocs = Array.isArray(selectedScheme.optionalDocs) ? selectedScheme.optionalDocs : [];
+  const allDocsForMeta = [
+    ...requiredDocs.map(name => ({
+      name,
+      isOptional: /\boptional\b/i.test(name)
+    })),
+    ...optionalDocs.map(name => ({
+      name,
+      isOptional: true
+    }))
+  ];
+
+  const activeTab = ['overview', 'benefits', 'documents'].includes(state.activeMetaTab) ? state.activeMetaTab : 'overview';
+  let tabPanelHtml = '';
+  if (activeTab === 'benefits') {
+    tabPanelHtml = formatSchemeBenefitsHtml(selectedScheme.benefits);
+  } else if (activeTab === 'documents') {
+    if (allDocsForMeta.length === 0) {
+      tabPanelHtml = '<p class="meta-overview-text">No documents listed for this scheme.</p>';
+    } else {
+      tabPanelHtml = `
+        <ol class="meta-docs-numbered">
+          ${allDocsForMeta.map(doc => `
+            <li class="meta-doc-item">
+              <div class="meta-doc-row">
+                <span class="meta-doc-name">${escapeHtml(doc.name)}</span>
+                <span class="meta-doc-badge ${doc.isOptional ? 'optional' : 'mandatory'}">${doc.isOptional ? 'Optional' : 'Mandatory'}</span>
+              </div>
+            </li>
+          `).join('')}
+        </ol>
+      `;
+    }
+  } else {
+    tabPanelHtml = `<p class="meta-overview-text">${escapeHtml(selectedScheme.summary || 'No description available.')}</p>`;
+  }
+
   metaEl.innerHTML = `
     <div class="meta-header">
-      <h4 class="meta-title">${selectedScheme.name}</h4>
-      <span class="meta-level-tag">${selectedScheme.level || 'Tamil Nadu'}</span>
+      <h4 class="meta-title">${escapeHtml(selectedScheme.name)}</h4>
+      <span class="meta-level-tag">${escapeHtml(selectedScheme.level || 'Tamil Nadu')}</span>
     </div>
-    <p class="meta-dept">🏛️ ${selectedScheme.department}</p>
-    <p class="meta-summary">${selectedScheme.summary}</p>
-    <div class="meta-benefits">
-      <strong>🎁 Benefits:</strong> ${selectedScheme.benefits || 'Welfare support assistance'}
+    <p class="meta-dept">🏛️ ${escapeHtml(selectedScheme.department)}</p>
+    <p class="meta-summary meta-summary-clamp">${escapeHtml(selectedScheme.summary || '')}</p>
+    <div class="meta-tabs-row" role="tablist" aria-label="Selected scheme details">
+      <button type="button" class="meta-tab-btn ${activeTab === 'overview' ? 'active' : ''}" data-meta-tab="overview" role="tab" aria-selected="${activeTab === 'overview'}">Overview</button>
+      <button type="button" class="meta-tab-btn ${activeTab === 'benefits' ? 'active' : ''}" data-meta-tab="benefits" role="tab" aria-selected="${activeTab === 'benefits'}">Benefits</button>
+      <button type="button" class="meta-tab-btn ${activeTab === 'documents' ? 'active' : ''}" data-meta-tab="documents" role="tab" aria-selected="${activeTab === 'documents'}">Documents (${allDocsForMeta.length})</button>
     </div>
-    <div class="meta-docs-overview">
-      <strong>📄 Required Documents (${selectedScheme.requiredDocs.length}):</strong>
-      <span>${selectedScheme.requiredDocs.join(', ')}</span>
+    <div class="meta-tab-panel" role="tabpanel">
+      ${tabPanelHtml}
     </div>
   `;
+
+  metaEl.querySelectorAll('[data-meta-tab]').forEach(btn => {
+    btn.onclick = () => {
+      state.activeMetaTab = btn.dataset.metaTab || 'overview';
+      renderSchemeMetadata(selectedScheme);
+    };
+  });
 }
 
 function renderReadinessGauge(selectedScheme) {
   const ring = document.getElementById('scoreRing');
   const value = document.getElementById('scoreValue');
   const status = document.getElementById('scoreStatus');
-  if (!ring || !value || !status || !selectedScheme) return;
+  const breakdownEl = document.getElementById('scoreBreakdown');
+  if (!ring || !value || !status) return;
+
+  if (!selectedScheme) {
+    state.lastAnimatedScore = 0;
+    ring.style.background = 'conic-gradient(rgba(199, 210, 254, 0.45) 0deg 360deg)';
+    value.textContent = '0%';
+    status.textContent = 'Select a scheme to view readiness';
+    if (breakdownEl) breakdownEl.innerHTML = '';
+    return;
+  }
 
   const score = Math.max(0, Math.min(100, selectedScheme.readinessScore || 0));
   const color = score >= 80 ? '#16a34a' : (score >= 50 ? '#f59e0b' : '#dc2626');
-  const angle = (score / 100) * 360;
+  const startScore = state.lastAnimatedScore || 0;
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  ring.style.background = `conic-gradient(${color} ${angle}deg, #e2e8f0 0deg 360deg)`;
-  value.textContent = `${score}%`;
+  if (reduceMotion || startScore === score) {
+    const angle = (score / 100) * 360;
+    ring.style.background = `conic-gradient(${color} ${angle}deg, rgba(199, 210, 254, 0.45) 0deg 360deg)`;
+    value.textContent = `${score}%`;
+  } else {
+    const duration = 500;
+    const startTime = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = Math.round(startScore + (score - startScore) * eased);
+      const angle = (current / 100) * 360;
+      ring.style.background = `conic-gradient(${color} ${angle}deg, rgba(199, 210, 254, 0.45) 0deg 360deg)`;
+      value.textContent = `${current}%`;
+      if (t < 1) {
+        requestAnimationFrame(tick);
+      }
+    };
+    requestAnimationFrame(tick);
+  }
+  state.lastAnimatedScore = score;
 
   if (selectedScheme.is100PercentReady) {
-    status.innerHTML = `<span style="color:#16a34a; font-weight:700;">🎉 100% Ready to Apply!</span>`;
+    status.innerHTML = `<span style="color:#16a34a; font-weight:700;">100% Ready to Apply!</span>`;
   } else if (selectedScheme.missingDocs.length > 0 && selectedScheme.missingFields.length > 0) {
-    status.innerHTML = `Missing <strong>${selectedScheme.missingFields.length} details</strong> and <strong>${selectedScheme.missingDocs.length} documents</strong>`;
+    status.innerHTML = `Missing <strong>${selectedScheme.missingFields.length} profile detail(s)</strong> and <strong>${selectedScheme.missingDocs.length} document(s)</strong>`;
   } else if (selectedScheme.missingDocs.length > 0) {
-    status.innerHTML = `Missing <strong>${selectedScheme.missingDocs.length} documents</strong> to verify`;
+    status.innerHTML = `Verify <strong>${selectedScheme.missingDocs.length} required document(s)</strong> to reach 100%`;
+  } else if (selectedScheme.missingFields.length > 0) {
+    status.innerHTML = `Complete <strong>${selectedScheme.missingFields.length} profile detail(s)</strong> below`;
   } else {
-    status.innerHTML = `Fill <strong>${selectedScheme.missingFields.length} profile details</strong> below`;
+    status.innerHTML = `Eligibility rules partially matched — review justifications below`;
   }
+
+  if (breakdownEl && selectedScheme.scoreBreakdown) {
+    const b = selectedScheme.scoreBreakdown;
+    const pPct = Math.round((b.profileScore / b.profileMax) * 100);
+    const ePct = Math.round((b.eligibilityScore / b.eligibilityMax) * 100);
+    const dPct = Math.round((b.documentScore / b.documentMax) * 100);
+
+    breakdownEl.innerHTML = `
+      <div class="breakdown-row">
+        <div class="breakdown-head">
+          <span>Sign-up Profile (${selectedScheme.filledFields.length}/${selectedScheme.requiredFields.length})</span>
+          <strong>${b.profileScore} / ${b.profileMax}</strong>
+        </div>
+        <div class="breakdown-track"><div class="breakdown-fill fill-indigo" style="width:${pPct}%"></div></div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-head">
+          <span>Eligibility Match (${b.matchedRules}/${b.totalRules || 1} rules)</span>
+          <strong>${b.eligibilityScore} / ${b.eligibilityMax}</strong>
+        </div>
+        <div class="breakdown-track"><div class="breakdown-fill fill-sky" style="width:${ePct}%"></div></div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-head">
+          <span>Verified Documents (${selectedScheme.verifiedMatchedDocs.length}/${selectedScheme.requiredDocs.length})</span>
+          <strong>${b.documentScore} / ${b.documentMax}</strong>
+        </div>
+        <div class="breakdown-track"><div class="breakdown-fill fill-green" style="width:${dPct}%"></div></div>
+      </div>
+    `;
+  }
+}
+
+function renderEligibilityJustifications(selectedScheme) {
+  const container = document.getElementById('eligibilityJustifications');
+  if (!container || !selectedScheme) return;
+
+  const rules = selectedScheme.ruleJustifications || [];
+  if (rules.length === 0) {
+    container.innerHTML = `
+      <div class="justification-row pass">
+        <span class="just-dot">✓</span>
+        <div class="just-body">
+          <strong>Open Eligibility Scheme</strong>
+          <small>No restrictive demographic caps — open to all eligible citizens.</small>
+        </div>
+        <span class="just-pill pass">Matched</span>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = rules.map(rule => {
+    const badgeText = rule.status === 'pass' ? 'Matched' : (rule.status === 'missing' ? 'Missing' : 'Mismatch');
+    const icon = rule.status === 'pass' ? '✓' : (rule.status === 'missing' ? '!' : '✕');
+    return `
+      <div class="justification-row ${rule.status}">
+        <span class="just-dot">${icon}</span>
+        <div class="just-body">
+          <strong>${rule.label}: ${rule.userValue}</strong>
+          <small>Required: ${rule.requirement}</small>
+        </div>
+        <span class="just-pill ${rule.status}">${badgeText}</span>
+      </div>
+    `;
+  }).join('');
 }
 
 function renderMissingFieldsForm(selectedScheme) {
@@ -1077,36 +1437,142 @@ function renderMissingFieldsForm(selectedScheme) {
 
 function renderRequiredDocumentsChecklist(selectedScheme) {
   const listEl = document.getElementById('requiredDocumentsList');
+  const paginationEl = document.getElementById('docsPagination');
   const badgeEl = document.getElementById('documentCountBadge');
   const verifyBtn = document.getElementById('verifyDocumentsBtn');
+  const progressLineEl = document.getElementById('docsProgressLine');
+  const progressBarEl = document.getElementById('docsProgressBar');
+  const tabMissingEl = document.getElementById('docTabMissing');
+  const tabVerifiedEl = document.getElementById('docTabVerified');
   if (!listEl || !badgeEl || !selectedScheme) return;
 
+  const allDocs = selectedScheme.requiredDocs || [];
   const missingDocs = selectedScheme.missingDocs || [];
+  const verifiedDocs = allDocs.filter(docName => !missingDocs.includes(docName));
+  const totalCount = allDocs.length;
+  const verifiedCount = verifiedDocs.length;
+
   badgeEl.textContent = `${missingDocs.length} missing`;
   badgeEl.className = missingDocs.length > 0 ? 'mini-badge warning' : 'mini-badge success';
 
-  listEl.innerHTML = selectedScheme.requiredDocs.map(docName => {
-    const isMissing = missingDocs.includes(docName);
-    const returnUrl = `../../../features/03_documents_verification/frontend/index.html?doc=${encodeURIComponent(docName)}&return=readiness&scheme=${encodeURIComponent(selectedScheme.id)}`;
+  if (progressLineEl) {
+    progressLineEl.textContent = `${verifiedCount} of ${totalCount} verified`;
+  }
+  if (progressBarEl) {
+    const pct = totalCount > 0 ? Math.round((verifiedCount / totalCount) * 100) : 100;
+    progressBarEl.style.width = `${pct}%`;
+  }
 
-    return `
-      <div class="check-row ${isMissing ? 'missing' : 'ok'}">
-        <div class="check-label">
-          <span class="check-dot">${isMissing ? '!' : '✓'}</span>
+  if (tabMissingEl && tabVerifiedEl) {
+    tabMissingEl.textContent = `Missing (${missingDocs.length})`;
+    tabVerifiedEl.textContent = `Verified (${verifiedCount})`;
+    tabMissingEl.classList.toggle('active', state.activeDocTab !== 'verified');
+    tabVerifiedEl.classList.toggle('active', state.activeDocTab === 'verified');
+    tabMissingEl.setAttribute('aria-selected', state.activeDocTab !== 'verified' ? 'true' : 'false');
+    tabVerifiedEl.setAttribute('aria-selected', state.activeDocTab === 'verified' ? 'true' : 'false');
+
+    tabMissingEl.onclick = () => {
+      state.activeDocTab = 'missing';
+      state.activeDocPage = 1;
+      renderRequiredDocumentsChecklist(selectedScheme);
+    };
+    tabVerifiedEl.onclick = () => {
+      state.activeDocTab = 'verified';
+      state.activeDocPage = 1;
+      renderRequiredDocumentsChecklist(selectedScheme);
+    };
+  }
+
+  const activeList = state.activeDocTab === 'verified' ? verifiedDocs : missingDocs;
+  if (activeList.length === 0) {
+    state.activeDocPage = 1;
+    listEl.innerHTML = `<div class="check-row ${state.activeDocTab === 'verified' ? 'missing' : 'ok'}"><div class="check-label"><span class="check-dot">${state.activeDocTab === 'verified' ? '!' : '✓'}</span><div><strong>${state.activeDocTab === 'verified' ? 'No verified documents yet for this scheme' : 'All required documents are verified!'}</strong></div></div></div>`;
+    if (paginationEl) {
+      paginationEl.hidden = true;
+      paginationEl.innerHTML = '';
+    }
+  } else {
+    const totalPages = Math.max(1, Math.ceil(activeList.length / DOCS_PER_PAGE));
+    if (!state.activeDocPage || state.activeDocPage < 1) {
+      state.activeDocPage = 1;
+    } else if (state.activeDocPage > totalPages) {
+      state.activeDocPage = totalPages;
+    }
+
+    const startIdx = (state.activeDocPage - 1) * DOCS_PER_PAGE;
+    const endIdx = Math.min(startIdx + DOCS_PER_PAGE, activeList.length);
+    const pageItems = activeList.slice(startIdx, endIdx);
+
+    listEl.innerHTML = pageItems.map(docName => {
+      const isMissing = missingDocs.includes(docName);
+      const returnUrl = `../../../features/03_documents_verification/frontend/index.html?doc=${encodeURIComponent(docName)}&return=readiness&scheme=${encodeURIComponent(selectedScheme.id)}`;
+
+      return `
+        <div class="check-row ${isMissing ? 'missing' : 'ok'}">
+          <div class="check-label">
+            <span class="check-dot">${isMissing ? '!' : '✓'}</span>
+            <div>
+              <strong>${escapeHtml(docName)}</strong>
+              <small style="display:block;">${isMissing ? 'Required for verification' : 'Verified & on file'}</small>
+            </div>
+          </div>
           <div>
-            <strong>${docName}</strong>
-            <small style="display:block; color:#64748b;">${isMissing ? 'Required for verification' : 'Verified & on file'}</small>
+            ${isMissing
+              ? `<a href="${returnUrl}" class="verify-btn-link" aria-label="Verify ${escapeHtml(docName)}">Verify →</a>`
+              : `<span class="verified-pill-tag">✓ Verified</span>`
+            }
           </div>
         </div>
-        <div>
-          ${isMissing 
-            ? `<a href="${returnUrl}" class="verify-btn-link">Verify ${docName} →</a>`
-            : `<span class="verified-pill-tag">✓ Verified</span>`
-          }
-        </div>
-      </div>
-    `;
-  }).join('');
+      `;
+    }).join('');
+
+    if (paginationEl) {
+      if (activeList.length > DOCS_PER_PAGE) {
+        paginationEl.hidden = false;
+        const pageButtons = Array.from({ length: totalPages }, (_, idx) => {
+          const pageNum = idx + 1;
+          return `<button type="button" class="docs-page-btn ${pageNum === state.activeDocPage ? 'active' : ''}" data-doc-page="${pageNum}" aria-label="Page ${pageNum}" aria-current="${pageNum === state.activeDocPage ? 'page' : 'false'}">${pageNum}</button>`;
+        }).join('');
+
+        paginationEl.innerHTML = `
+          <span class="docs-pagination-info">Showing ${startIdx + 1}–${endIdx} of ${activeList.length}</span>
+          <div class="docs-pagination-controls" role="navigation" aria-label="Required documents pagination">
+            <button type="button" class="docs-page-btn" data-doc-nav="prev" ${state.activeDocPage === 1 ? 'disabled' : ''}>Previous</button>
+            ${pageButtons}
+            <button type="button" class="docs-page-btn" data-doc-nav="next" ${state.activeDocPage === totalPages ? 'disabled' : ''}>Next</button>
+          </div>
+        `;
+
+        paginationEl.querySelectorAll('[data-doc-page]').forEach(btn => {
+          btn.onclick = () => {
+            state.activeDocPage = Number(btn.dataset.docPage) || 1;
+            renderRequiredDocumentsChecklist(selectedScheme);
+          };
+        });
+        const prevBtn = paginationEl.querySelector('[data-doc-nav="prev"]');
+        const nextBtn = paginationEl.querySelector('[data-doc-nav="next"]');
+        if (prevBtn) {
+          prevBtn.onclick = () => {
+            if (state.activeDocPage > 1) {
+              state.activeDocPage -= 1;
+              renderRequiredDocumentsChecklist(selectedScheme);
+            }
+          };
+        }
+        if (nextBtn) {
+          nextBtn.onclick = () => {
+            if (state.activeDocPage < totalPages) {
+              state.activeDocPage += 1;
+              renderRequiredDocumentsChecklist(selectedScheme);
+            }
+          };
+        }
+      } else {
+        paginationEl.hidden = true;
+        paginationEl.innerHTML = '';
+      }
+    }
+  }
 
   if (verifyBtn) {
     if (missingDocs.length > 0) {
@@ -1128,44 +1594,34 @@ function renderNextStepsActionFlow(selectedScheme) {
   if (selectedScheme.is100PercentReady) {
     container.innerHTML = `
       <div class="ready-banner-box">
-        <div class="banner-badge">🎉 100% READINESS ACHIEVED</div>
+        <div class="banner-badge">100% READINESS ACHIEVED</div>
         <h3>You are completely ready to apply for ${selectedScheme.name}!</h3>
-        <p>All demographic criteria match and all required documents are verified.</p>
+        <p>Your profile, eligibility criteria, and required documents all score 100%.</p>
         <div class="action-buttons-group">
           <a href="${selectedScheme.application_url || '#'}" target="_blank" rel="noopener noreferrer" class="primary-btn wide apply-now-btn">
             Proceed to Official Application Portal ↗
           </a>
-          <button type="button" id="scrollToCorrectionBtn" class="ghost-btn">
-            Need Document Correction or Service Help?
-          </button>
         </div>
       </div>
     `;
   } else {
     container.innerHTML = `
       <div class="action-needed-box">
-        <div class="banner-badge warning">ACTION NEEDED BEFORE APPLYING</div>
-        <h3>Complete missing items for ${selectedScheme.name}</h3>
-        <p>You have <strong>${selectedScheme.missingFields.length} missing detail(s)</strong> and <strong>${selectedScheme.missingDocs.length} missing document(s)</strong>.</p>
+        <div class="banner-badge warning">SCORE: ${selectedScheme.readinessScore}% — ACTION NEEDED</div>
+        <h3>Complete remaining items for ${selectedScheme.name}</h3>
+        <p>You have <strong>${selectedScheme.missingFields.length} missing profile detail(s)</strong> and <strong>${selectedScheme.missingDocs.length} missing document(s)</strong>.</p>
         <div class="action-buttons-group">
           ${selectedScheme.missingDocs.length > 0 ? `
             <a href="../../../features/03_documents_verification/frontend/index.html?doc=${encodeURIComponent(selectedScheme.missingDocs[0])}&return=readiness&scheme=${encodeURIComponent(selectedScheme.id)}" class="primary-btn">
               Verify Missing Documents Now →
             </a>
           ` : ''}
-          <button type="button" id="scrollToCorrectionBtn" class="secondary-btn">
-            Find Nearby Service Center for Document Errors 📍
-          </button>
+          <a href="../../../features/04_eligible_schemes/frontend/index.html" class="secondary-btn">
+            Review Full Profile &amp; Eligible Schemes
+          </a>
         </div>
       </div>
     `;
-  }
-
-  const scrollBtn = document.getElementById('scrollToCorrectionBtn');
-  if (scrollBtn) {
-    scrollBtn.onclick = () => {
-      document.getElementById('servicesBox')?.scrollIntoView({ behavior: 'smooth' });
-    };
   }
 }
 
@@ -1278,14 +1734,33 @@ function updateSummaryPills() {
   const bestEl = document.getElementById('bestReadiness');
   const verifiedDocsEl = document.getElementById('verifiedDocsCount');
 
+  if (state.isLoading) {
+    if (eligibleEl) {
+      eligibleEl.textContent = '...';
+      eligibleEl.classList.add('is-loading-stat');
+    }
+    if (verifiedDocsEl) {
+      verifiedDocsEl.textContent = '...';
+      verifiedDocsEl.classList.add('is-loading-stat');
+    }
+    if (bestEl) bestEl.textContent = '0%';
+    return;
+  }
+
   const evaluated = state.evaluatedSchemes || [];
   const eligibleCount = evaluated.filter(s => s.isDemographicEligible).length;
-  const selectedScheme = evaluated.find(s => s.id === state.selectedSchemeId);
-  const selectedScore = selectedScheme ? selectedScheme.readinessScore : (evaluated.length > 0 ? evaluated[0].readinessScore : 0);
+  const selectedScheme = state.selectedSchemeId ? evaluated.find(s => s.id === state.selectedSchemeId) : null;
+  const selectedScore = selectedScheme ? selectedScheme.readinessScore : 0;
 
-  if (eligibleEl) eligibleEl.textContent = String(eligibleCount);
+  if (eligibleEl) {
+    eligibleEl.classList.remove('is-loading-stat');
+    eligibleEl.textContent = String(eligibleCount);
+  }
   if (bestEl) bestEl.textContent = `${selectedScore}%`;
-  if (verifiedDocsEl) verifiedDocsEl.textContent = String(state.verifiedDocs.length);
+  if (verifiedDocsEl) {
+    verifiedDocsEl.classList.remove('is-loading-stat');
+    verifiedDocsEl.textContent = String(state.verifiedDocs.length);
+  }
 }
 
 async function syncUserReadinessToDatabase() {
@@ -1329,13 +1804,27 @@ function renderAllReadinessPanels() {
     ? state.evaluatedSchemes.filter(s => s.isDemographicEligible)
     : state.evaluatedSchemes;
 
-  const selectedScheme = displayList.find(s => s.id === state.selectedSchemeId) || displayList[0] || state.evaluatedSchemes[0];
-  if (!selectedScheme) return;
+  const selectedScheme = state.selectedSchemeId
+    ? (displayList.find(s => s.id === state.selectedSchemeId) || null)
+    : null;
+
+  const detailsSection = document.getElementById('detailsSection');
+  const actionFlowBox = document.getElementById('actionFlowBox');
 
   renderSchemeSelector();
   renderSchemeMetadata(selectedScheme);
   renderReadinessGauge(selectedScheme);
-  renderMissingFieldsForm(selectedScheme);
+
+  if (!selectedScheme) {
+    if (detailsSection) detailsSection.hidden = true;
+    if (actionFlowBox) actionFlowBox.hidden = true;
+    updateSummaryPills();
+    return;
+  }
+
+  if (detailsSection) detailsSection.hidden = false;
+  if (actionFlowBox) actionFlowBox.hidden = false;
+
   renderRequiredDocumentsChecklist(selectedScheme);
   renderNextStepsActionFlow(selectedScheme);
   updateSummaryPills();
@@ -1362,6 +1851,8 @@ async function loadTaluksData() {
 }
 
 async function initReadinessApp() {
+  state.isLoading = true;
+  updateSummaryPills();
   initActiveNavLink();
   initNavbarMenu();
   try {
@@ -1386,20 +1877,6 @@ async function initReadinessApp() {
   state.profile = null;
   state.verifiedDocs = [];
   state.backendEvaluations = {};
-
-  const badgeEl = document.getElementById('userStateBadge');
-  if (badgeEl) {
-    if (currentUser) {
-      const displayName = currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email?.split('@')[0] || 'User';
-      badgeEl.textContent = `Logged in (${displayName})`;
-      badgeEl.style.background = '#dcfce7';
-      badgeEl.style.color = '#15803d';
-    } else {
-      badgeEl.textContent = 'Guest mode (No Database Sync)';
-      badgeEl.style.background = '#ecfeff';
-      badgeEl.style.color = '#0f766e';
-    }
-  }
 
   // 1. Fetch user profile from Supabase if logged in
   if (currentUser && supabase) {
@@ -1462,21 +1939,18 @@ async function initReadinessApp() {
         if (!response.ok) throw new Error('Saved readiness request failed');
         const savedData = await response.json();
         const savedReadiness = savedData?.readiness;
-        if (savedReadiness?.selected_scheme_id) {
-          state.selectedSchemeId = savedReadiness.selected_scheme_id;
-        }
+        void savedReadiness;
       }
     } catch (e) {
       console.warn('[UNIORA Readiness] DB docs/readiness fetch notice:', e);
     }
   }
 
-  await loadTaluksData();
   await fetchSchemeCatalog();
+  state.isLoading = false;
 
   renderSchemeSelector();
   renderAllReadinessPanels();
-  renderNearbyServicesMap();
 }
 
 // Subscribe to auth state changes for live re-rendering on login/logout

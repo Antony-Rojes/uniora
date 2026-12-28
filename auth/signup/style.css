@@ -7,7 +7,8 @@
    1. PAGE LAYOUT & CONTAINER
    -------------------------------------------------------------------------- */
 .signup-page {
-  background-color: var(--color-primary-surface);
+  background: var(--uniora-ambient-bg, var(--color-primary-surface));
+  background-attachment: fixed;
   min-height: 100vh;
   display: flex;
   align-items: flex-start;
@@ -366,4 +367,22 @@
     width: 26px;
     height: 26px;
   }
+}
+
+
+/* ==========================================================================
+   APPLE-INSPIRED GLASSMORPHISM LAYER (Frosted / Blur / Clear)
+   ========================================================================== */
+.signup-card {
+  background: var(--glass-blur-bg, rgba(255, 255, 255, 0.68));
+  border: 1px solid var(--glass-blur-border, rgba(255, 255, 255, 0.65));
+  backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  -webkit-backdrop-filter: var(--glass-blur-filter, blur(16px) saturate(155%));
+  box-shadow: var(--glass-blur-shadow);
+}
+
+.signup-logo {
+  color: #4F46E5 !important;
+  font-weight: 900;
+  letter-spacing: 0.08em;
 }
